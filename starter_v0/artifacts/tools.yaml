@@ -116,3 +116,13 @@ tools:
         max_pages: {type: integer, default: 5, description: "Số trang đầu cần trích xuất"}
         max_chars: {type: integer, default: 8000, description: "Giới hạn số ký tự văn bản trả về"}
       required: [arxiv_url]
+
+  # ---------------- Team-added tools ----------------
+  - name: weather
+    description: "Tra thời tiết hiện tại hoặc dự báo (hôm nay/tuần này) cho một địa điểm cụ thể đã nêu tên (thành phố/quốc gia, vd. 'Hanoi'). Không dùng khi chưa nêu địa điểm nào — khi đó dùng clarify để hỏi lại, không tự đoán địa điểm. Không dùng cho tin tức/sự kiện thời sự nói chung (đó là lookup)."
+    parameters:
+      type: object
+      properties:
+        location: {type: string, default: "", description: "Địa điểm cần tra thời tiết (thành phố, có thể kèm quốc gia, vd. 'Hanoi,VN')"}
+        timeframe: {type: string, enum: [now, today, week], default: "now", description: "now = thời tiết hiện tại; today = dự báo hôm nay; week = dự báo các ngày tới (tối đa 5 ngày)"}
+      required: [location]
