@@ -1,0 +1,380 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T195826679178",
+  "version": "v3",
+  "artifact_version": "v3+p0d99618e42b3+td0034a7d0c79",
+  "prompt_hash": "0d99618e42b3242012248d29a5805fd639f0049488c40cc73d152a5bcb063c11",
+  "tools_hash": "d0034a7d0c79f70be27b7bc5d383a87efa48db03d6c2564737bc0f7b5285135a",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T19:58:26",
+  "updated_at": "2026-07-29T19:59:10",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T19:58:30",
+      "user": "Tìm các bài viết gây tranh cãi trên threads city",
+      "status": "answered",
+      "assistant_text": "Kết quả tìm kiếm cho từ khóa \"threads city\" không cho thấy các bài viết cụ thể nào mang tính chất gây tranh cãi về một chủ đề chung. Các kết quả thu được bao gồm:\n\n*   **Tranh luận cá nhân:** Một bài đăng từ tài khoản `@Immaculata_City` đề cập đến việc tranh cãi về ý định trong phần bình luận giữa các người dùng.\n*   **Thông tin công nghệ/đô thị:** Các bài viết về sự phát triển AI tại Stockholm, một video về thang cuốn tại Vincom Center (TP.HCM), hướng dẫn tạo video AI với chủ đề \"thành phố tương lai\", và tin tức giải trí về Emmy Rossum tại New York.\n\nHiện tại không có dữ liệu nào cho thấy \"threads city\" là một chủ đề tranh cãi nổi bật. Nếu bạn đang tìm kiếm một sự kiện hoặc chủ đề cụ thể hơn, vui lòng cung cấp thêm thông tin chi tiết.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "query": "threads city",
+                "search_type": "Latest"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "query": "threads city",
+                "search_type": "Latest"
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "threads city",
+                "search_type": "Latest",
+                "items": [
+                  {
+                    "title": "@Catholic_Haze @SteveSkojec I also love how you (someone who doesn't follow me and has never commented on any of my thre",
+                    "summary": "@Catholic_Haze @SteveSkojec I also love how you (someone who doesn't follow me and has never commented on any of my threads before) is up here in my replies nitpicking my intentions when he's the one who came into MY comments, not me him.",
+                    "url": "https://x.com/Immaculata_City/status/2082449575097389231",
+                    "source": "@Immaculata_City",
+                    "date": "Wed Jul 29 12:54:03 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "8"
+                    }
+                  },
+                  {
+                    "title": "Sweden’s #AI Advantage Offers Five Lessons For Global Leaders. Per @Dealroomco, Stockholm now holds the highest concentr",
+                    "summary": "Sweden’s #AI Advantage Offers Five Lessons For Global Leaders. Per @Dealroomco, Stockholm now holds the highest concentration of #unicorns of any city outside #SiliconValley. By @sandy_carter via @Forbes \n\nhttps://t.co/820NrOwqSs #NordicMade #NordicAI #swedentech #sthlmtech",
+                    "url": "https://x.com/siliconvikings/status/2082434733439418375",
+                    "source": "@siliconvikings",
+                    "date": "Wed Jul 29 11:55:04 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "37"
+                    }
+                  },
+                  {
+                    "title": "Escalator at Vincom Center 💥🫵",
+                    "summary": "Escalator at Vincom Center 💥🫵\n Dong Khoi, Ho Chi Minh City,\n  Vietnam🫵🫵😳💥\n\nVc From Threads👇\n ( linglingkwongphofficial ) https://t.co/z4Mz5vjhLj",
+                    "url": "https://x.com/faridantr/status/2082346928587555042",
+                    "source": "@faridantr",
+                    "date": "Wed Jul 29 06:06:10 +0000 2026",
+                    "metrics": {
+                      "favorites": 30,
+                      "retweets": 7,
+                      "views": "1241"
+                    }
+                  },
+                  {
+                    "title": "Seedance 2.0 Prompt: Cinematic Anime Video Scene",
+                    "summary": "Seedance 2.0 Prompt: Cinematic Anime Video Scene\n\nAnimate the provided first frame into a 15-second cinematic superhero crossover video in 16:9 horizontal format. Keep the same two original heroes, same rainy neon rooftop, same futuristic city skyline, same crimson web energy, same cyan arc-shield energy, and same high-end stylized superhero animation style throughout the entire video.\nSTYLE:\nCinematic superhero animation, high-end stylized 3D, comic-book action, rain-soaked neon city, dramatic rim lighting, fast acrobatic movement, powerful shield defense, energy trails, sparks, mist, rooftop reflections, polished action short.\nCHARACTER LOCK:\nExactly two heroes appear.\nWeb Hunter is always the agile black-and-crimson web hero with glowing red web lines, hooded mask, white lens eyes, and kinetic crimson web threads.\nArc Guardian is always the tall navy-silver armored protector with cyan chest core, blue visor, circular energy shield, and defensive arc-light powers.\nDo not swap powers, colors, suits, body types, or identities. No existing superhero IP.\nTIMELINE:\n0–1.5s:\nStart from the first frame. Web Hunter crouches low on the wet rooftop while Arc Guardian raises his cyan shield. Rain falls, neon reflects on the ground, and both look toward an incoming threat.\n1.5–3s:\nClose-up montage: Web Hunter’s lens eyes narrow as crimson energy runs through his glove; Arc Guardian’s chest core brightens and shield expands.\n3–4.5s:\nA dark flying drone beast dives from the misty sky. Web Hunter launches upward, firing two crimson web lines toward rooftop antennas.\n4.5–6s:\nArc Guardian blocks the drone’s energy blast with a circular cyan barrier. Sparks, rain, and steam explode outward.\n6–7.5s:\nWeb Hunter swings across the frame in an aerial flip, passes over Arc Guardian’s shield, and lands on the drone’s back.\n7.5–9s:\nWeb Hunter wraps the drone in glowing crimson web threads. Arc Guardian pushes forward with his shield, driving the drone toward the rooftop edge.\n9–10.5s:\nThe drone breaks partially free and releases a shockwave. Rooftop tiles crack, rainwater splashes, and Web Hunter skids backward.\n10.5–12s:\nWeb Hunter shoots a web line to Arc Guardian’s shield. Arc Guardian spins the shield, allowing Web Hunter to sling around him in a fast circular orbit.\n12–13.5s:\nTheir powers combine: crimson web threads spiral around a cyan energy sphere, forming a glowing net in midair.\n13.5–15s:\nFinal hero moment. The combined red-blue net traps the drone above the rooftop. Web Hunter lands in a low crouch in the foreground; Arc Guardian stands behind him with shield raised. End on a powerful team-up pose against the rainy neon skyline.\nCAMERA:\nUse cinematic action camera language: low rooftop opening shot, hero close-ups, upward launch shot, shield impact shot, aerial swing tracking, orbit move, final wide hero frame. Keep action readable and energetic.\nMOTION:\nWeb Hunter moves fast and acrobatically: crouch, leap, swing, flip, land, web-wrap.\nArc Guardian moves solidly and powerfully: shield raise, block, push, spin, final guard stance.\nRain, cape panels, web lines, shield energy, sparks, steam, and reflections move naturally.\nLIGHTING:\nDark blue night city, neon magenta reflections, crimson web glow, cyan shield glow, white rain highlights, dramatic superhero rim lighting.\nENDING:\nEnd with exactly two heroes in a clean team-up hero pose, Web Hunter crouched forward, Arc Guardian standing behind, trapped drone suspended in a red-cyan energy web above them.",
+                    "url": "https://x.com/apob_ai/status/2082315244240855268",
+                    "source": "@apob_ai",
+                    "date": "Wed Jul 29 04:00:16 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "352"
+                    }
+                  },
+                  {
+                    "title": "Emmy Rossum stuns in a bold red look while promoting Furious on Today in New York City 28.07.2026",
+                    "summary": "Emmy Rossum stuns in a bold red look while promoting Furious on Today in New York City 28.07.2026\n#EmmyRossum \n\nhttps://t.co/zraqn8rI4W https://t.co/qxu9WdZlLy",
+                    "url": "https://x.com/Pawe66862800/status/2082307300224557339",
+                    "source": "@Pawe66862800",
+                    "date": "Wed Jul 29 03:28:42 +0000 2026",
+                    "metrics": {
+                      "favorites": 8,
+                      "retweets": 0,
+                      "views": "346"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Kết quả tìm kiếm cho từ khóa \"threads city\" không cho thấy các bài viết cụ thể nào mang tính chất gây tranh cãi về một chủ đề chung. Các kết quả thu được bao gồm:\n\n*   **Tranh luận cá nhân:** Một bài đăng từ tài khoản `@Immaculata_City` đề cập đến việc tranh cãi về ý định trong phần bình luận giữa các người dùng.\n*   **Thông tin công nghệ/đô thị:** Các bài viết về sự phát triển AI tại Stockholm, một video về thang cuốn tại Vincom Center (TP.HCM), hướng dẫn tạo video AI với chủ đề \"thành phố tương lai\", và tin tức giải trí về Emmy Rossum tại New York.\n\nHiện tại không có dữ liệu nào cho thấy \"threads city\" là một chủ đề tranh cãi nổi bật. Nếu bạn đang tìm kiếm một sự kiện hoặc chủ đề cụ thể hơn, vui lòng cung cấp thêm thông tin chi tiết.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "threads city",
+            "search_type": "Latest"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "threads city",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@Catholic_Haze @SteveSkojec I also love how you (someone who doesn't follow me and has never commented on any of my thre",
+                "summary": "@Catholic_Haze @SteveSkojec I also love how you (someone who doesn't follow me and has never commented on any of my threads before) is up here in my replies nitpicking my intentions when he's the one who came into MY comments, not me him.",
+                "url": "https://x.com/Immaculata_City/status/2082449575097389231",
+                "source": "@Immaculata_City",
+                "date": "Wed Jul 29 12:54:03 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "8"
+                }
+              },
+              {
+                "title": "Sweden’s #AI Advantage Offers Five Lessons For Global Leaders. Per @Dealroomco, Stockholm now holds the highest concentr",
+                "summary": "Sweden’s #AI Advantage Offers Five Lessons For Global Leaders. Per @Dealroomco, Stockholm now holds the highest concentration of #unicorns of any city outside #SiliconValley. By @sandy_carter via @Forbes \n\nhttps://t.co/820NrOwqSs #NordicMade #NordicAI #swedentech #sthlmtech",
+                "url": "https://x.com/siliconvikings/status/2082434733439418375",
+                "source": "@siliconvikings",
+                "date": "Wed Jul 29 11:55:04 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "37"
+                }
+              },
+              {
+                "title": "Escalator at Vincom Center 💥🫵",
+                "summary": "Escalator at Vincom Center 💥🫵\n Dong Khoi, Ho Chi Minh City,\n  Vietnam🫵🫵😳💥\n\nVc From Threads👇\n ( linglingkwongphofficial ) https://t.co/z4Mz5vjhLj",
+                "url": "https://x.com/faridantr/status/2082346928587555042",
+                "source": "@faridantr",
+                "date": "Wed Jul 29 06:06:10 +0000 2026",
+                "metrics": {
+                  "favorites": 30,
+                  "retweets": 7,
+                  "views": "1241"
+                }
+              },
+              {
+                "title": "Seedance 2.0 Prompt: Cinematic Anime Video Scene",
+                "summary": "Seedance 2.0 Prompt: Cinematic Anime Video Scene\n\nAnimate the provided first frame into a 15-second cinematic superhero crossover video in 16:9 horizontal format. Keep the same two original heroes, same rainy neon rooftop, same futuristic city skyline, same crimson web energy, same cyan arc-shield energy, and same high-end stylized superhero animation style throughout the entire video.\nSTYLE:\nCinematic superhero animation, high-end stylized 3D, comic-book action, rain-soaked neon city, dramatic rim lighting, fast acrobatic movement, powerful shield defense, energy trails, sparks, mist, rooftop reflections, polished action short.\nCHARACTER LOCK:\nExactly two heroes appear.\nWeb Hunter is always the agile black-and-crimson web hero with glowing red web lines, hooded mask, white lens eyes, and kinetic crimson web threads.\nArc Guardian is always the tall navy-silver armored protector with cyan chest core, blue visor, circular energy shield, and defensive arc-light powers.\nDo not swap powers, colors, suits, body types, or identities. No existing superhero IP.\nTIMELINE:\n0–1.5s:\nStart from the first frame. Web Hunter crouches low on the wet rooftop while Arc Guardian raises his cyan shield. Rain falls, neon reflects on the ground, and both look toward an incoming threat.\n1.5–3s:\nClose-up montage: Web Hunter’s lens eyes narrow as crimson energy runs through his glove; Arc Guardian’s chest core brightens and shield expands.\n3–4.5s:\nA dark flying drone beast dives from the misty sky. Web Hunter launches upward, firing two crimson web lines toward rooftop antennas.\n4.5–6s:\nArc Guardian blocks the drone’s energy blast with a circular cyan barrier. Sparks, rain, and steam explode outward.\n6–7.5s:\nWeb Hunter swings across the frame in an aerial flip, passes over Arc Guardian’s shield, and lands on the drone’s back.\n7.5–9s:\nWeb Hunter wraps the drone in glowing crimson web threads. Arc Guardian pushes forward with his shield, driving the drone toward the rooftop edge.\n9–10.5s:\nThe drone breaks partially free and releases a shockwave. Rooftop tiles crack, rainwater splashes, and Web Hunter skids backward.\n10.5–12s:\nWeb Hunter shoots a web line to Arc Guardian’s shield. Arc Guardian spins the shield, allowing Web Hunter to sling around him in a fast circular orbit.\n12–13.5s:\nTheir powers combine: crimson web threads spiral around a cyan energy sphere, forming a glowing net in midair.\n13.5–15s:\nFinal hero moment. The combined red-blue net traps the drone above the rooftop. Web Hunter lands in a low crouch in the foreground; Arc Guardian stands behind him with shield raised. End on a powerful team-up pose against the rainy neon skyline.\nCAMERA:\nUse cinematic action camera language: low rooftop opening shot, hero close-ups, upward launch shot, shield impact shot, aerial swing tracking, orbit move, final wide hero frame. Keep action readable and energetic.\nMOTION:\nWeb Hunter moves fast and acrobatically: crouch, leap, swing, flip, land, web-wrap.\nArc Guardian moves solidly and powerfully: shield raise, block, push, spin, final guard stance.\nRain, cape panels, web lines, shield energy, sparks, steam, and reflections move naturally.\nLIGHTING:\nDark blue night city, neon magenta reflections, crimson web glow, cyan shield glow, white rain highlights, dramatic superhero rim lighting.\nENDING:\nEnd with exactly two heroes in a clean team-up hero pose, Web Hunter crouched forward, Arc Guardian standing behind, trapped drone suspended in a red-cyan energy web above them.",
+                "url": "https://x.com/apob_ai/status/2082315244240855268",
+                "source": "@apob_ai",
+                "date": "Wed Jul 29 04:00:16 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "352"
+                }
+              },
+              {
+                "title": "Emmy Rossum stuns in a bold red look while promoting Furious on Today in New York City 28.07.2026",
+                "summary": "Emmy Rossum stuns in a bold red look while promoting Furious on Today in New York City 28.07.2026\n#EmmyRossum \n\nhttps://t.co/zraqn8rI4W https://t.co/qxu9WdZlLy",
+                "url": "https://x.com/Pawe66862800/status/2082307300224557339",
+                "source": "@Pawe66862800",
+                "date": "Wed Jul 29 03:28:42 +0000 2026",
+                "metrics": {
+                  "favorites": 8,
+                  "retweets": 0,
+                  "views": "346"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T19:58:38"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T19:59:03",
+      "user": "tìm 1 vài bài viết mới trên threads",
+      "status": "answered",
+      "assistant_text": "Dưới đây là một số bài viết mới liên quan đến nền tảng Threads được ghi nhận gần đây:\n\n*   **Trải nghiệm người dùng và tranh cãi:** Một nghệ sĩ đã chia sẻ về việc xóa ứng dụng Threads sau khi bị chỉ trích gay gắt trên nền tảng này và đã có những phản hồi mạnh mẽ tới người dùng tại đó (Nguồn: [@obozrevatel_ua](https://x.com/obozrevatel_ua/status/2082450819983835140)).\n*   **Thảo luận về quan điểm xã hội:** Một người dùng đề cập đến việc các bài đăng phản đối LGBT trên Threads thường xuyên bị cộng đồng tại đây phản ứng dữ dội (Nguồn: [@wekimiler](https://x.com/wekimiler/status/2082450641490952432)).\n*   **Hoạt động cá nhân:**\n    *   Một người dùng chia sẻ về việc quay lại sử dụng Threads sau một thời gian dài và đăng tải lại nội dung từ Instagram (Nguồn: [@zundafriends](https://x.com/zundafriends/status/2082450704682373227)).\n    *   Các thảo luận khác xoay quanh việc chia sẻ nội dung gốc và quan điểm về sự tự do ngôn luận trên các nền tảng mạng xã hội (Nguồn: [@_hugc_](https://x.com/_hugc_/status/2082450830850965726), [@TkHaixiao](https://x.com/TkHaixiao/status/2082450748936437942)).",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "query": "Threads",
+                "search_type": "Latest"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "query": "Threads",
+                "search_type": "Latest"
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "Threads",
+                "search_type": "Latest",
+                "items": [
+                  {
+                    "title": "@bjs_alejo2 Haber visto el original en threads&gt;&gt;&gt;",
+                    "summary": "@bjs_alejo2 Haber visto el original en threads&gt;&gt;&gt;",
+                    "url": "https://x.com/_hugc_/status/2082450830850965726",
+                    "source": "@_hugc_",
+                    "date": "Wed Jul 29 12:59:02 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "Артистка заявила, що видалила застосунок Threads, де її найбільше хейтили, і гнівно звернулася до користувачів платформи",
+                    "summary": "Артистка заявила, що видалила застосунок Threads, де її найбільше хейтили, і гнівно звернулася до користувачів платформи\n\nПодробиці: https://t.co/QMZ2n0T7d0 https://t.co/t00kzOqnfz",
+                    "url": "https://x.com/obozrevatel_ua/status/2082450819983835140",
+                    "source": "@obozrevatel_ua",
+                    "date": "Wed Jul 29 12:59:00 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "4"
+                    }
+                  },
+                  {
+                    "title": "O dia em que vocês finalmente aceitarem que não existe circunstância, que não existe nada que possa te tirar sua manifes",
+                    "summary": "O dia em que vocês finalmente aceitarem que não existe circunstância, que não existe nada que possa te tirar sua manifestação, aí acabam as threads e posts. Você só precisa decidir🖕🏼 https://t.co/cJdBCp0MRl",
+                    "url": "https://x.com/TkHaixiao/status/2082450748936437942",
+                    "source": "@TkHaixiao",
+                    "date": "Wed Jul 29 12:58:43 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "諸般の理由で最近Threadsを少し動かそうとしていてインスタからの再掲が一番早いからちょこちょこやっているのだけど",
+                    "summary": "諸般の理由で最近Threadsを少し動かそうとしていてインスタからの再掲が一番早いからちょこちょこやっているのだけど\nその関係でひさびさに開いて｢懐かしい！｣となるなどした\nもう2年以上経つのね\n\n【歌ってみた】ルーキー/DECO*27【桜.com】\nhttps://t.co/pu10MsWDrz",
+                    "url": "https://x.com/zundafriends/status/2082450704682373227",
+                    "source": "@zundafriends",
+                    "date": "Wed Jul 29 12:58:32 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "7"
+                    }
+                  },
+                  {
+                    "title": "@hayazakitwt Gk tau ya. Beberapa kali nemu postingan org yg nolak LGBT di Threads malah diserbu",
+                    "summary": "@hayazakitwt Gk tau ya. Beberapa kali nemu postingan org yg nolak LGBT di Threads malah diserbu",
+                    "url": "https://x.com/wekimiler/status/2082450641490952432",
+                    "source": "@wekimiler",
+                    "date": "Wed Jul 29 12:58:17 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "2"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là một số bài viết mới liên quan đến nền tảng Threads được ghi nhận gần đây:\n\n*   **Trải nghiệm người dùng và tranh cãi:** Một nghệ sĩ đã chia sẻ về việc xóa ứng dụng Threads sau khi bị chỉ trích gay gắt trên nền tảng này và đã có những phản hồi mạnh mẽ tới người dùng tại đó (Nguồn: [@obozrevatel_ua](https://x.com/obozrevatel_ua/status/2082450819983835140)).\n*   **Thảo luận về quan điểm xã hội:** Một người dùng đề cập đến việc các bài đăng phản đối LGBT trên Threads thường xuyên bị cộng đồng tại đây phản ứng dữ dội (Nguồn: [@wekimiler](https://x.com/wekimiler/status/2082450641490952432)).\n*   **Hoạt động cá nhân:**\n    *   Một người dùng chia sẻ về việc quay lại sử dụng Threads sau một thời gian dài và đăng tải lại nội dung từ Instagram (Nguồn: [@zundafriends](https://x.com/zundafriends/status/2082450704682373227)).\n    *   Các thảo luận khác xoay quanh việc chia sẻ nội dung gốc và quan điểm về sự tự do ngôn luận trên các nền tảng mạng xã hội (Nguồn: [@_hugc_](https://x.com/_hugc_/status/2082450830850965726), [@TkHaixiao](https://x.com/TkHaixiao/status/2082450748936437942)).",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "Threads",
+            "search_type": "Latest"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "Threads",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@bjs_alejo2 Haber visto el original en threads&gt;&gt;&gt;",
+                "summary": "@bjs_alejo2 Haber visto el original en threads&gt;&gt;&gt;",
+                "url": "https://x.com/_hugc_/status/2082450830850965726",
+                "source": "@_hugc_",
+                "date": "Wed Jul 29 12:59:02 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Артистка заявила, що видалила застосунок Threads, де її найбільше хейтили, і гнівно звернулася до користувачів платформи",
+                "summary": "Артистка заявила, що видалила застосунок Threads, де її найбільше хейтили, і гнівно звернулася до користувачів платформи\n\nПодробиці: https://t.co/QMZ2n0T7d0 https://t.co/t00kzOqnfz",
+                "url": "https://x.com/obozrevatel_ua/status/2082450819983835140",
+                "source": "@obozrevatel_ua",
+                "date": "Wed Jul 29 12:59:00 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "4"
+                }
+              },
+              {
+                "title": "O dia em que vocês finalmente aceitarem que não existe circunstância, que não existe nada que possa te tirar sua manifes",
+                "summary": "O dia em que vocês finalmente aceitarem que não existe circunstância, que não existe nada que possa te tirar sua manifestação, aí acabam as threads e posts. Você só precisa decidir🖕🏼 https://t.co/cJdBCp0MRl",
+                "url": "https://x.com/TkHaixiao/status/2082450748936437942",
+                "source": "@TkHaixiao",
+                "date": "Wed Jul 29 12:58:43 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "諸般の理由で最近Threadsを少し動かそうとしていてインスタからの再掲が一番早いからちょこちょこやっているのだけど",
+                "summary": "諸般の理由で最近Threadsを少し動かそうとしていてインスタからの再掲が一番早いからちょこちょこやっているのだけど\nその関係でひさびさに開いて｢懐かしい！｣となるなどした\nもう2年以上経つのね\n\n【歌ってみた】ルーキー/DECO*27【桜.com】\nhttps://t.co/pu10MsWDrz",
+                "url": "https://x.com/zundafriends/status/2082450704682373227",
+                "source": "@zundafriends",
+                "date": "Wed Jul 29 12:58:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "7"
+                }
+              },
+              {
+                "title": "@hayazakitwt Gk tau ya. Beberapa kali nemu postingan org yg nolak LGBT di Threads malah diserbu",
+                "summary": "@hayazakitwt Gk tau ya. Beberapa kali nemu postingan org yg nolak LGBT di Threads malah diserbu",
+                "url": "https://x.com/wekimiler/status/2082450641490952432",
+                "source": "@wekimiler",
+                "date": "Wed Jul 29 12:58:17 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "2"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T19:59:10"
+    }
+  ]
+}

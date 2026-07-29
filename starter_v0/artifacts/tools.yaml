@@ -152,3 +152,25 @@ tools:
         max_pages: {type: integer, default: 5}
         max_chars: {type: integer, default: 8000}
       required: [arxiv_url]
+
+  - name: threads_timeline
+    description: >-
+      Retrieve recent posts FROM one identified public Threads account/username. Use when the user specifically asks for posts on Threads from a user/account.
+    parameters:
+      type: object
+      properties:
+        username: {type: string, description: "Threads username without @."}
+        limit: {type: integer, default: 5, minimum: 1, maximum: 20, description: "Number of recent posts requested."}
+      required: [username]
+
+  - name: threads_search
+    description: >-
+      Search public posts or topics specifically on Threads. Use when the user explicitly requests searching on Threads (Meta Threads social network).
+    parameters:
+      type: object
+      properties:
+        query: {type: string, description: "Exact subject or keyword to search on Threads."}
+        search_type: {type: string, enum: [recent, top], default: "recent", description: "top for popular posts; recent otherwise."}
+        limit: {type: integer, default: 5, minimum: 1, maximum: 20, description: "Number of posts requested."}
+      required: [query]
+

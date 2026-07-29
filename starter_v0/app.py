@@ -105,7 +105,7 @@ st.caption("Evidence-driven web and social research with visible tool traces.")
 with st.sidebar:
     st.header("Run configuration")
     provider_name = st.selectbox("Provider", ["gemini", "openrouter", "openai", "anthropic"], index=0)
-    version = st.text_input("Artifact version", value="v3")
+    version = st.text_input("Artifact version", value="v4")
     model_default = "gemini-3.1-flash-lite" if provider_name == "gemini" else ""
     model_text = st.text_input("Model override", value=model_default)
     selected_model = model_text.strip() or None

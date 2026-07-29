@@ -1,0 +1,73 @@
+{
+  "transcript_id": "v4_gemini_ui_20260729T200155263741",
+  "version": "v4",
+  "artifact_version": "v4+pce5d62a101f1+t3e52e34d4c03",
+  "prompt_hash": "ce5d62a101f1f5cbf34e4e6267583214a34e58ac848b2a7bc793072b92853ec1",
+  "tools_hash": "3e52e34d4c036c260d4a080b70cb752a6f285a334d0471cfe0baba3ad1ef0a84",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T20:01:55",
+  "updated_at": "2026-07-29T20:02:15",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T20:02:11",
+      "user": "tìm các bài viết gây tranh cãi trên threads",
+      "status": "answered",
+      "assistant_text": "Rất tiếc, hiện tại tôi không thể thực hiện tìm kiếm trực tiếp các bài viết trên Threads do lỗi kỹ thuật với công cụ tìm kiếm chuyên biệt cho nền tảng này.\n\nNếu bạn có một chủ đề cụ thể hoặc một đường dẫn (URL) bài viết trên Threads mà bạn muốn tôi phân tích hoặc tóm tắt, vui lòng cung cấp thông tin đó, tôi sẽ hỗ trợ bạn ngay lập tức.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "threads_search",
+              "args": {
+                "search_type": "recent",
+                "query": "tranh cãi"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "threads_search",
+              "args": {
+                "search_type": "recent",
+                "query": "tranh cãi"
+              },
+              "result": {
+                "error": "unknown_tool",
+                "message": "No local implementation for threads_search"
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Rất tiếc, hiện tại tôi không thể thực hiện tìm kiếm trực tiếp các bài viết trên Threads do lỗi kỹ thuật với công cụ tìm kiếm chuyên biệt cho nền tảng này.\n\nNếu bạn có một chủ đề cụ thể hoặc một đường dẫn (URL) bài viết trên Threads mà bạn muốn tôi phân tích hoặc tóm tắt, vui lòng cung cấp thông tin đó, tôi sẽ hỗ trợ bạn ngay lập tức.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "threads_search",
+          "args": {
+            "search_type": "recent",
+            "query": "tranh cãi"
+          },
+          "result": {
+            "error": "unknown_tool",
+            "message": "No local implementation for threads_search"
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T20:02:15"
+    }
+  ]
+}

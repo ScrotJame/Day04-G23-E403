@@ -1,0 +1,199 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T194010675907",
+  "version": "v3",
+  "artifact_version": "v3+p0d99618e42b3+td0034a7d0c79",
+  "prompt_hash": "0d99618e42b3242012248d29a5805fd639f0049488c40cc73d152a5bcb063c11",
+  "tools_hash": "d0034a7d0c79f70be27b7bc5d383a87efa48db03d6c2564737bc0f7b5285135a",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T19:40:10",
+  "updated_at": "2026-07-29T19:40:51",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T19:40:39",
+      "user": "tìm các bài viết có nhiều tranh cãi trên threads",
+      "status": "answered",
+      "assistant_text": "Dưới đây là một số bài viết liên quan đến các chủ đề gây tranh cãi trên mạng xã hội (được tổng hợp từ các nguồn công khai):\n\n*   **Đấu tố trên mạng:** Bài viết thảo luận về hiện tượng đám đông tự biến mình thành \"tòa án\" để phán xét người khác trên không gian mạng [Nguồn: @thoibao_de](https://x.com/thoibao_de/status/2081699539711308273).\n*   **Tranh cãi giữa cộng đồng fan:** Một bài viết đề cập đến sự xung đột quan điểm giữa fan Thái Lan và Trung Quốc, nhấn mạnh vào việc bảo vệ đồng bào của mỗi bên [Nguồn: @TranLavender](https://x.com/TranLavender/status/2082360831661232514).\n*   **Drama đời sống:** Các bài viết chia sẻ về những câu chuyện đời tư, ngoại tình gây xôn xao dư luận [Nguồn: @viethungbkeps](https://x.com/viethungbkeps/status/2082436180336132410).\n*   **Tâm lý trong đầu tư Crypto:** Mặc dù mang tính chất chia sẻ kinh nghiệm, nhưng chủ đề về tâm lý giao dịch (FOMO, FUD, \"trả thù\" thị trường) thường xuyên là tâm điểm của các cuộc tranh luận gay gắt trong cộng đồng tài chính [Nguồn: @truonggiangle99](https://x.com/truonggiangle99/status/2079740605056602403).\n\n*Lưu ý: Các kết quả trên được thu thập từ các nền tảng mạng xã hội công khai và phản ánh các chủ đề đang được thảo luận, không giới hạn riêng biệt trên nền tảng Threads.*",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "query": "tranh cãi Threads",
+                "search_type": "Top"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "query": "tranh cãi Threads",
+                "search_type": "Top"
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "tranh cãi Threads",
+                "search_type": "Top",
+                "items": [
+                  {
+                    "title": "Việc lùm xùm này liên quan giữa fan Thái và Trung, họ đều có quan điểm là bảo vệ đồng bào của họ.",
+                    "summary": "Việc lùm xùm này liên quan giữa fan Thái và Trung, họ đều có quan điểm là bảo vệ đồng bào của họ.\n\nMình là fan quốc tế, mình chỉ chú ý support cho PS thôi, ko nên ý kiến và can dự vào. Mình vẫn dùng hagtag 2 em để trend riêng thôi.",
+                    "url": "https://x.com/TranLavender/status/2082360831661232514",
+                    "source": "@TranLavender",
+                    "date": "Wed Jul 29 07:01:25 +0000 2026",
+                    "metrics": {
+                      "favorites": 1,
+                      "retweets": 0,
+                      "views": "147"
+                    }
+                  },
+                  {
+                    "title": "Ranh giới giữa \"huyền thoại\" và \"tai họa\" đôi khi chỉ cách nhau đúng 0.1 giây! 😱 https://t.co/9Q6yr07UTE",
+                    "summary": "Ranh giới giữa \"huyền thoại\" và \"tai họa\" đôi khi chỉ cách nhau đúng 0.1 giây! 😱 https://t.co/9Q6yr07UTE",
+                    "url": "https://x.com/tbros6868/status/2082438899272671543",
+                    "source": "@tbros6868",
+                    "date": "Wed Jul 29 12:11:38 +0000 2026",
+                    "metrics": {
+                      "favorites": 13,
+                      "retweets": 0,
+                      "views": "728"
+                    }
+                  },
+                  {
+                    "title": "Thị trường crypto không bao giờ ngủ, và tâm lý của một người trade coin cũng vậy. ",
+                    "summary": "Thị trường crypto không bao giờ ngủ, và tâm lý của một người trade coin cũng vậy. \n\nBiểu đồ nến xanh đỏ không chỉ phản ánh dòng tiền, mà còn là bức tranh trần trụi nhất về cảm xúc con người. \n\nĐể \"sống dai\" trong thị trường này, việc hiểu rõ diễn biến tâm lý của chính mình còn quan trọng hơn cả việc phân tích kỹ thuật. Nếu bạn tâm lý yếu thì bạn không hữu duyên làm trade.\n\nDưới đây là những cạm bẫy tâm lý kinh điển nhất mà hầu như anh em nào bước chân vào thị trường cũng phải trải qua.\n\n✦ Cơn Say FOMO (Sợ Bỏ Lỡ Cơ Hội)\nĐây là \"kẻ hủy diệt\" tài khoản phổ biến nhất. Khi một đồng coin liên tục dựng cột xanh, cộng đồng shill (hô hào) rầm rộ trên X hay Telegram, tâm lý chung là sợ người khác giàu mất phần mình.\n\n• Biểu hiện: Mua đuổi bất chấp giá đang ở đỉnh, bỏ qua mọi phân tích vì nghĩ rằng \"nó sẽ còn bay nữa\" (to the moon).\n\n• Hậu quả: Trở thành người \"đu đỉnh\" (bagholder) vĩ đại khi cá mập bắt đầu xả hàng (dump).\n\n✦ Nỗi Ám Ảnh FUD (Sợ Hãi, Lưỡng Lự và Hoài Nghi)\nTrái ngược với FOMO là FUD. Đây là lúc thị trường chìm trong sắc đỏ, tin tức xấu bủa vây (sàn sập, SEC kiện tụng, v.v.).\n\n• Biểu hiện: Cảm thấy hoảng loạn, mất niềm tin vào dự án và quyết định bán tháo toàn bộ danh mục ngay vùng đáy.\n\n• Hậu quả: Hình thành \"đôi tay giấy\" (paper hands). Bạn vừa cắt lỗ xong thì thị trường lập tức rút chân và hồi phục.\n\n✦ Hội Chứng Ảo Tưởng Sức Mạnh (Lòng Tham Trong Uptrend)\nKhi thị trường bước vào mùa uptrend (giá tăng giá), mua con gì cũng trúng. Lúc này, trader dễ rơi vào trạng thái hưng phấn tột độ (euphoria).\n\n• Biểu hiện: Nghĩ rằng mình là một thiên tài đầu tư. Bắt đầu khinh thường những khoản lãi nhỏ, không thèm chốt lời (take profit) vì tin rằng tài khoản sẽ còn x10, x100.\n\n• Hậu quả: Khi thị trường đảo chiều (đông đến), những khoản lãi khổng lồ bốc hơi nhanh chóng, thậm chí chia năm xẻ bảy tài khoản chỉ vì không biết đâu là đủ.\n\n✦ \"Trả Thù\" Thị Trường (Revenge Trading)\nSau khi bị quét stop-loss (cắt lỗ) hoặc cháy lệnh Future, tâm lý cay cú xuất hiện.\n\n• Biểu hiện: Muốn gỡ lại tiền ngay lập tức. Gấp đôi khối lượng đi lệnh, tăng đòn bẩy (leverage) hoặc vào lệnh vô tội vạ không theo một kế hoạch nào.\n\n• Hậu quả: Chuỗi thua lỗ kéo dài. Tài khoản nhanh chóng bị thanh lý (liquidated) về con số không.\n\n✦ Gồng Lỗ Giỏi Hơn Gồng Lãi\nĐây là một nghịch lý tâm lý rất con người. Khi đang lãi 10-20%, trader thường có xu hướng bồn chồn, muốn chốt ngay cho an toàn. Nhưng khi lỗ 50%, họ lại bất ngờ trở thành những \"diamond hands\" (người nắm giữ kiên định) bất đắc dĩ.\n\n• Biểu hiện: Xóa app, không dám nhìn tài khoản, tự nhủ \"chưa bán là chưa lỗ\" và chuyển từ vị thế lướt sóng (trade ngắn hạn) sang hold dài hạn (ôm coin) một cách bị động.\n\n• Hậu quả: Chôn vốn trong nhiều năm, hoặc mất trắng nếu đồng coin đó bị hủy niêm yết (delist).\n\n✔ Cách \"Sống Sót\" Qua Trò Chơi Tâm Lý\nĐể không bị thị trường thao túng cảm xúc, anh em cần trang bị cho mình một cái đầu lạnh:\n\n• Có kỷ luật thép: Luôn đặt mức cắt lỗ (stop-loss) và điểm chốt lời (take profit) trước khi vào bất kỳ lệnh nào.\n\n• Chỉ chơi bằng tiền nhàn rỗi: Không vay mượn, không dùng tiền sinh hoạt. Chỉ khi tâm lý không bị áp lực cơm áo gạo tiền, bạn mới có thể đưa ra quyết định sáng suốt.\n\n• Biết đứng ngoài quan sát: Không phải lúc nào cũng cần phải vào lệnh. Tiền mặt (USDT) đôi khi chính là một vị thế tốt nhất khi thị trường quá rủi ro.\n\n• Sống lành mạnh: Không rượu bia tập thể dục đều đặn, ăn uống đầy đủ không thẩm du.\n\nTrong thế giới Web3, phân tích kỹ thuật chỉ là công cụ, còn tâm lý mới là yếu tố quyết định ai là người giữ được tiền khi rời khỏi bàn chơi. @quipnetwork",
+                    "url": "https://x.com/truonggiangle99/status/2079740605056602403",
+                    "source": "@truonggiangle99",
+                    "date": "Wed Jul 22 01:29:34 +0000 2026",
+                    "metrics": {
+                      "favorites": 75,
+                      "retweets": 2,
+                      "views": "45365"
+                    }
+                  },
+                  {
+                    "title": "🫣Ăn cơm chưa cả nhà, lên hóng \"Drama\" nào",
+                    "summary": "🫣Ăn cơm chưa cả nhà, lên hóng \"Drama\" nào\n😳Còn gì đau đớn hơn?\n👉Vợ đi nhà nghỉ với bồ, đến lúc về nhà vẫn còn nhắn tin hỏi nhau: \"Hôm nay có sướng không?\" 💔\n🤔Nhiều em làm mẹ, làm vợ không thích cứ thích đi làm phò là sao ta? https://t.co/y1dgnpfh9V",
+                    "url": "https://x.com/viethungbkeps/status/2082436180336132410",
+                    "source": "@viethungbkeps",
+                    "date": "Wed Jul 29 12:00:49 +0000 2026",
+                    "metrics": {
+                      "favorites": 1,
+                      "retweets": 0,
+                      "views": "276"
+                    }
+                  },
+                  {
+                    "title": "Đấu tố trên mạng: Khi đám đông trở thành “tòa án”",
+                    "summary": "Đấu tố trên mạng: Khi đám đông trở thành “tòa án”\n  \n    https://t.co/d9EmRbpUfc",
+                    "url": "https://x.com/thoibao_de/status/2081699539711308273",
+                    "source": "@thoibao_de",
+                    "date": "Mon Jul 27 11:13:41 +0000 2026",
+                    "metrics": {
+                      "favorites": 5,
+                      "retweets": 0,
+                      "views": "3467"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là một số bài viết liên quan đến các chủ đề gây tranh cãi trên mạng xã hội (được tổng hợp từ các nguồn công khai):\n\n*   **Đấu tố trên mạng:** Bài viết thảo luận về hiện tượng đám đông tự biến mình thành \"tòa án\" để phán xét người khác trên không gian mạng [Nguồn: @thoibao_de](https://x.com/thoibao_de/status/2081699539711308273).\n*   **Tranh cãi giữa cộng đồng fan:** Một bài viết đề cập đến sự xung đột quan điểm giữa fan Thái Lan và Trung Quốc, nhấn mạnh vào việc bảo vệ đồng bào của mỗi bên [Nguồn: @TranLavender](https://x.com/TranLavender/status/2082360831661232514).\n*   **Drama đời sống:** Các bài viết chia sẻ về những câu chuyện đời tư, ngoại tình gây xôn xao dư luận [Nguồn: @viethungbkeps](https://x.com/viethungbkeps/status/2082436180336132410).\n*   **Tâm lý trong đầu tư Crypto:** Mặc dù mang tính chất chia sẻ kinh nghiệm, nhưng chủ đề về tâm lý giao dịch (FOMO, FUD, \"trả thù\" thị trường) thường xuyên là tâm điểm của các cuộc tranh luận gay gắt trong cộng đồng tài chính [Nguồn: @truonggiangle99](https://x.com/truonggiangle99/status/2079740605056602403).\n\n*Lưu ý: Các kết quả trên được thu thập từ các nền tảng mạng xã hội công khai và phản ánh các chủ đề đang được thảo luận, không giới hạn riêng biệt trên nền tảng Threads.*",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "tranh cãi Threads",
+            "search_type": "Top"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "tranh cãi Threads",
+            "search_type": "Top",
+            "items": [
+              {
+                "title": "Việc lùm xùm này liên quan giữa fan Thái và Trung, họ đều có quan điểm là bảo vệ đồng bào của họ.",
+                "summary": "Việc lùm xùm này liên quan giữa fan Thái và Trung, họ đều có quan điểm là bảo vệ đồng bào của họ.\n\nMình là fan quốc tế, mình chỉ chú ý support cho PS thôi, ko nên ý kiến và can dự vào. Mình vẫn dùng hagtag 2 em để trend riêng thôi.",
+                "url": "https://x.com/TranLavender/status/2082360831661232514",
+                "source": "@TranLavender",
+                "date": "Wed Jul 29 07:01:25 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "147"
+                }
+              },
+              {
+                "title": "Ranh giới giữa \"huyền thoại\" và \"tai họa\" đôi khi chỉ cách nhau đúng 0.1 giây! 😱 https://t.co/9Q6yr07UTE",
+                "summary": "Ranh giới giữa \"huyền thoại\" và \"tai họa\" đôi khi chỉ cách nhau đúng 0.1 giây! 😱 https://t.co/9Q6yr07UTE",
+                "url": "https://x.com/tbros6868/status/2082438899272671543",
+                "source": "@tbros6868",
+                "date": "Wed Jul 29 12:11:38 +0000 2026",
+                "metrics": {
+                  "favorites": 13,
+                  "retweets": 0,
+                  "views": "728"
+                }
+              },
+              {
+                "title": "Thị trường crypto không bao giờ ngủ, và tâm lý của một người trade coin cũng vậy. ",
+                "summary": "Thị trường crypto không bao giờ ngủ, và tâm lý của một người trade coin cũng vậy. \n\nBiểu đồ nến xanh đỏ không chỉ phản ánh dòng tiền, mà còn là bức tranh trần trụi nhất về cảm xúc con người. \n\nĐể \"sống dai\" trong thị trường này, việc hiểu rõ diễn biến tâm lý của chính mình còn quan trọng hơn cả việc phân tích kỹ thuật. Nếu bạn tâm lý yếu thì bạn không hữu duyên làm trade.\n\nDưới đây là những cạm bẫy tâm lý kinh điển nhất mà hầu như anh em nào bước chân vào thị trường cũng phải trải qua.\n\n✦ Cơn Say FOMO (Sợ Bỏ Lỡ Cơ Hội)\nĐây là \"kẻ hủy diệt\" tài khoản phổ biến nhất. Khi một đồng coin liên tục dựng cột xanh, cộng đồng shill (hô hào) rầm rộ trên X hay Telegram, tâm lý chung là sợ người khác giàu mất phần mình.\n\n• Biểu hiện: Mua đuổi bất chấp giá đang ở đỉnh, bỏ qua mọi phân tích vì nghĩ rằng \"nó sẽ còn bay nữa\" (to the moon).\n\n• Hậu quả: Trở thành người \"đu đỉnh\" (bagholder) vĩ đại khi cá mập bắt đầu xả hàng (dump).\n\n✦ Nỗi Ám Ảnh FUD (Sợ Hãi, Lưỡng Lự và Hoài Nghi)\nTrái ngược với FOMO là FUD. Đây là lúc thị trường chìm trong sắc đỏ, tin tức xấu bủa vây (sàn sập, SEC kiện tụng, v.v.).\n\n• Biểu hiện: Cảm thấy hoảng loạn, mất niềm tin vào dự án và quyết định bán tháo toàn bộ danh mục ngay vùng đáy.\n\n• Hậu quả: Hình thành \"đôi tay giấy\" (paper hands). Bạn vừa cắt lỗ xong thì thị trường lập tức rút chân và hồi phục.\n\n✦ Hội Chứng Ảo Tưởng Sức Mạnh (Lòng Tham Trong Uptrend)\nKhi thị trường bước vào mùa uptrend (giá tăng giá), mua con gì cũng trúng. Lúc này, trader dễ rơi vào trạng thái hưng phấn tột độ (euphoria).\n\n• Biểu hiện: Nghĩ rằng mình là một thiên tài đầu tư. Bắt đầu khinh thường những khoản lãi nhỏ, không thèm chốt lời (take profit) vì tin rằng tài khoản sẽ còn x10, x100.\n\n• Hậu quả: Khi thị trường đảo chiều (đông đến), những khoản lãi khổng lồ bốc hơi nhanh chóng, thậm chí chia năm xẻ bảy tài khoản chỉ vì không biết đâu là đủ.\n\n✦ \"Trả Thù\" Thị Trường (Revenge Trading)\nSau khi bị quét stop-loss (cắt lỗ) hoặc cháy lệnh Future, tâm lý cay cú xuất hiện.\n\n• Biểu hiện: Muốn gỡ lại tiền ngay lập tức. Gấp đôi khối lượng đi lệnh, tăng đòn bẩy (leverage) hoặc vào lệnh vô tội vạ không theo một kế hoạch nào.\n\n• Hậu quả: Chuỗi thua lỗ kéo dài. Tài khoản nhanh chóng bị thanh lý (liquidated) về con số không.\n\n✦ Gồng Lỗ Giỏi Hơn Gồng Lãi\nĐây là một nghịch lý tâm lý rất con người. Khi đang lãi 10-20%, trader thường có xu hướng bồn chồn, muốn chốt ngay cho an toàn. Nhưng khi lỗ 50%, họ lại bất ngờ trở thành những \"diamond hands\" (người nắm giữ kiên định) bất đắc dĩ.\n\n• Biểu hiện: Xóa app, không dám nhìn tài khoản, tự nhủ \"chưa bán là chưa lỗ\" và chuyển từ vị thế lướt sóng (trade ngắn hạn) sang hold dài hạn (ôm coin) một cách bị động.\n\n• Hậu quả: Chôn vốn trong nhiều năm, hoặc mất trắng nếu đồng coin đó bị hủy niêm yết (delist).\n\n✔ Cách \"Sống Sót\" Qua Trò Chơi Tâm Lý\nĐể không bị thị trường thao túng cảm xúc, anh em cần trang bị cho mình một cái đầu lạnh:\n\n• Có kỷ luật thép: Luôn đặt mức cắt lỗ (stop-loss) và điểm chốt lời (take profit) trước khi vào bất kỳ lệnh nào.\n\n• Chỉ chơi bằng tiền nhàn rỗi: Không vay mượn, không dùng tiền sinh hoạt. Chỉ khi tâm lý không bị áp lực cơm áo gạo tiền, bạn mới có thể đưa ra quyết định sáng suốt.\n\n• Biết đứng ngoài quan sát: Không phải lúc nào cũng cần phải vào lệnh. Tiền mặt (USDT) đôi khi chính là một vị thế tốt nhất khi thị trường quá rủi ro.\n\n• Sống lành mạnh: Không rượu bia tập thể dục đều đặn, ăn uống đầy đủ không thẩm du.\n\nTrong thế giới Web3, phân tích kỹ thuật chỉ là công cụ, còn tâm lý mới là yếu tố quyết định ai là người giữ được tiền khi rời khỏi bàn chơi. @quipnetwork",
+                "url": "https://x.com/truonggiangle99/status/2079740605056602403",
+                "source": "@truonggiangle99",
+                "date": "Wed Jul 22 01:29:34 +0000 2026",
+                "metrics": {
+                  "favorites": 75,
+                  "retweets": 2,
+                  "views": "45365"
+                }
+              },
+              {
+                "title": "🫣Ăn cơm chưa cả nhà, lên hóng \"Drama\" nào",
+                "summary": "🫣Ăn cơm chưa cả nhà, lên hóng \"Drama\" nào\n😳Còn gì đau đớn hơn?\n👉Vợ đi nhà nghỉ với bồ, đến lúc về nhà vẫn còn nhắn tin hỏi nhau: \"Hôm nay có sướng không?\" 💔\n🤔Nhiều em làm mẹ, làm vợ không thích cứ thích đi làm phò là sao ta? https://t.co/y1dgnpfh9V",
+                "url": "https://x.com/viethungbkeps/status/2082436180336132410",
+                "source": "@viethungbkeps",
+                "date": "Wed Jul 29 12:00:49 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "276"
+                }
+              },
+              {
+                "title": "Đấu tố trên mạng: Khi đám đông trở thành “tòa án”",
+                "summary": "Đấu tố trên mạng: Khi đám đông trở thành “tòa án”\n  \n    https://t.co/d9EmRbpUfc",
+                "url": "https://x.com/thoibao_de/status/2081699539711308273",
+                "source": "@thoibao_de",
+                "date": "Mon Jul 27 11:13:41 +0000 2026",
+                "metrics": {
+                  "favorites": 5,
+                  "retweets": 0,
+                  "views": "3467"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T19:40:51"
+    }
+  ]
+}
