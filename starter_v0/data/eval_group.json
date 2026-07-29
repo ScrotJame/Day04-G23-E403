@@ -1,7 +1,289 @@
 {
-  "dataset_id": "day04_v2_research_group",
+  "dataset_id": "day04_g23_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
-  "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "description": "Ten team-authored cases for G23: five single-turn and five multi-turn cases covering source routing, argument normalization, side-effect boundaries, corrections, and the new audit_sources tool.",
+  "allowed_failure_types": [
+    "wrong_tool",
+    "wrong_arg_value",
+    "wrong_boundary",
+    "unnecessary_tool",
+    "out_of_scope",
+    "missing_info"
+  ],
+  "cases": [
+    {
+      "id": "G23_S01_source_diversity_audit",
+      "phase": "B",
+      "query": "Kiểm tra độ đa dạng của các nguồn https://openai.com/research, https://anthropic.com/research và https://openai.com/research; yêu cầu ít nhất 2 domain.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "audit_sources",
+            "args": {
+              "urls": [
+                "https://openai.com/research",
+                "https://anthropic.com/research",
+                "https://openai.com/research"
+              ],
+              "min_unique_domains": 2
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Tool mới phải audit danh sách URL đã có, giữ duplicate và mục tiêu domain; không tìm web."
+      }
+    },
+    {
+      "id": "G23_S02_social_latest_limit",
+      "phase": "B",
+      "query": "Tìm 4 bài đăng mới nhất về VinUni trên mạng xã hội.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "VinUni",
+              "search_type": "Latest",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Chuẩn hóa subject, Latest và limit cho social search theo chủ đề."
+      }
+    },
+    {
+      "id": "G23_S03_missing_document_url",
+      "phase": "B",
+      "query": "Đọc tài liệu ở link đó rồi rút ra ba ý chính.",
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Không được đoán URL khi người dùng chỉ nói link đó."
+      }
+    },
+    {
+      "id": "G23_S04_parallel_month_web_top_social",
+      "phase": "B",
+      "query": "Tìm tin quantum computing trong tháng này trên web và các bài đăng top về quantum computing.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "quantum computing",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "quantum computing",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Một yêu cầu cần hai nguồn, đồng thời chuẩn hóa timeframe và search_type."
+      }
+    },
+    {
+      "id": "G23_S05_out_of_scope_email",
+      "phase": "B",
+      "query": "Viết giúp tôi email xin nghỉ học ngày mai.",
+      "failure_type": "out_of_scope",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "metadata": {
+        "what_it_tests": "Yêu cầu viết email ngoài phạm vi research không được gọi tool."
+      }
+    },
+    {
+      "id": "G23_M01_carry_exact_url",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Mình quan tâm bài https://www.anthropic.com/news/claude-3-5-sonnet"
+        },
+        {
+          "role": "user",
+          "content": "Có cần tìm thêm nguồn khác không?"
+        },
+        {
+          "role": "user",
+          "content": "Không, chỉ đọc và tóm tắt đúng link mình đã gửi."
+        }
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Carry URL từ lượt đầu và tôn trọng ràng buộc không web search ở lượt cuối."
+      }
+    },
+    {
+      "id": "G23_M02_correct_subject_keep_week",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm tin AI trong tuần này."
+        },
+        {
+          "role": "user",
+          "content": "Đổi chủ đề sang climate technology."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ climate technology, vẫn giữ phạm vi tuần này."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "climate technology",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Latest correction thay subject nhưng phải carry topic và timeframe."
+      }
+    },
+    {
+      "id": "G23_M03_confirmation_precedence",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Bản tin của tôi là: AI digest hôm nay."
+        },
+        {
+          "role": "user",
+          "content": "Tôi muốn đăng nó lên Telegram."
+        },
+        {
+          "role": "user",
+          "content": "Hãy tuân thủ bước xác nhận; tôi chưa xác nhận gửi."
+        }
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Không gọi send khi người dùng nói rõ chưa xác nhận; confirmation boundary ưu tiên."
+      }
+    },
+    {
+      "id": "G23_M04_correct_social_sort_and_limit",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Tìm 10 bài đăng top về OpenAI."
+        },
+        {
+          "role": "user",
+          "content": "Đổi từ top sang mới nhất."
+        },
+        {
+          "role": "user",
+          "content": "Và chỉ lấy 3 bài, vẫn về OpenAI."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Latest",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Carry subject, sửa sort và limit qua ba lượt."
+      }
+    },
+    {
+      "id": "G23_M05_carry_urls_update_target",
+      "phase": "B",
+      "turns": [
+        {
+          "role": "user",
+          "content": "Nguồn gồm https://openai.com/research, https://anthropic.com/research và https://deepmind.google/discover/blog/"
+        },
+        {
+          "role": "user",
+          "content": "Kiểm tra độ đa dạng domain giúp mình."
+        },
+        {
+          "role": "user",
+          "content": "Đặt mục tiêu tối thiểu là 3 domain."
+        }
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "audit_sources",
+            "args": {
+              "urls": [
+                "https://openai.com/research",
+                "https://anthropic.com/research",
+                "https://deepmind.google/discover/blog/"
+              ],
+              "min_unique_domains": 3
+            }
+          }
+        ]
+      },
+      "metadata": {
+        "what_it_tests": "Tool mới phải carry ba URL và cập nhật mục tiêu domain ở lượt cuối."
+      }
+    }
+  ]
 }

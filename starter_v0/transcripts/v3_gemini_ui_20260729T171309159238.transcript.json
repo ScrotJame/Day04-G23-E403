@@ -1,0 +1,284 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T171309159238",
+  "version": "v3",
+  "artifact_version": "v3+p45e4d8681430+t56c7d22fe845",
+  "prompt_hash": "45e4d868143079853b306c5440279eac3089dbd15c3af4e86b9b301a1795da54",
+  "tools_hash": "56c7d22fe8451bc68ba7762048fcccc6e44f3ae0644d325b3fde75b50d763ae0",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T17:13:09",
+  "updated_at": "2026-07-29T17:16:01",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T17:15:04",
+      "user": "Lịch học của khóa đào tạo VInAI thực chiến",
+      "status": "answered",
+      "assistant_text": "Hiện tại, không có thông tin công khai về một \"lịch học\" cố định cho khóa đào tạo mang tên \"VinAI thực chiến\".\n\nDựa trên kết quả tìm kiếm, các chương trình liên quan đến VinAI thường xuất hiện dưới các hình thức sau:\n\n*   **Hợp tác đào tạo đại học:** VinAI tham gia với vai trò đối tác chuyên gia, cố vấn hoặc đơn vị tiếp nhận thực tập cho sinh viên tại các trường đại học (như VinUni, PTIT, v.v.). Lịch học trong trường hợp này tuân theo khung chương trình đào tạo của từng trường đại học đó.\n*   **Chương trình thực tập/tuyển dụng:** VinAI thường xuyên có các chương trình tuyển dụng kỹ sư hoặc thực tập sinh. Lịch trình làm việc và đào tạo nội bộ sẽ được thông báo trực tiếp cho các ứng viên trúng tuyển.\n*   **Các khóa học AI khác:** Có một số đơn vị đào tạo bên ngoài (như Học viện AI) cung cấp các khóa học về ứng dụng AI trong doanh nghiệp, đôi khi có nhắc đến VinAI như một ví dụ điển hình về nghiên cứu AI tại Việt Nam, nhưng đây không phải là khóa học do chính VinAI tổ chức.\n\nĐể có thông tin chính xác nhất về các chương trình đào tạo hoặc thực tập do chính VinAI tổ chức, bạn nên theo dõi trực tiếp tại các kênh chính thức của họ:\n*   **Website:** [vinai.io](https://www.vinai.io)\n*   **LinkedIn:** [VinAI Research](https://www.linkedin.com/company/vinai-research/)\n\nNếu bạn có tên cụ thể của khóa học hoặc nguồn tin mà bạn đã thấy trước đó, hãy cung cấp thêm để tôi có thể hỗ trợ bạn tìm kiếm chính xác hơn.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "lịch học khóa đào tạo VinAI thực chiến"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "lịch học khóa đào tạo VinAI thực chiến"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "lịch học khóa đào tạo VinAI thực chiến",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Khoa Trí tuệ nhân tạo PTIT: Đào tạo gắn nghiên cứu, kiến tạo hệ sinh thái AI thực chiến",
+                    "url": "https://www.vietnam.vn/khoa-tri-tue-nhan-tao-ptit-dao-tao-gan-nghien-cuu-kien-tao-he-sinh-thai-ai-thuc-chien",
+                    "source": "vietnam.vn",
+                    "summary": "Sinh viên không chỉ học lý thuyết mà còn tham gia dự án thực tế, hợp tác với doanh nghiệp và các nhóm nghiên cứu. Ngay từ năm thứ hai, sinh viên đã có cơ hội tham gia các dự án nghiên cứu và bài toán thực tế, qua đó từng bước rèn luyện kỹ năng và tích lũy kinh nghiệm ứng dụng AI.\n\nBên cạnh đó, sinh viên được học tập cùng đội ngũ chuyên gia đến từ các trường đại học và tập đoàn công nghệ lớn như NVIDIA, Microsoft, Meta, Amazon, VinAI...\n\nCó thể bạn quan tm [...] ### Phát triển kinh tế từ di sản văn hoá\n\nBáo Hải Phòng\nmột giờ trước\n\nChung tay gìn giữ Vườn di sản ASEAN\n\n### Chung tay gìn giữ Vườn di sản ASEAN\n\nBáo Tin Tức\n2 giờ trước\n\nBắc Ninh đẩy nhanh số hóa di sản, hướng tới nng cao hiệu quả phát triển du lịch\n\n### Bắc Ninh đẩy nhanh số hóa di sản, hướng tới nng cao hiệu quả phát triển du lịch\n\nVietnamPlus\n3 giờ trước\n\nĐể lễ hội Ariêu Piing trở thành điểm nhấn du lịch văn hóa miền Ty Quảng Trị [...] ### Đà Nẵng: Hoàn thành lấy mẫu sinh phẩm hơn 26.000 phần mộ liệt sỹ trước mùa mưa\n\nỦy ban Trung ương Mặt trận Tổ quốc Việt Nam\n3 giờ trước\n\n## Địa phương\n\nBí thư Thành ủy Nguyễn Đình Trung tiếp xã giao Đại sứ đặc mệnh toàn quyền nước Cộng hòa nhn dn Trung Hoa tại Việt Nam\n\n### Bí thư Thành ủy Nguyễn Đình Trung tiếp xã giao Đại sứ đặc mệnh toàn quyền nước Cộng hòa nhn dn Trung Hoa tại Việt Nam\n\nHuế ngày nay\n10 phút trước",
+                    "score": 0.65412235
+                  },
+                  {
+                    "title": "Lương của ngành Truyền thông Đa phương tiện có cao không?",
+                    "url": "https://vinuni.edu.vn/vi/luong-cua-nganh-truyen-thong-da-phuong-tien-co-cao-khong",
+                    "source": "vinuni.edu.vn",
+                    "summary": "các kỳ học trao đổi tại các trường đại học thuộc top 100 thế giới ở Mỹ, Anh, Úc, Canada, Pháp, Hà Lan, Thụy Sĩ, Hàn Quốc, Singapore,… Sinh viên cũng có thể tham gia chương trình đào tạo tích hợp Cử nhn – Thạc sĩ với cơ hội nhận học bổng du học toàn phần từ Tập đoàn Vingroup. Thực học – Thực chiến: Sinh viên có cơ hội tham gia các chương trình thực tập tại các doanh nghiệp hàng đầu như BCG, Ernst & Young, KPMG, McKinsey, Standard Chartered Bank, Techcombank, Viettel, Vietnam Airlines, Vinhomes, [...] Airlines, Vinhomes, VinFast, VinAI, Vinmec, Vinpearl,… Không gian học tập hiện đại: VinUni cung cấp không gian học tập sáng tạo, hiện đại, vượt chuẩn QS 5 sao với môi trường học xanh, thông minh, đáp ứng tốt nhu cầu học tập và làm việc của sinh viên. Với những lợi thế vượt trội này, VinUni không chỉ mang đến cho sinh viên kiến thức chuyên môn su rộng mà còn trang bị cho họ kỹ năng và trải nghiệm thực tế để trở thành những chuyên gia Truyền thông Đa phương tiện thành công trong tương lai. [...] Bên cạnh chương trình đào tạo chất lượng, sinh viên tại VinUni còn được hưởng những đặc quyền vượt trội: Đối tác chiến lược: VinUni có sự hợp tác chiến lược với Đại học Cornell và Đại học Pennsylvania, hai trường thuộc nhóm Ivy League tại Mỹ. Chương trình đào tạo của VinUni được đồng thiết kế, phát triển và xác thực chất lượng bởi các trường đại học này, đảm bảo mang lại tiêu chuẩn giáo dục quốc tế cho sinh viên. Đội ngũ giảng viên xuất sắc: Sinh viên sẽ được học tập và nghiên cứu cùng đội ngũ",
+                    "score": 0.33352545
+                  },
+                  {
+                    "title": "Trường Đại học Công Nghiệp Việt Trì (VUI)",
+                    "url": "https://www.facebook.com/dhcnvt/posts/1412890507554346",
+                    "source": "facebook.com",
+                    "summary": "⁉️Tại sao ngành Trí tuệ nhn tạo lại hấp dẫn vậy?\n\n✨Cơ hội nghề nghiệp không giới hạn: Nhu cầu nhn lực AI đang ở mức \"khát\" hơn bao giờ hết. Các tập đoàn lớn như Google, Microsoft, Meta hay các đơn vị hàng đầu Việt Nam như VinAI, FPT, Viettel luôn săn đón các kỹ sư AI với mức đãi ngộ thuộc hàng top đầu thị trường.\n\n✨Công nghệ của sự đột phá: Bạn sẽ tham gia vào các lĩnh vực \"nóng\" nhất: Máy học (Machine Learning), Xử lý ngôn ngữ tự nhiên (NLP), Thị giác máy tính và Hệ thống tự hành. [...] ✨Thu nhập đột phá: Với tấm bằng Kỹ sư AI, bạn sở hữu \"chiếc chìa khóa vàng\" để bước vào thị trường lao động toàn cầu với mức lương khởi điểm đáng mơ ước.\n\n📚Ngành Trí tuệ nhn tạo học những gì?\n\n📖Ngành Trí tuệ nhn tạo được đào tạo tại trường ĐH Công nghiệp Việt Trì là chương trình đào tạo chuyên su, mang tính ứng dụng về khoa học máy tính, tập trung vào khả năng phát triển các hệ thống có tư duy giống con người, cụ thể:\n\n♻️Nền tảng tư duy & Lập trình (Năm 1 & 2): [...] ❗️Thực tập doanh nghiệp: Trải nghiệm môi trường làm việc thực tế tại các tập đoàn công nghệ hàng đầu.\n\n⁉️Học ngành Trí tuệ nhn tạo ra trường làm gì? Làm việc ở đu?\n\n✅Với nền tảng kỹ thuật vững và kỹ năng ứng dụng thực tiễn mạnh mẽ, sinh viên tốt nghiệp ngành AI có thể đảm nhận nhiều vị trí công việc hấp dẫn:\n\n🎯Nhóm kỹ thuật – công nghệ: Kỹ sư Trí tuệ nhn tạo (AI Engineer); Kỹ sư Học máy (Machine Learning Engineer); Kỹ sư Học su (Deep Learning Engineer).",
+                    "score": 0.2901057
+                  },
+                  {
+                    "title": "Làm thế nào để xây dựng văn hóa đổi mới sáng tạo với AI tron",
+                    "url": "https://hocvienai.com/tin-tuc/xay-dung-van-hoa-doi-moi-sang-tao-voi-ai-0wez",
+                    "source": "hocvienai.com",
+                    "summary": "VinAI (Việt Nam): Là một trong những đơn vị tiên phong về nghiên cứu AI tại Việt Nam, VinAI đã thúc đẩy đổi mới AI doanh nghiệp bằng cách tập trung vào việc tuyển dụng và phát triển nhn tài hàng đầu, đồng thời thiết lập các dự án nghiên cứu AI có tính ứng dụng cao trong các sản phẩm của Vingroup. Văn hóa \"open research\" và chia sẻ tri thức đã giúp họ nhanh chóng đạt được nhiều thành tựu quốc tế. [...] Học cách biến AI từ công cụ hỏi đáp thành hệ thống nhận việc, xử lý nhiều bước và bàn giao thành phẩm.\n\nNhận thông tin khoá học\n\n#xy dựng văn hóa đổi mới sáng tạo với AI\n\n#thúc đẩy đổi mới AI doanh nghiệp\n\n#văn hóa AI trong công ty\n\n#lãnh đạo chuyển đổi số AI\n\n## Sẵn sàng triển khai AI vào doanh nghiệp?\n\nĐặt lịch tư vấn miễn phí 30 phút — chuyên gia Học viện AI phn tích nhu cầu thực tế của bạn.\n\nĐặt lịch tư vấn Xem khoá học mở\n\n## Bài viết liên quan [...] Tải ảnh/PDF website → AI chấm 9 tiêu chí + 3 lỗ rò + lộ trình sửa 30 ngày.\n\nAudit ngay\n\n### Có thể bạn cần\n\nTài nguyên & công cụ liên quan từ Học viện AI\n\nlead\\_form\n\n#### Đặt lịch tư vấn 1-1 với chuyên gia\n\nPhn tích nhu cầu AI cho doanh nghiệp bạn trong 30 phút — miễn phí.\n\nĐặt lịch ngay program\n\n#### Chương trình đào tạo AI cho doanh nghiệp\n\nThiết kế riêng theo phòng ban, đo lường theo KPI.\n\nXem chương trình course\n\n#### Khoá X10 tốc độ công việc với ChatGPT Work và Claude Cowork",
+                    "score": 0.25315455
+                  },
+                  {
+                    "title": "Bài 29 — Working with PMs — AI roadmap collaboration — Building AI-Powered Products",
+                    "url": "https://www.vietnamcos.com/courses/lesson/building-ai-powered-products/bai-29-working-with-pms-ai-roadmap-collaboration",
+                    "source": "vietnamcos.com",
+                    "summary": "Bước 2 — Xy tập đánh giá (eval set) cùng nhau, sớm. Thu thập 200–500 ví dụ thật (từ log người dùng nếu có, hoặc do PM và bạn cùng tạo). Tập này phải phản ánh cách người dùng thật hành xử — với sản phẩm Việt Nam, nhớ đưa vào tiếng Việt không dấu, viết tắt, gõ sai. Đy là \"hợp đồng\" giữa hai bên về chất lượng. [...] Bước 5 — Ước lượng theo giai đoạn, không hứa cứng deadline. Vì chất lượng AI là bất định, hãy chia thành cột mốc: (a) đạt chất lượng trên eval set, (b) thử nghiệm giới hạn (beta), (c) ra mắt rộng. Mỗi cột mốc có tiêu chí rõ ràng để \"đi tiếp hay dừng\".\n\nBước 6 — Lên lịch theo dõi và đánh giá lại định kỳ. Đưa vào roadmap các buổi rà soát chất lượng định kỳ (ví dụ hằng tháng chạy lại eval set), để phát hiện drift trước khi khách hàng phát hiện giúp bạn. [...] Mẹo 3: Biến eval set thành ngôn ngữ chung. Khi có tranh cãi về \"đã đủ tốt chưa\", chỉ cần chạy eval set và nhìn con số — hết cãi.\n\n## Bài tập thực hành\n\n Viết AI PRD ngắn. Chọn một tính năng AI giả định (ví dụ \"AI tóm tắt đánh giá sản phẩm\" cho một sàn TMĐT Việt Nam). Viết một PRD nửa trang gồm: ngưỡng chất lượng mục tiêu, mô tả tập đánh giá, ba dạng lỗi bạn lo nhất, và ước lượng chi phí/lượt.",
+                    "score": 0.054304067
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hiện tại, không có thông tin công khai về một \"lịch học\" cố định cho khóa đào tạo mang tên \"VinAI thực chiến\".\n\nDựa trên kết quả tìm kiếm, các chương trình liên quan đến VinAI thường xuất hiện dưới các hình thức sau:\n\n*   **Hợp tác đào tạo đại học:** VinAI tham gia với vai trò đối tác chuyên gia, cố vấn hoặc đơn vị tiếp nhận thực tập cho sinh viên tại các trường đại học (như VinUni, PTIT, v.v.). Lịch học trong trường hợp này tuân theo khung chương trình đào tạo của từng trường đại học đó.\n*   **Chương trình thực tập/tuyển dụng:** VinAI thường xuyên có các chương trình tuyển dụng kỹ sư hoặc thực tập sinh. Lịch trình làm việc và đào tạo nội bộ sẽ được thông báo trực tiếp cho các ứng viên trúng tuyển.\n*   **Các khóa học AI khác:** Có một số đơn vị đào tạo bên ngoài (như Học viện AI) cung cấp các khóa học về ứng dụng AI trong doanh nghiệp, đôi khi có nhắc đến VinAI như một ví dụ điển hình về nghiên cứu AI tại Việt Nam, nhưng đây không phải là khóa học do chính VinAI tổ chức.\n\nĐể có thông tin chính xác nhất về các chương trình đào tạo hoặc thực tập do chính VinAI tổ chức, bạn nên theo dõi trực tiếp tại các kênh chính thức của họ:\n*   **Website:** [vinai.io](https://www.vinai.io)\n*   **LinkedIn:** [VinAI Research](https://www.linkedin.com/company/vinai-research/)\n\nNếu bạn có tên cụ thể của khóa học hoặc nguồn tin mà bạn đã thấy trước đó, hãy cung cấp thêm để tôi có thể hỗ trợ bạn tìm kiếm chính xác hơn.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "lịch học khóa đào tạo VinAI thực chiến"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "lịch học khóa đào tạo VinAI thực chiến",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Khoa Trí tuệ nhân tạo PTIT: Đào tạo gắn nghiên cứu, kiến tạo hệ sinh thái AI thực chiến",
+                "url": "https://www.vietnam.vn/khoa-tri-tue-nhan-tao-ptit-dao-tao-gan-nghien-cuu-kien-tao-he-sinh-thai-ai-thuc-chien",
+                "source": "vietnam.vn",
+                "summary": "Sinh viên không chỉ học lý thuyết mà còn tham gia dự án thực tế, hợp tác với doanh nghiệp và các nhóm nghiên cứu. Ngay từ năm thứ hai, sinh viên đã có cơ hội tham gia các dự án nghiên cứu và bài toán thực tế, qua đó từng bước rèn luyện kỹ năng và tích lũy kinh nghiệm ứng dụng AI.\n\nBên cạnh đó, sinh viên được học tập cùng đội ngũ chuyên gia đến từ các trường đại học và tập đoàn công nghệ lớn như NVIDIA, Microsoft, Meta, Amazon, VinAI...\n\nCó thể bạn quan tm [...] ### Phát triển kinh tế từ di sản văn hoá\n\nBáo Hải Phòng\nmột giờ trước\n\nChung tay gìn giữ Vườn di sản ASEAN\n\n### Chung tay gìn giữ Vườn di sản ASEAN\n\nBáo Tin Tức\n2 giờ trước\n\nBắc Ninh đẩy nhanh số hóa di sản, hướng tới nng cao hiệu quả phát triển du lịch\n\n### Bắc Ninh đẩy nhanh số hóa di sản, hướng tới nng cao hiệu quả phát triển du lịch\n\nVietnamPlus\n3 giờ trước\n\nĐể lễ hội Ariêu Piing trở thành điểm nhấn du lịch văn hóa miền Ty Quảng Trị [...] ### Đà Nẵng: Hoàn thành lấy mẫu sinh phẩm hơn 26.000 phần mộ liệt sỹ trước mùa mưa\n\nỦy ban Trung ương Mặt trận Tổ quốc Việt Nam\n3 giờ trước\n\n## Địa phương\n\nBí thư Thành ủy Nguyễn Đình Trung tiếp xã giao Đại sứ đặc mệnh toàn quyền nước Cộng hòa nhn dn Trung Hoa tại Việt Nam\n\n### Bí thư Thành ủy Nguyễn Đình Trung tiếp xã giao Đại sứ đặc mệnh toàn quyền nước Cộng hòa nhn dn Trung Hoa tại Việt Nam\n\nHuế ngày nay\n10 phút trước",
+                "score": 0.65412235
+              },
+              {
+                "title": "Lương của ngành Truyền thông Đa phương tiện có cao không?",
+                "url": "https://vinuni.edu.vn/vi/luong-cua-nganh-truyen-thong-da-phuong-tien-co-cao-khong",
+                "source": "vinuni.edu.vn",
+                "summary": "các kỳ học trao đổi tại các trường đại học thuộc top 100 thế giới ở Mỹ, Anh, Úc, Canada, Pháp, Hà Lan, Thụy Sĩ, Hàn Quốc, Singapore,… Sinh viên cũng có thể tham gia chương trình đào tạo tích hợp Cử nhn – Thạc sĩ với cơ hội nhận học bổng du học toàn phần từ Tập đoàn Vingroup. Thực học – Thực chiến: Sinh viên có cơ hội tham gia các chương trình thực tập tại các doanh nghiệp hàng đầu như BCG, Ernst & Young, KPMG, McKinsey, Standard Chartered Bank, Techcombank, Viettel, Vietnam Airlines, Vinhomes, [...] Airlines, Vinhomes, VinFast, VinAI, Vinmec, Vinpearl,… Không gian học tập hiện đại: VinUni cung cấp không gian học tập sáng tạo, hiện đại, vượt chuẩn QS 5 sao với môi trường học xanh, thông minh, đáp ứng tốt nhu cầu học tập và làm việc của sinh viên. Với những lợi thế vượt trội này, VinUni không chỉ mang đến cho sinh viên kiến thức chuyên môn su rộng mà còn trang bị cho họ kỹ năng và trải nghiệm thực tế để trở thành những chuyên gia Truyền thông Đa phương tiện thành công trong tương lai. [...] Bên cạnh chương trình đào tạo chất lượng, sinh viên tại VinUni còn được hưởng những đặc quyền vượt trội: Đối tác chiến lược: VinUni có sự hợp tác chiến lược với Đại học Cornell và Đại học Pennsylvania, hai trường thuộc nhóm Ivy League tại Mỹ. Chương trình đào tạo của VinUni được đồng thiết kế, phát triển và xác thực chất lượng bởi các trường đại học này, đảm bảo mang lại tiêu chuẩn giáo dục quốc tế cho sinh viên. Đội ngũ giảng viên xuất sắc: Sinh viên sẽ được học tập và nghiên cứu cùng đội ngũ",
+                "score": 0.33352545
+              },
+              {
+                "title": "Trường Đại học Công Nghiệp Việt Trì (VUI)",
+                "url": "https://www.facebook.com/dhcnvt/posts/1412890507554346",
+                "source": "facebook.com",
+                "summary": "⁉️Tại sao ngành Trí tuệ nhn tạo lại hấp dẫn vậy?\n\n✨Cơ hội nghề nghiệp không giới hạn: Nhu cầu nhn lực AI đang ở mức \"khát\" hơn bao giờ hết. Các tập đoàn lớn như Google, Microsoft, Meta hay các đơn vị hàng đầu Việt Nam như VinAI, FPT, Viettel luôn săn đón các kỹ sư AI với mức đãi ngộ thuộc hàng top đầu thị trường.\n\n✨Công nghệ của sự đột phá: Bạn sẽ tham gia vào các lĩnh vực \"nóng\" nhất: Máy học (Machine Learning), Xử lý ngôn ngữ tự nhiên (NLP), Thị giác máy tính và Hệ thống tự hành. [...] ✨Thu nhập đột phá: Với tấm bằng Kỹ sư AI, bạn sở hữu \"chiếc chìa khóa vàng\" để bước vào thị trường lao động toàn cầu với mức lương khởi điểm đáng mơ ước.\n\n📚Ngành Trí tuệ nhn tạo học những gì?\n\n📖Ngành Trí tuệ nhn tạo được đào tạo tại trường ĐH Công nghiệp Việt Trì là chương trình đào tạo chuyên su, mang tính ứng dụng về khoa học máy tính, tập trung vào khả năng phát triển các hệ thống có tư duy giống con người, cụ thể:\n\n♻️Nền tảng tư duy & Lập trình (Năm 1 & 2): [...] ❗️Thực tập doanh nghiệp: Trải nghiệm môi trường làm việc thực tế tại các tập đoàn công nghệ hàng đầu.\n\n⁉️Học ngành Trí tuệ nhn tạo ra trường làm gì? Làm việc ở đu?\n\n✅Với nền tảng kỹ thuật vững và kỹ năng ứng dụng thực tiễn mạnh mẽ, sinh viên tốt nghiệp ngành AI có thể đảm nhận nhiều vị trí công việc hấp dẫn:\n\n🎯Nhóm kỹ thuật – công nghệ: Kỹ sư Trí tuệ nhn tạo (AI Engineer); Kỹ sư Học máy (Machine Learning Engineer); Kỹ sư Học su (Deep Learning Engineer).",
+                "score": 0.2901057
+              },
+              {
+                "title": "Làm thế nào để xây dựng văn hóa đổi mới sáng tạo với AI tron",
+                "url": "https://hocvienai.com/tin-tuc/xay-dung-van-hoa-doi-moi-sang-tao-voi-ai-0wez",
+                "source": "hocvienai.com",
+                "summary": "VinAI (Việt Nam): Là một trong những đơn vị tiên phong về nghiên cứu AI tại Việt Nam, VinAI đã thúc đẩy đổi mới AI doanh nghiệp bằng cách tập trung vào việc tuyển dụng và phát triển nhn tài hàng đầu, đồng thời thiết lập các dự án nghiên cứu AI có tính ứng dụng cao trong các sản phẩm của Vingroup. Văn hóa \"open research\" và chia sẻ tri thức đã giúp họ nhanh chóng đạt được nhiều thành tựu quốc tế. [...] Học cách biến AI từ công cụ hỏi đáp thành hệ thống nhận việc, xử lý nhiều bước và bàn giao thành phẩm.\n\nNhận thông tin khoá học\n\n#xy dựng văn hóa đổi mới sáng tạo với AI\n\n#thúc đẩy đổi mới AI doanh nghiệp\n\n#văn hóa AI trong công ty\n\n#lãnh đạo chuyển đổi số AI\n\n## Sẵn sàng triển khai AI vào doanh nghiệp?\n\nĐặt lịch tư vấn miễn phí 30 phút — chuyên gia Học viện AI phn tích nhu cầu thực tế của bạn.\n\nĐặt lịch tư vấn Xem khoá học mở\n\n## Bài viết liên quan [...] Tải ảnh/PDF website → AI chấm 9 tiêu chí + 3 lỗ rò + lộ trình sửa 30 ngày.\n\nAudit ngay\n\n### Có thể bạn cần\n\nTài nguyên & công cụ liên quan từ Học viện AI\n\nlead\\_form\n\n#### Đặt lịch tư vấn 1-1 với chuyên gia\n\nPhn tích nhu cầu AI cho doanh nghiệp bạn trong 30 phút — miễn phí.\n\nĐặt lịch ngay program\n\n#### Chương trình đào tạo AI cho doanh nghiệp\n\nThiết kế riêng theo phòng ban, đo lường theo KPI.\n\nXem chương trình course\n\n#### Khoá X10 tốc độ công việc với ChatGPT Work và Claude Cowork",
+                "score": 0.25315455
+              },
+              {
+                "title": "Bài 29 — Working with PMs — AI roadmap collaboration — Building AI-Powered Products",
+                "url": "https://www.vietnamcos.com/courses/lesson/building-ai-powered-products/bai-29-working-with-pms-ai-roadmap-collaboration",
+                "source": "vietnamcos.com",
+                "summary": "Bước 2 — Xy tập đánh giá (eval set) cùng nhau, sớm. Thu thập 200–500 ví dụ thật (từ log người dùng nếu có, hoặc do PM và bạn cùng tạo). Tập này phải phản ánh cách người dùng thật hành xử — với sản phẩm Việt Nam, nhớ đưa vào tiếng Việt không dấu, viết tắt, gõ sai. Đy là \"hợp đồng\" giữa hai bên về chất lượng. [...] Bước 5 — Ước lượng theo giai đoạn, không hứa cứng deadline. Vì chất lượng AI là bất định, hãy chia thành cột mốc: (a) đạt chất lượng trên eval set, (b) thử nghiệm giới hạn (beta), (c) ra mắt rộng. Mỗi cột mốc có tiêu chí rõ ràng để \"đi tiếp hay dừng\".\n\nBước 6 — Lên lịch theo dõi và đánh giá lại định kỳ. Đưa vào roadmap các buổi rà soát chất lượng định kỳ (ví dụ hằng tháng chạy lại eval set), để phát hiện drift trước khi khách hàng phát hiện giúp bạn. [...] Mẹo 3: Biến eval set thành ngôn ngữ chung. Khi có tranh cãi về \"đã đủ tốt chưa\", chỉ cần chạy eval set và nhìn con số — hết cãi.\n\n## Bài tập thực hành\n\n Viết AI PRD ngắn. Chọn một tính năng AI giả định (ví dụ \"AI tóm tắt đánh giá sản phẩm\" cho một sàn TMĐT Việt Nam). Viết một PRD nửa trang gồm: ngưỡng chất lượng mục tiêu, mô tả tập đánh giá, ba dạng lỗi bạn lo nhất, và ước lượng chi phí/lượt.",
+                "score": 0.054304067
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:15:11"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T17:15:56",
+      "user": "Bài báo mới nhất trong hôm nay",
+      "status": "answered",
+      "assistant_text": "Trong ngày hôm nay, không có bài báo mới nào liên quan đến **VinAI** (công ty nghiên cứu trí tuệ nhân tạo).\n\nCác kết quả tìm kiếm được trả về liên quan đến ông **Vinai Kumar Saxena** (Phó Thống đốc vùng Ladakh, Ấn Độ) trong các hoạt động chính trị và xã hội tại địa phương.\n\nNếu bạn đang tìm kiếm thông tin về VinAI (công ty AI), bạn có thể kiểm tra trực tiếp tại các kênh chính thức của họ:\n*   **Website:** [vinai.io](https://www.vinai.io)\n*   **LinkedIn:** [VinAI Research](https://www.linkedin.com/company/vinai-research/)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "topic": "news",
+                "query": "VinAI",
+                "timeframe": "day"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "topic": "news",
+                "query": "VinAI",
+                "timeframe": "day"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "VinAI",
+                "topic": "news",
+                "timeframe": "day",
+                "items": [
+                  {
+                    "title": "Ladakh Lieutenant Governor’s Cup Polo Tournament",
+                    "url": "https://www.gktoday.in/ladakh-lieutenant-governors-cup-polo-tournament",
+                    "source": "gktoday.in",
+                    "summary": "The 6th LG Cup Horse Polo Championship concluded on 27 July 2026 in Drass, Ladakh. Lieutenant Governor of Ladakh Vinai Kumar Saxena attended the final,",
+                    "score": 0.19659509
+                  },
+                  {
+                    "title": "LG Saxena Approves Reconstitution Of Ladakh State Board For Wildlife",
+                    "url": "https://www.dailyexcelsior.com/lg-saxena-approves-reconstitution-of-ladakh-state-board-for-wildlife/amp",
+                    "source": "dailyexcelsior.com",
+                    "summary": "Leh, Jul 29: Lieutenant Governor, Vinai Kumar Saxena, has approved the reconstitution of the State Board for Wildlife (SBWL), UT Ladakh, by nominating",
+                    "score": 0.1783973
+                  },
+                  {
+                    "title": "Sindhu Darshan Yatra: Celebrating the sacred connect",
+                    "url": "https://organiser.org/2026/07/28/372215/politics/sindhu-darshan-yatra-celebrating-the-sacred-connect",
+                    "source": "organiser.org",
+                    "summary": "The 30th Sindhu Darshan Yatra, commemorated as Pratham Sindhu Kumbh, was far more than a religious gathering. It marked a new chapter in Bharat's.",
+                    "score": 0.018534167
+                  },
+                  {
+                    "title": "MHA gives nod to ad-hoc promotion of eligible officials to 'Group B' gazetted posts in Ladakh",
+                    "url": "https://www.kashmirnewsobserver.com/top-stories/mha-gives-nod-to-ad-hoc-promotion-of-eligible-officials-to-group-b-gazetted-posts-in-ladakh-204053",
+                    "source": "kashmirnewsobserver.com",
+                    "summary": "Leh, Jul 28 (KNO): In a significant step that would address the shortage of Gazetted officers in the Union Territory of Ladakh, the Ministry of Home Affairs",
+                    "score": 0.015665185
+                  },
+                  {
+                    "title": "Tottenham and Inter Milan ‘reach the basis of an agreement’ over Cristian Romero; but it’s far from done",
+                    "url": "https://tothelaneandback.com/2026/07/28/tottenham-inter-basis-agreement-cristian-romero-far-from-done",
+                    "source": "tothelaneandback.com",
+                    "summary": "If you've been anywhere around scrolling your X (formerly Twitter) timeline today, you'd know that Cristian Romero has been closing in on a move away from",
+                    "score": 0.01379672
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Trong ngày hôm nay, không có bài báo mới nào liên quan đến **VinAI** (công ty nghiên cứu trí tuệ nhân tạo).\n\nCác kết quả tìm kiếm được trả về liên quan đến ông **Vinai Kumar Saxena** (Phó Thống đốc vùng Ladakh, Ấn Độ) trong các hoạt động chính trị và xã hội tại địa phương.\n\nNếu bạn đang tìm kiếm thông tin về VinAI (công ty AI), bạn có thể kiểm tra trực tiếp tại các kênh chính thức của họ:\n*   **Website:** [vinai.io](https://www.vinai.io)\n*   **LinkedIn:** [VinAI Research](https://www.linkedin.com/company/vinai-research/)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "topic": "news",
+            "query": "VinAI",
+            "timeframe": "day"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "VinAI",
+            "topic": "news",
+            "timeframe": "day",
+            "items": [
+              {
+                "title": "Ladakh Lieutenant Governor’s Cup Polo Tournament",
+                "url": "https://www.gktoday.in/ladakh-lieutenant-governors-cup-polo-tournament",
+                "source": "gktoday.in",
+                "summary": "The 6th LG Cup Horse Polo Championship concluded on 27 July 2026 in Drass, Ladakh. Lieutenant Governor of Ladakh Vinai Kumar Saxena attended the final,",
+                "score": 0.19659509
+              },
+              {
+                "title": "LG Saxena Approves Reconstitution Of Ladakh State Board For Wildlife",
+                "url": "https://www.dailyexcelsior.com/lg-saxena-approves-reconstitution-of-ladakh-state-board-for-wildlife/amp",
+                "source": "dailyexcelsior.com",
+                "summary": "Leh, Jul 29: Lieutenant Governor, Vinai Kumar Saxena, has approved the reconstitution of the State Board for Wildlife (SBWL), UT Ladakh, by nominating",
+                "score": 0.1783973
+              },
+              {
+                "title": "Sindhu Darshan Yatra: Celebrating the sacred connect",
+                "url": "https://organiser.org/2026/07/28/372215/politics/sindhu-darshan-yatra-celebrating-the-sacred-connect",
+                "source": "organiser.org",
+                "summary": "The 30th Sindhu Darshan Yatra, commemorated as Pratham Sindhu Kumbh, was far more than a religious gathering. It marked a new chapter in Bharat's.",
+                "score": 0.018534167
+              },
+              {
+                "title": "MHA gives nod to ad-hoc promotion of eligible officials to 'Group B' gazetted posts in Ladakh",
+                "url": "https://www.kashmirnewsobserver.com/top-stories/mha-gives-nod-to-ad-hoc-promotion-of-eligible-officials-to-group-b-gazetted-posts-in-ladakh-204053",
+                "source": "kashmirnewsobserver.com",
+                "summary": "Leh, Jul 28 (KNO): In a significant step that would address the shortage of Gazetted officers in the Union Territory of Ladakh, the Ministry of Home Affairs",
+                "score": 0.015665185
+              },
+              {
+                "title": "Tottenham and Inter Milan ‘reach the basis of an agreement’ over Cristian Romero; but it’s far from done",
+                "url": "https://tothelaneandback.com/2026/07/28/tottenham-inter-basis-agreement-cristian-romero-far-from-done",
+                "source": "tothelaneandback.com",
+                "summary": "If you've been anywhere around scrolling your X (formerly Twitter) timeline today, you'd know that Cristian Romero has been closing in on a move away from",
+                "score": 0.01379672
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:16:01"
+    }
+  ]
+}

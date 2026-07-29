@@ -1,0 +1,1483 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T171624803859",
+  "version": "v3",
+  "artifact_version": "v3+p45e4d8681430+t56c7d22fe845",
+  "prompt_hash": "45e4d868143079853b306c5440279eac3089dbd15c3af4e86b9b301a1795da54",
+  "tools_hash": "56c7d22fe8451bc68ba7762048fcccc6e44f3ae0644d325b3fde75b50d763ae0",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T17:16:24",
+  "updated_at": "2026-07-29T17:31:05",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T17:16:54",
+      "user": "Bài báo khoa học mới nhất",
+      "status": "answered",
+      "assistant_text": "Dưới đây là một số bài báo khoa học mới nhất được cập nhật trên arXiv:\n\n# Một số bài báo khoa học mới nhất trên arXiv\n\n## Khoa học máy tính (Kiến trúc GPU)\n- **DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis**: Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100. - [arXiv](http://arxiv.org/abs/2607.19922v1)\n\n## Sản xuất thông minh (IoT)\n- **The Internet of Things for Smart Manufacturing: A Review**: Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai. - [arXiv](http://arxiv.org/abs/2607.16172v1)\n\n## Khí hậu học\n- **Global kilometer-scale climate simulations: new opportunities for climate services**: Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo. - [arXiv](http://arxiv.org/abs/2607.16125v1)\n\n## Công nghệ UAV và AI\n- **On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs**: Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI. - [arXiv](http://arxiv.org/abs/2407.16288v4)\n\n## Xử lý video (Deep Learning)\n- **Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis**: Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế. - [arXiv](http://arxiv.org/abs/2607.16319v1)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "latest research papers",
+                "sort_by": "lastUpdatedDate"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "latest research papers",
+                "sort_by": "lastUpdatedDate"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "latest research papers",
+                "api_query": "all:latest AND all:research AND all:papers",
+                "total_results": 958,
+                "items": [
+                  {
+                    "arxiv_id": "2607.19922v1",
+                    "title": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis",
+                    "summary": "Graphics Processing Units (GPUs), due to their immense parallel processing capabilities, have become essential across various fields, including gaming and artificial intelligence. With significant advancements in GPU cores, GPU memory efficiency has lagged, resulting in bottlenecks that can limit workload efficiency. To bridge this gap, a deep understanding of GPU memory architectures, particularly Non-Uniform Memory Access (NUMA) mechanisms within L2 and DRAM, is essential for optimizing applications, designing new architectures, and building accurate simulators. However, the latest GPU hardware from vendors like NVIDIA and AMD is still a black-box, making it challenging for researchers to understand the details of their design. In this paper, we introduce DGNA, a methodology designed to unveil the NUMA architecture of the GPU memory hierarchy through microbenchmarking and data analysis. Specifically, we propose an approach to measuring the latency of L2 caches and DRAM without relying on the intrinsic instructions of the architecture and apply a Gaussian mixture model to filter out outliers and accurately determine latency distributions. We apply DGNA on NVIDIA's A100 and H100 GPUs, revealing NUMA node architecture, SM-NUMA relationships, and NUMA-aware memory allocation strategies used to maintain cache coherence. To the best of our knowledge, this is the first paper to detail the NUMA architecture within the GPU memory subsystem.",
+                    "authors": [
+                      "Changxi Liu",
+                      "Yun Chen",
+                      "Trevor E. Carlson"
+                    ],
+                    "published": "2026-07-22T08:53:09Z",
+                    "updated": "2026-07-22T08:53:09Z",
+                    "url": "http://arxiv.org/abs/2607.19922v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.19922v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.AR",
+                    "categories": [
+                      "cs.AR"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.16172v1",
+                    "title": "The Internet of Things for Smart Manufacturing: A Review",
+                    "summary": "The modern manufacturing industry is investing in new technologies such as the Internet of Things (IoT), big data analytics, cloud computing and cybersecurity to cope with system complexity, increase information visibility, improve production performance, and gain competitive advantages in the global market. These advances are rapidly enabling a new generation of smart manufacturing, i.e., a cyber-physical system tightly integrating manufacturing enterprises in the physical world with virtual enterprises in cyberspace. To a great extent, realizing the full potential of cyber-physical systems depends on the development of new methodologies on the Internet of Manufacturing Things (IoMT) for data-enabled engineering innovations. This paper presents a review of the IoT technologies and systems that are the drivers and foundations of data-driven innovations in smart manufacturing. We discuss the evolution of internet from computer networks to human networks to the latest era of smart and connected networks of manufacturing things (e.g., materials, sensors, equipment, people, products, and supply chain). In addition, we present a new framework that leverages IoMT and cloud computing to develop a virtual machine network. We further extend our review to IoMT cybersecurity issues that are of paramount importance to businesses and operations, as well as IoT and smart manufacturing policies that are laid out by governments around the world for the future of smart factory. Finally, we present the challenges and opportunities arising from IoMT. We hope this work will help catalyze more in-depth investigations and multi-disciplinary research efforts to advance IoMT technologies.",
+                    "authors": [
+                      "Hui Yang",
+                      "Soundar Kumara",
+                      "Satish Bukkapatnam",
+                      "Fugee Tsung"
+                    ],
+                    "published": "2026-07-17T17:52:26Z",
+                    "updated": "2026-07-17T17:52:26Z",
+                    "url": "http://arxiv.org/abs/2607.16172v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.16172v1",
+                    "source": "arxiv.org",
+                    "primary_category": "eess.SY",
+                    "categories": [
+                      "eess.SY",
+                      "stat.AP"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.16125v1",
+                    "title": "Global kilometer-scale climate simulations: new opportunities for climate services",
+                    "summary": "Climate services are essential for risk management and economic planning. This paper presents a century-long simulation performed with the ARP-GEM global atmosphere model at 2.6 km horizontal resolution. This simulation was specifically designed to complement and extend the set of simulations used in the latest version of the French climate services. A key feature is its global coverage at kilometer-scale resolution, enabling the representation of phenomena that depend on such fine scales. This is especially relevant for French climate services, as many processes - particularly over islands and resolution-sensitive regions - are currently overlooked in global simulations. Additionally, France's overseas territories are globally dispersed, and this approach allows their representation within a single framework. A limitation of this simulation is the use of prescribed sea surface temperatures due to the lack of ocean coupling; this will be addressed in future work. The present study demonstrates the feasibility of this approach and highlights the benefits of this new generation of climate modeling for climate services.",
+                    "authors": [
+                      "David Saint-Martin",
+                      "Olivier Geoffroy",
+                      "Gildas Dayon"
+                    ],
+                    "published": "2026-07-17T17:03:45Z",
+                    "updated": "2026-07-17T17:03:45Z",
+                    "url": "http://arxiv.org/abs/2607.16125v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.16125v1",
+                    "source": "arxiv.org",
+                    "primary_category": "physics.ao-ph",
+                    "categories": [
+                      "physics.ao-ph"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2407.16288v4",
+                    "title": "On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs",
+                    "summary": "Uncrewed Aerial Vehicles (UAVs) offer agile, cost-effective, and efficient solutions for communication relay networks. However, their modeling and control are challenging, and the mismatch between simulations and actual conditions limits real-world deployment, while maintaining adequate situational awareness remains essential for safe operation. Several studies have proposed integrating UAV operations with immersive digital technologies, such as Digital Twin (DT) and Extended Reality (XR), to overcome these challenges. This paper provides a comprehensive overview of the latest research and developments involving immersive digital technologies for UAVs. We explore the use of Machine Learning (ML) techniques, particularly Deep Reinforcement Learning (DRL), to improve the capabilities of DT for UAV systems, and present a case study of a DT-driven DRL pipeline that couples bidirectional physical-digital synchronization with online recursive least-squares channel calibration for UAV resource allocation. We further present a second case study in which a diffusion-augmented digital twin, kept statistically faithful to the physical swarm by the same online calibration loop, drives multi-UAV velocity coordination. We identify and discuss key research gaps, and propose countermeasures based on Generative AI (GAI), emphasizing the significant role of AI in advancing DT technology for UAVs. Furthermore, we review and discuss how the XR technology can transform UAV operations with the support of GAI, and examine its practical challenges. Finally, we propose future research directions to further develop the application of immersive digital technologies for UAV operation.",
+                    "authors": [
+                      "Yousef Emami",
+                      "Mohammadhossein Homaei",
+                      "Miguel Gutierrez Gaitan",
+                      "Mohammad Shojafar"
+                    ],
+                    "published": "2024-07-23T08:43:28Z",
+                    "updated": "2026-07-17T05:55:04Z",
+                    "url": "http://arxiv.org/abs/2407.16288v4",
+                    "pdf_url": "https://arxiv.org/pdf/2407.16288v4",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.RO",
+                    "categories": [
+                      "cs.RO"
+                    ]
+                  },
+                  {
+                    "arxiv_id": "2607.16319v1",
+                    "title": "Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis",
+                    "summary": "As Ultra-High-Definition (UHD) displays and immersive media services become ubiquitous in the Internet of Things (IoT) and Consumer Electronics (CE) sectors, including 8K display and mobile devices, the demand for high-efficiency video coding is unprecedented. While Deep Learning-based Filtering (DLF) has emerged as a promising solution to mitigate compression artifacts inherent in standards like High Efficiency Video Coding (HEVC/H.265) and Versatile Video Coding (VVC/H.266), its deployment in CE devices is severely constrained by computational complexity, memory bandwidth, and power consumption. To bridge the gap between academic research and practical deployment, this paper presents a comprehensive, hardware-oriented survey of DLF techniques. We propose a systematic three-dimensional taxonomy classifying methods into (1) Integration Scheme within the Video Coding, (2) Coding Information Utilization, and (3) Network Design Strategy. Unlike prior reviews, this work critically analyzes the trade-offs between Rate-Distortion (RD) performance and hardware feasibility, highlighting the evolution from heavy, performance-oriented models to lightweight, hardware-friendly architectures targeting Neural Processing Units (NPUs). Furthermore, we incorporate the latest standardization activities from the Joint Video Experts Team (JVET) on Neural Network-based Video Coding (NNVC) to provide realistic guidelines. We also identify open challenges such as real-time inference latency and error propagation, providing a roadmap toward robust, low-power intelligent video coding in next-generation CE vision endpoints.",
+                    "authors": [
+                      "Young-Woon Lee",
+                      "Byung-Gyu Kim"
+                    ],
+                    "published": "2026-07-15T07:33:23Z",
+                    "updated": "2026-07-15T07:33:23Z",
+                    "url": "http://arxiv.org/abs/2607.16319v1",
+                    "pdf_url": "https://arxiv.org/pdf/2607.16319v1",
+                    "source": "arxiv.org",
+                    "primary_category": "cs.CV",
+                    "categories": [
+                      "cs.CV"
+                    ]
+                  }
+                ],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "headline": "Một số bài báo khoa học mới nhất trên arXiv",
+                "items": [
+                  {
+                    "section": "Khoa học máy tính (Kiến trúc GPU)",
+                    "source": "arXiv",
+                    "title": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis",
+                    "summary": "Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100.",
+                    "url": "http://arxiv.org/abs/2607.19922v1"
+                  },
+                  {
+                    "url": "http://arxiv.org/abs/2607.16172v1",
+                    "title": "The Internet of Things for Smart Manufacturing: A Review",
+                    "source": "arXiv",
+                    "summary": "Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai.",
+                    "section": "Sản xuất thông minh (IoT)"
+                  },
+                  {
+                    "source": "arXiv",
+                    "section": "Khí hậu học",
+                    "url": "http://arxiv.org/abs/2607.16125v1",
+                    "summary": "Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo.",
+                    "title": "Global kilometer-scale climate simulations: new opportunities for climate services"
+                  },
+                  {
+                    "section": "Công nghệ UAV và AI",
+                    "source": "arXiv",
+                    "url": "http://arxiv.org/abs/2407.16288v4",
+                    "summary": "Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI.",
+                    "title": "On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs"
+                  },
+                  {
+                    "section": "Xử lý video (Deep Learning)",
+                    "source": "arXiv",
+                    "summary": "Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế.",
+                    "title": "Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis",
+                    "url": "http://arxiv.org/abs/2607.16319v1"
+                  }
+                ],
+                "template": "sections"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "headline": "Một số bài báo khoa học mới nhất trên arXiv",
+                "items": [
+                  {
+                    "section": "Khoa học máy tính (Kiến trúc GPU)",
+                    "source": "arXiv",
+                    "title": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis",
+                    "summary": "Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100.",
+                    "url": "http://arxiv.org/abs/2607.19922v1"
+                  },
+                  {
+                    "url": "http://arxiv.org/abs/2607.16172v1",
+                    "title": "The Internet of Things for Smart Manufacturing: A Review",
+                    "source": "arXiv",
+                    "summary": "Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai.",
+                    "section": "Sản xuất thông minh (IoT)"
+                  },
+                  {
+                    "source": "arXiv",
+                    "section": "Khí hậu học",
+                    "url": "http://arxiv.org/abs/2607.16125v1",
+                    "summary": "Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo.",
+                    "title": "Global kilometer-scale climate simulations: new opportunities for climate services"
+                  },
+                  {
+                    "section": "Công nghệ UAV và AI",
+                    "source": "arXiv",
+                    "url": "http://arxiv.org/abs/2407.16288v4",
+                    "summary": "Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI.",
+                    "title": "On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs"
+                  },
+                  {
+                    "section": "Xử lý video (Deep Learning)",
+                    "source": "arXiv",
+                    "summary": "Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế.",
+                    "title": "Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis",
+                    "url": "http://arxiv.org/abs/2607.16319v1"
+                  }
+                ],
+                "template": "sections"
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "sections",
+                "markdown": "# Một số bài báo khoa học mới nhất trên arXiv\n\n## Khoa học máy tính (Kiến trúc GPU)\n- Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100. - [arXiv](http://arxiv.org/abs/2607.19922v1)\n\n## Sản xuất thông minh (IoT)\n- Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai. - [arXiv](http://arxiv.org/abs/2607.16172v1)\n\n## Khí hậu học\n- Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo. - [arXiv](http://arxiv.org/abs/2607.16125v1)\n\n## Công nghệ UAV và AI\n- Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI. - [arXiv](http://arxiv.org/abs/2407.16288v4)\n\n## Xử lý video (Deep Learning)\n- Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế. - [arXiv](http://arxiv.org/abs/2607.16319v1)\n",
+                "item_count": 5
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "Dưới đây là một số bài báo khoa học mới nhất được cập nhật trên arXiv:\n\n# Một số bài báo khoa học mới nhất trên arXiv\n\n## Khoa học máy tính (Kiến trúc GPU)\n- **DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis**: Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100. - [arXiv](http://arxiv.org/abs/2607.19922v1)\n\n## Sản xuất thông minh (IoT)\n- **The Internet of Things for Smart Manufacturing: A Review**: Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai. - [arXiv](http://arxiv.org/abs/2607.16172v1)\n\n## Khí hậu học\n- **Global kilometer-scale climate simulations: new opportunities for climate services**: Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo. - [arXiv](http://arxiv.org/abs/2607.16125v1)\n\n## Công nghệ UAV và AI\n- **On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs**: Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI. - [arXiv](http://arxiv.org/abs/2407.16288v4)\n\n## Xử lý video (Deep Learning)\n- **Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis**: Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế. - [arXiv](http://arxiv.org/abs/2607.16319v1)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "latest research papers",
+            "sort_by": "lastUpdatedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "latest research papers",
+            "api_query": "all:latest AND all:research AND all:papers",
+            "total_results": 958,
+            "items": [
+              {
+                "arxiv_id": "2607.19922v1",
+                "title": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis",
+                "summary": "Graphics Processing Units (GPUs), due to their immense parallel processing capabilities, have become essential across various fields, including gaming and artificial intelligence. With significant advancements in GPU cores, GPU memory efficiency has lagged, resulting in bottlenecks that can limit workload efficiency. To bridge this gap, a deep understanding of GPU memory architectures, particularly Non-Uniform Memory Access (NUMA) mechanisms within L2 and DRAM, is essential for optimizing applications, designing new architectures, and building accurate simulators. However, the latest GPU hardware from vendors like NVIDIA and AMD is still a black-box, making it challenging for researchers to understand the details of their design. In this paper, we introduce DGNA, a methodology designed to unveil the NUMA architecture of the GPU memory hierarchy through microbenchmarking and data analysis. Specifically, we propose an approach to measuring the latency of L2 caches and DRAM without relying on the intrinsic instructions of the architecture and apply a Gaussian mixture model to filter out outliers and accurately determine latency distributions. We apply DGNA on NVIDIA's A100 and H100 GPUs, revealing NUMA node architecture, SM-NUMA relationships, and NUMA-aware memory allocation strategies used to maintain cache coherence. To the best of our knowledge, this is the first paper to detail the NUMA architecture within the GPU memory subsystem.",
+                "authors": [
+                  "Changxi Liu",
+                  "Yun Chen",
+                  "Trevor E. Carlson"
+                ],
+                "published": "2026-07-22T08:53:09Z",
+                "updated": "2026-07-22T08:53:09Z",
+                "url": "http://arxiv.org/abs/2607.19922v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.19922v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.AR",
+                "categories": [
+                  "cs.AR"
+                ]
+              },
+              {
+                "arxiv_id": "2607.16172v1",
+                "title": "The Internet of Things for Smart Manufacturing: A Review",
+                "summary": "The modern manufacturing industry is investing in new technologies such as the Internet of Things (IoT), big data analytics, cloud computing and cybersecurity to cope with system complexity, increase information visibility, improve production performance, and gain competitive advantages in the global market. These advances are rapidly enabling a new generation of smart manufacturing, i.e., a cyber-physical system tightly integrating manufacturing enterprises in the physical world with virtual enterprises in cyberspace. To a great extent, realizing the full potential of cyber-physical systems depends on the development of new methodologies on the Internet of Manufacturing Things (IoMT) for data-enabled engineering innovations. This paper presents a review of the IoT technologies and systems that are the drivers and foundations of data-driven innovations in smart manufacturing. We discuss the evolution of internet from computer networks to human networks to the latest era of smart and connected networks of manufacturing things (e.g., materials, sensors, equipment, people, products, and supply chain). In addition, we present a new framework that leverages IoMT and cloud computing to develop a virtual machine network. We further extend our review to IoMT cybersecurity issues that are of paramount importance to businesses and operations, as well as IoT and smart manufacturing policies that are laid out by governments around the world for the future of smart factory. Finally, we present the challenges and opportunities arising from IoMT. We hope this work will help catalyze more in-depth investigations and multi-disciplinary research efforts to advance IoMT technologies.",
+                "authors": [
+                  "Hui Yang",
+                  "Soundar Kumara",
+                  "Satish Bukkapatnam",
+                  "Fugee Tsung"
+                ],
+                "published": "2026-07-17T17:52:26Z",
+                "updated": "2026-07-17T17:52:26Z",
+                "url": "http://arxiv.org/abs/2607.16172v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.16172v1",
+                "source": "arxiv.org",
+                "primary_category": "eess.SY",
+                "categories": [
+                  "eess.SY",
+                  "stat.AP"
+                ]
+              },
+              {
+                "arxiv_id": "2607.16125v1",
+                "title": "Global kilometer-scale climate simulations: new opportunities for climate services",
+                "summary": "Climate services are essential for risk management and economic planning. This paper presents a century-long simulation performed with the ARP-GEM global atmosphere model at 2.6 km horizontal resolution. This simulation was specifically designed to complement and extend the set of simulations used in the latest version of the French climate services. A key feature is its global coverage at kilometer-scale resolution, enabling the representation of phenomena that depend on such fine scales. This is especially relevant for French climate services, as many processes - particularly over islands and resolution-sensitive regions - are currently overlooked in global simulations. Additionally, France's overseas territories are globally dispersed, and this approach allows their representation within a single framework. A limitation of this simulation is the use of prescribed sea surface temperatures due to the lack of ocean coupling; this will be addressed in future work. The present study demonstrates the feasibility of this approach and highlights the benefits of this new generation of climate modeling for climate services.",
+                "authors": [
+                  "David Saint-Martin",
+                  "Olivier Geoffroy",
+                  "Gildas Dayon"
+                ],
+                "published": "2026-07-17T17:03:45Z",
+                "updated": "2026-07-17T17:03:45Z",
+                "url": "http://arxiv.org/abs/2607.16125v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.16125v1",
+                "source": "arxiv.org",
+                "primary_category": "physics.ao-ph",
+                "categories": [
+                  "physics.ao-ph"
+                ]
+              },
+              {
+                "arxiv_id": "2407.16288v4",
+                "title": "On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs",
+                "summary": "Uncrewed Aerial Vehicles (UAVs) offer agile, cost-effective, and efficient solutions for communication relay networks. However, their modeling and control are challenging, and the mismatch between simulations and actual conditions limits real-world deployment, while maintaining adequate situational awareness remains essential for safe operation. Several studies have proposed integrating UAV operations with immersive digital technologies, such as Digital Twin (DT) and Extended Reality (XR), to overcome these challenges. This paper provides a comprehensive overview of the latest research and developments involving immersive digital technologies for UAVs. We explore the use of Machine Learning (ML) techniques, particularly Deep Reinforcement Learning (DRL), to improve the capabilities of DT for UAV systems, and present a case study of a DT-driven DRL pipeline that couples bidirectional physical-digital synchronization with online recursive least-squares channel calibration for UAV resource allocation. We further present a second case study in which a diffusion-augmented digital twin, kept statistically faithful to the physical swarm by the same online calibration loop, drives multi-UAV velocity coordination. We identify and discuss key research gaps, and propose countermeasures based on Generative AI (GAI), emphasizing the significant role of AI in advancing DT technology for UAVs. Furthermore, we review and discuss how the XR technology can transform UAV operations with the support of GAI, and examine its practical challenges. Finally, we propose future research directions to further develop the application of immersive digital technologies for UAV operation.",
+                "authors": [
+                  "Yousef Emami",
+                  "Mohammadhossein Homaei",
+                  "Miguel Gutierrez Gaitan",
+                  "Mohammad Shojafar"
+                ],
+                "published": "2024-07-23T08:43:28Z",
+                "updated": "2026-07-17T05:55:04Z",
+                "url": "http://arxiv.org/abs/2407.16288v4",
+                "pdf_url": "https://arxiv.org/pdf/2407.16288v4",
+                "source": "arxiv.org",
+                "primary_category": "cs.RO",
+                "categories": [
+                  "cs.RO"
+                ]
+              },
+              {
+                "arxiv_id": "2607.16319v1",
+                "title": "Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis",
+                "summary": "As Ultra-High-Definition (UHD) displays and immersive media services become ubiquitous in the Internet of Things (IoT) and Consumer Electronics (CE) sectors, including 8K display and mobile devices, the demand for high-efficiency video coding is unprecedented. While Deep Learning-based Filtering (DLF) has emerged as a promising solution to mitigate compression artifacts inherent in standards like High Efficiency Video Coding (HEVC/H.265) and Versatile Video Coding (VVC/H.266), its deployment in CE devices is severely constrained by computational complexity, memory bandwidth, and power consumption. To bridge the gap between academic research and practical deployment, this paper presents a comprehensive, hardware-oriented survey of DLF techniques. We propose a systematic three-dimensional taxonomy classifying methods into (1) Integration Scheme within the Video Coding, (2) Coding Information Utilization, and (3) Network Design Strategy. Unlike prior reviews, this work critically analyzes the trade-offs between Rate-Distortion (RD) performance and hardware feasibility, highlighting the evolution from heavy, performance-oriented models to lightweight, hardware-friendly architectures targeting Neural Processing Units (NPUs). Furthermore, we incorporate the latest standardization activities from the Joint Video Experts Team (JVET) on Neural Network-based Video Coding (NNVC) to provide realistic guidelines. We also identify open challenges such as real-time inference latency and error propagation, providing a roadmap toward robust, low-power intelligent video coding in next-generation CE vision endpoints.",
+                "authors": [
+                  "Young-Woon Lee",
+                  "Byung-Gyu Kim"
+                ],
+                "published": "2026-07-15T07:33:23Z",
+                "updated": "2026-07-15T07:33:23Z",
+                "url": "http://arxiv.org/abs/2607.16319v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.16319v1",
+                "source": "arxiv.org",
+                "primary_category": "cs.CV",
+                "categories": [
+                  "cs.CV"
+                ]
+              }
+            ],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "headline": "Một số bài báo khoa học mới nhất trên arXiv",
+            "items": [
+              {
+                "section": "Khoa học máy tính (Kiến trúc GPU)",
+                "source": "arXiv",
+                "title": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis",
+                "summary": "Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100.",
+                "url": "http://arxiv.org/abs/2607.19922v1"
+              },
+              {
+                "url": "http://arxiv.org/abs/2607.16172v1",
+                "title": "The Internet of Things for Smart Manufacturing: A Review",
+                "source": "arXiv",
+                "summary": "Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai.",
+                "section": "Sản xuất thông minh (IoT)"
+              },
+              {
+                "source": "arXiv",
+                "section": "Khí hậu học",
+                "url": "http://arxiv.org/abs/2607.16125v1",
+                "summary": "Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo.",
+                "title": "Global kilometer-scale climate simulations: new opportunities for climate services"
+              },
+              {
+                "section": "Công nghệ UAV và AI",
+                "source": "arXiv",
+                "url": "http://arxiv.org/abs/2407.16288v4",
+                "summary": "Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI.",
+                "title": "On the Use of AI-Driven Immersive Digital Technologies for Designing and Operating UAVs"
+              },
+              {
+                "section": "Xử lý video (Deep Learning)",
+                "source": "arXiv",
+                "summary": "Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế.",
+                "title": "Deep Learning-based Filtering for Video Coding: A Survey on Architectures, Algorithms, and Complexity Analysis",
+                "url": "http://arxiv.org/abs/2607.16319v1"
+              }
+            ],
+            "template": "sections"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "sections",
+            "markdown": "# Một số bài báo khoa học mới nhất trên arXiv\n\n## Khoa học máy tính (Kiến trúc GPU)\n- Giới thiệu DGNA, một phương pháp phân tích kiến trúc NUMA của bộ nhớ GPU thông qua đo lường độ trễ L2 và DRAM, giúp tối ưu hóa ứng dụng trên các dòng GPU NVIDIA A100 và H100. - [arXiv](http://arxiv.org/abs/2607.19922v1)\n\n## Sản xuất thông minh (IoT)\n- Tổng quan về các công nghệ IoT trong sản xuất thông minh, thảo luận về sự phát triển của mạng lưới vạn vật kết nối và các vấn đề an ninh mạng trong nhà máy tương lai. - [arXiv](http://arxiv.org/abs/2607.16172v1)\n\n## Khí hậu học\n- Trình bày mô phỏng khí hậu toàn cầu với độ phân giải 2.6 km, cung cấp cái nhìn chi tiết hơn cho các dịch vụ khí hậu, đặc biệt là tại các khu vực nhạy cảm như hải đảo. - [arXiv](http://arxiv.org/abs/2607.16125v1)\n\n## Công nghệ UAV và AI\n- Tổng quan về việc ứng dụng AI, Digital Twin và thực tế mở rộng (XR) trong thiết kế và vận hành UAV, đồng thời đề xuất các hướng nghiên cứu dựa trên Generative AI. - [arXiv](http://arxiv.org/abs/2407.16288v4)\n\n## Xử lý video (Deep Learning)\n- Khảo sát các kỹ thuật lọc dựa trên Deep Learning để giảm nhiễu nén video, tập trung vào sự cân bằng giữa hiệu suất và khả năng triển khai trên phần cứng thực tế. - [arXiv](http://arxiv.org/abs/2607.16319v1)\n",
+            "item_count": 5
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:17:03"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T17:19:25",
+      "user": "tóm tắt bài đầu tiên",
+      "status": "answered",
+      "assistant_text": "Bài báo **\"DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis\"** tập trung vào việc giải mã kiến trúc bộ nhớ phức tạp của các dòng GPU hiện đại (cụ thể là NVIDIA A100 và H100), vốn thường được các nhà sản xuất giữ kín như một \"hộp đen\".\n\nDưới đây là tóm tắt các điểm chính của nghiên cứu:\n\n*   **Mục tiêu:** Xây dựng phương pháp **DGNA** để khám phá kiến trúc truy cập bộ nhớ không đồng nhất (NUMA) trong hệ thống phân cấp bộ nhớ của GPU (L2 cache và DRAM) mà không cần dựa vào các lệnh nội tại (intrinsic instructions) của nhà sản xuất.\n*   **Phương pháp:**\n    *   Sử dụng kỹ thuật đo lường độ trễ (microbenchmarking) độc lập.\n    *   Áp dụng mô hình hỗn hợp Gaussian (Gaussian mixture model) để lọc nhiễu và xác định chính xác phân phối độ trễ của bộ nhớ.\n*   **Những phát hiện quan trọng:**\n    *   **Độ trễ:** Nghiên cứu đo lường được sự khác biệt rõ rệt về độ trễ khi truy cập dữ liệu tại các nút NUMA cục bộ (local) và từ xa (remote) trên cả A100 và H100.\n    *   **Cơ chế \"First-touch\":** Các nút L2 NUMA hoạt động theo cơ chế \"first-touch\", nghĩa là độ trễ truy cập của một Streaming Multiprocessor (SM) phụ thuộc vào việc các SM khác đã truy cập khối dữ liệu đó trước đó hay chưa.\n    *   **Sự khác biệt giữa A100 và H100:** H100 tích hợp các nút phụ (sub-NUMA nodes) bên trong các nút L2 NUMA, tạo ra khoảng cách độ trễ khoảng 32 chu kỳ, trong khi A100 không có cấu trúc này.\n    *   **Ánh xạ kiến trúc:** DGNA làm rõ mối quan hệ giữa các cụm xử lý đồ họa (GPC), các SM, và các nút NUMA của L2/DRAM, đồng thời chỉ ra cách thức dữ liệu được đọc/ghi giữa các nút này để duy trì tính nhất quán của bộ nhớ (cache coherence).\n\n**Ý nghĩa:** Nghiên cứu này cung cấp nền tảng quan trọng cho các nhà phát triển trong việc tối ưu hóa mã nguồn để tận dụng tối đa hiệu năng GPU, đồng thời hỗ trợ các nhà nghiên cứu xây dựng các trình mô phỏng kiến trúc GPU chính xác hơn.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "paper_text",
+              "args": {
+                "arxiv_url": "http://arxiv.org/abs/2607.19922v1"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "paper_text",
+              "args": {
+                "arxiv_url": "http://arxiv.org/abs/2607.19922v1"
+              },
+              "result": {
+                "tool": "get_arxiv_paper_text",
+                "arxiv_id": "2607.19922v1",
+                "url": "https://arxiv.org/abs/2607.19922v1",
+                "pdf_url": "https://arxiv.org/pdf/2607.19922v1.pdf",
+                "pdf_path": "D:\\Lab_VinUni\\Day04-G23-E403\\starter_v0\\arxiv_papers\\2607.19922v1.pdf",
+                "txt_path": "D:\\Lab_VinUni\\Day04-G23-E403\\starter_v0\\arxiv_papers\\2607.19922v1.txt",
+                "page_count": 20,
+                "pages_read": 5,
+                "chars_returned": 8000,
+                "items": [
+                  {
+                    "title": "arXiv paper 2607.19922v1",
+                    "url": "https://arxiv.org/abs/2607.19922v1",
+                    "source": "arxiv.org",
+                    "summary": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and\nData Analysis\nCHANGXI LIU, National University of Singapore, Singapore\nYUN CHEN, The Hong Kong University of Science and Technology (Guangzhou), China\nTREVOR E. CARLSON, National University of Singapore, Singapore\nGraphics Processing Units (GPUs), due to their immense parallel processing capabilities, have become essential across various fields,\nincluding gaming and artificial intelligence. With significant advancements in GPU cores, GPU memory efficiency has lagged, resulting\nin bottlenecks that can limit workload efficiency. To bridge this gap, a deep understanding of GPU memory architectures, particularly\nNon-Uniform Memory Access (NUMA) mechanisms within L2 and DRAM, is essential for optimizing applications, designing new\narchitectures, and building accurate simulators. However, the latest GPU hardware from vendors like NVIDIA and AMD is still a\nblack-box, making it challenging for researchers to understand the details of their design.\nIn this paper, we introduce DGNA, a methodology designed to unveil the NUMA architecture of the GPU memory hierarchy\nthrough microbenchmarking and data analysis. Specifically, we propose an approach to measuring the latency of L2 caches and DRAM\nwithout relying on the intrinsic instructions of the architecture and apply a Gaussian mixture model to filter out outliers and accurately\ndetermine latency distributions. We apply DGNA on NVIDIA’s A100 and H100 GPUs, revealing NUMA node architecture, SM-NUMA\nrelationships, and NUMA-aware memory allocation strategies used to maintain cache coherence. To the best of our knowledge, this is\nthe first paper to detail the NUMA architecture within the GPU memory subsystem.\nCCS Concepts: • Computer systems organization→ Parallel architectures; Processors and memory architectures ; • Com-\nputing methodologies→ Model verification and validation ; Graphics processors.\nAdditional Key Words and Phrases: GPU Architecture, Benchmarking, Memory Hierarchy, NUMA Systems\n1 Introduction\nGPUs have become essential across a broad range of fields, including gaming [ 36, 38], graphics rendering [39], ray\ntracing [18], and artificial intelligence [1, 11, 37]. Rapid advancements in GPU core development have enabled these\nprocessors to achieve remarkable performance levels, reaching up to 33.5 peak FP-64 TFLOPS [33]. However, while\ncomputational power has surged, GPU memory has not kept pace, creating a gap that can limit GPU workload efficiency.\nUnderstanding GPU memory is essential for several reasons. First, it allows programmers to develop highly efficient\ncode that maximizes the utilization of GPUs. Second, it aids researchers in understanding the latest GPU designs,\nenabling the design of more sophisticated and optimized architectures. Third, a deep understanding of GPU design is\nessential for developing accurate simulators.\nHowever, a significant challenge lies in the closed-source nature of advanced GPUs from major vendors, including\nNVIDIA and AMD. While numerous prior works [19, 20, 28, 45] have proposed methods to reveal memory hierarchy\ndetails, including cache line size, hit latency and bandwidth, there is a lack of approaches aiming to reveal L2 and\nDRAM Non-Uniform Memory Access (NUMA) mechanisms on GPUs. In contrast, recent research works [2, 24, 26, 27,\n29, 40, 49, 50, 52] have focused on improving GPU NUMA architecture to optimize memory access patterns, minimize\nNew Paper, Not an Extension of a Conference Paper.\nAuthors’ Contact Information: Changxi Liu, changxi_liu@u.nus.edu, National University of Singapore, Singapore, , Singapore; Yun Chen, yunchen@hkust-\ngz.edu.cn, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, Guangdong, China; Trevor E. Carlson, National University of\nSingapore, Singapore, tcarlson@nus.edu.sg.\nManuscript submitted to ACM 1\narXiv:2607.19922v1  [cs.AR]  22 Jul 2026\n\n2 Changxi Liu, Yun Chen, and Trevor E. Carlson\ncontention, and enhance scalability. To illustrate the methodologies employed by industry and to establish a solid\nbaseline for researchers, approaches that provide insight into the NUMA architecture of GPUs are required.\nIn this paper, we introduce DGNA, a methodology designed to reveal the NUMA architecture in GPU memory\nsubsystems. DGNA measures L2 and DRAM latencies independently from vendor-provided intrinsic instructions, which\nwe show can provide misleading results in specific instances. Then we develop a methodology to automatically filter\nout outliers, often triggered by factors such as DRAM refresh, and subsequently derive accurate and reliable memory\nlatency values using a Gaussian mixture model [14, 44]. DGNA analyzes the distribution of memory accesses across\ndifferent levels of the memory hierarchy and their NUMA nodes. Additionaly, by examining the NUMA architecture,\nDGNA illustrates the correspondence between Graphics Processing Clusters (GPCs), GPU streaming multiprocessors\n(SMs), and L2 and DRAM NUMA nodes. Furthermore, DGNA unveils mechanisms of read and write instructions on\nNUMA nodes, providing deeper insights into the memory accesses. To demonstrate the broad applicability of DGNA\nacross various GPUs, we apply DGNA to the latest NVIDIA GPU architectures, including Ampere (A100) and Hopper\n(H100).\nFirst, our analysis reveals several key findings for the A100 and H100 GPUs based on the latency distribution. Using\na Gaussian mixture model, we derive the latencies for reading data on local and remote DRAM NUMA nodes, which are\n385 cycles and 546 cycles on the A100, and 554 cycles and 728 cycles on the H100, respectively. Additionally, reading\ndata on local and remote L2 NUMA nodes results in latencies of 218 cycles and 379 cycles on the A100 and 295 cycles\nand 470 cycles on the H100, respectively.\nWe observe that L2 NUMA nodes on both the H100 and A100 operate under a first-touch mechanism, where the\nlatency for an SM accessing a data block is affected by previous SMs that accessed the same block. Furthermore, we\nalso find that H100 incorporates sub-NUMA nodes [4] within all L2 NUMA nodes, introducing an access latency gap 32\ncycles accessing sub-NUMA nodes. In contrast, the A100 lacks sub-NUMA nodes, which we attribute to the larger L2\ncache size on the H100 (50 MB), compared to the A100 (40 MB).\nBy analyzing latency gaps, we conclude that SMs access remote L2 and DRAM NUMA nodes through interconnections\nbetween L2 NUMA nodes as the observed NUMA latency gaps for accessing remote NUMA node of L2 and DRAM are\nsimilar. Specifically, on the A100, we observe a NUMA latency gap of 161 cycles for DRAM and 161 cycles for L2 caches,\nwhile on the H100, the NUMA latency gaps on DRAM and L2 are 174 cycles and 175 cycles, respectively.\nSecond, DGNA reveals the corresponding relationship between SMs, GPCs, L2 NUMA nodes, and DRAM NUMA\nnodes. We find that 2 GPCs, each containing a group of SMs, connect to a sub-NUMA node, while 4 GPCs connect to an\nL2 NUMA node on both the A100 and H100. The distribution of SMs on the A100 is imbalanced across different L2\nNUMA nodes, while the H100 addresses this imbalance for L2 NUMA nodes. However, H100 still exhibits imbalances\nwhen it comes to the sub-NUMA nodes.\nThird, DGNA reveals the read and write mechanisms of NUMA nodes on A100 and H100 GPUs. The home node for\na data block refers to the node that stores its values [15]. We define the DRAM home node as the node that contains the\nphysical page of the data block. The L2 home node is the node directly connected to the DRAM home node, while the\nhome SM refers to the SM node that is directly connected to the L2 home node. The terms DRAM remote node, L2 remote\nnode, and remote SM refer to the reverse of the home nodes.\nOur findings indicate that for read operations, home SMs directly read the data block into the L2 home node, while\nremote SMs buffer data into both L2 home and remote NUMA nodes. For write operations, home SMs write data blocks\nsolely to the L2 ho"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Bài báo **\"DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and Data Analysis\"** tập trung vào việc giải mã kiến trúc bộ nhớ phức tạp của các dòng GPU hiện đại (cụ thể là NVIDIA A100 và H100), vốn thường được các nhà sản xuất giữ kín như một \"hộp đen\".\n\nDưới đây là tóm tắt các điểm chính của nghiên cứu:\n\n*   **Mục tiêu:** Xây dựng phương pháp **DGNA** để khám phá kiến trúc truy cập bộ nhớ không đồng nhất (NUMA) trong hệ thống phân cấp bộ nhớ của GPU (L2 cache và DRAM) mà không cần dựa vào các lệnh nội tại (intrinsic instructions) của nhà sản xuất.\n*   **Phương pháp:**\n    *   Sử dụng kỹ thuật đo lường độ trễ (microbenchmarking) độc lập.\n    *   Áp dụng mô hình hỗn hợp Gaussian (Gaussian mixture model) để lọc nhiễu và xác định chính xác phân phối độ trễ của bộ nhớ.\n*   **Những phát hiện quan trọng:**\n    *   **Độ trễ:** Nghiên cứu đo lường được sự khác biệt rõ rệt về độ trễ khi truy cập dữ liệu tại các nút NUMA cục bộ (local) và từ xa (remote) trên cả A100 và H100.\n    *   **Cơ chế \"First-touch\":** Các nút L2 NUMA hoạt động theo cơ chế \"first-touch\", nghĩa là độ trễ truy cập của một Streaming Multiprocessor (SM) phụ thuộc vào việc các SM khác đã truy cập khối dữ liệu đó trước đó hay chưa.\n    *   **Sự khác biệt giữa A100 và H100:** H100 tích hợp các nút phụ (sub-NUMA nodes) bên trong các nút L2 NUMA, tạo ra khoảng cách độ trễ khoảng 32 chu kỳ, trong khi A100 không có cấu trúc này.\n    *   **Ánh xạ kiến trúc:** DGNA làm rõ mối quan hệ giữa các cụm xử lý đồ họa (GPC), các SM, và các nút NUMA của L2/DRAM, đồng thời chỉ ra cách thức dữ liệu được đọc/ghi giữa các nút này để duy trì tính nhất quán của bộ nhớ (cache coherence).\n\n**Ý nghĩa:** Nghiên cứu này cung cấp nền tảng quan trọng cho các nhà phát triển trong việc tối ưu hóa mã nguồn để tận dụng tối đa hiệu năng GPU, đồng thời hỗ trợ các nhà nghiên cứu xây dựng các trình mô phỏng kiến trúc GPU chính xác hơn.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "paper_text",
+          "args": {
+            "arxiv_url": "http://arxiv.org/abs/2607.19922v1"
+          },
+          "result": {
+            "tool": "get_arxiv_paper_text",
+            "arxiv_id": "2607.19922v1",
+            "url": "https://arxiv.org/abs/2607.19922v1",
+            "pdf_url": "https://arxiv.org/pdf/2607.19922v1.pdf",
+            "pdf_path": "D:\\Lab_VinUni\\Day04-G23-E403\\starter_v0\\arxiv_papers\\2607.19922v1.pdf",
+            "txt_path": "D:\\Lab_VinUni\\Day04-G23-E403\\starter_v0\\arxiv_papers\\2607.19922v1.txt",
+            "page_count": 20,
+            "pages_read": 5,
+            "chars_returned": 8000,
+            "items": [
+              {
+                "title": "arXiv paper 2607.19922v1",
+                "url": "https://arxiv.org/abs/2607.19922v1",
+                "source": "arxiv.org",
+                "summary": "DGNA: Dissecting GPU NUMA Architecture through Microbenchmarking and\nData Analysis\nCHANGXI LIU, National University of Singapore, Singapore\nYUN CHEN, The Hong Kong University of Science and Technology (Guangzhou), China\nTREVOR E. CARLSON, National University of Singapore, Singapore\nGraphics Processing Units (GPUs), due to their immense parallel processing capabilities, have become essential across various fields,\nincluding gaming and artificial intelligence. With significant advancements in GPU cores, GPU memory efficiency has lagged, resulting\nin bottlenecks that can limit workload efficiency. To bridge this gap, a deep understanding of GPU memory architectures, particularly\nNon-Uniform Memory Access (NUMA) mechanisms within L2 and DRAM, is essential for optimizing applications, designing new\narchitectures, and building accurate simulators. However, the latest GPU hardware from vendors like NVIDIA and AMD is still a\nblack-box, making it challenging for researchers to understand the details of their design.\nIn this paper, we introduce DGNA, a methodology designed to unveil the NUMA architecture of the GPU memory hierarchy\nthrough microbenchmarking and data analysis. Specifically, we propose an approach to measuring the latency of L2 caches and DRAM\nwithout relying on the intrinsic instructions of the architecture and apply a Gaussian mixture model to filter out outliers and accurately\ndetermine latency distributions. We apply DGNA on NVIDIA’s A100 and H100 GPUs, revealing NUMA node architecture, SM-NUMA\nrelationships, and NUMA-aware memory allocation strategies used to maintain cache coherence. To the best of our knowledge, this is\nthe first paper to detail the NUMA architecture within the GPU memory subsystem.\nCCS Concepts: • Computer systems organization→ Parallel architectures; Processors and memory architectures ; • Com-\nputing methodologies→ Model verification and validation ; Graphics processors.\nAdditional Key Words and Phrases: GPU Architecture, Benchmarking, Memory Hierarchy, NUMA Systems\n1 Introduction\nGPUs have become essential across a broad range of fields, including gaming [ 36, 38], graphics rendering [39], ray\ntracing [18], and artificial intelligence [1, 11, 37]. Rapid advancements in GPU core development have enabled these\nprocessors to achieve remarkable performance levels, reaching up to 33.5 peak FP-64 TFLOPS [33]. However, while\ncomputational power has surged, GPU memory has not kept pace, creating a gap that can limit GPU workload efficiency.\nUnderstanding GPU memory is essential for several reasons. First, it allows programmers to develop highly efficient\ncode that maximizes the utilization of GPUs. Second, it aids researchers in understanding the latest GPU designs,\nenabling the design of more sophisticated and optimized architectures. Third, a deep understanding of GPU design is\nessential for developing accurate simulators.\nHowever, a significant challenge lies in the closed-source nature of advanced GPUs from major vendors, including\nNVIDIA and AMD. While numerous prior works [19, 20, 28, 45] have proposed methods to reveal memory hierarchy\ndetails, including cache line size, hit latency and bandwidth, there is a lack of approaches aiming to reveal L2 and\nDRAM Non-Uniform Memory Access (NUMA) mechanisms on GPUs. In contrast, recent research works [2, 24, 26, 27,\n29, 40, 49, 50, 52] have focused on improving GPU NUMA architecture to optimize memory access patterns, minimize\nNew Paper, Not an Extension of a Conference Paper.\nAuthors’ Contact Information: Changxi Liu, changxi_liu@u.nus.edu, National University of Singapore, Singapore, , Singapore; Yun Chen, yunchen@hkust-\ngz.edu.cn, The Hong Kong University of Science and Technology (Guangzhou), Guangzhou, Guangdong, China; Trevor E. Carlson, National University of\nSingapore, Singapore, tcarlson@nus.edu.sg.\nManuscript submitted to ACM 1\narXiv:2607.19922v1  [cs.AR]  22 Jul 2026\n\n2 Changxi Liu, Yun Chen, and Trevor E. Carlson\ncontention, and enhance scalability. To illustrate the methodologies employed by industry and to establish a solid\nbaseline for researchers, approaches that provide insight into the NUMA architecture of GPUs are required.\nIn this paper, we introduce DGNA, a methodology designed to reveal the NUMA architecture in GPU memory\nsubsystems. DGNA measures L2 and DRAM latencies independently from vendor-provided intrinsic instructions, which\nwe show can provide misleading results in specific instances. Then we develop a methodology to automatically filter\nout outliers, often triggered by factors such as DRAM refresh, and subsequently derive accurate and reliable memory\nlatency values using a Gaussian mixture model [14, 44]. DGNA analyzes the distribution of memory accesses across\ndifferent levels of the memory hierarchy and their NUMA nodes. Additionaly, by examining the NUMA architecture,\nDGNA illustrates the correspondence between Graphics Processing Clusters (GPCs), GPU streaming multiprocessors\n(SMs), and L2 and DRAM NUMA nodes. Furthermore, DGNA unveils mechanisms of read and write instructions on\nNUMA nodes, providing deeper insights into the memory accesses. To demonstrate the broad applicability of DGNA\nacross various GPUs, we apply DGNA to the latest NVIDIA GPU architectures, including Ampere (A100) and Hopper\n(H100).\nFirst, our analysis reveals several key findings for the A100 and H100 GPUs based on the latency distribution. Using\na Gaussian mixture model, we derive the latencies for reading data on local and remote DRAM NUMA nodes, which are\n385 cycles and 546 cycles on the A100, and 554 cycles and 728 cycles on the H100, respectively. Additionally, reading\ndata on local and remote L2 NUMA nodes results in latencies of 218 cycles and 379 cycles on the A100 and 295 cycles\nand 470 cycles on the H100, respectively.\nWe observe that L2 NUMA nodes on both the H100 and A100 operate under a first-touch mechanism, where the\nlatency for an SM accessing a data block is affected by previous SMs that accessed the same block. Furthermore, we\nalso find that H100 incorporates sub-NUMA nodes [4] within all L2 NUMA nodes, introducing an access latency gap 32\ncycles accessing sub-NUMA nodes. In contrast, the A100 lacks sub-NUMA nodes, which we attribute to the larger L2\ncache size on the H100 (50 MB), compared to the A100 (40 MB).\nBy analyzing latency gaps, we conclude that SMs access remote L2 and DRAM NUMA nodes through interconnections\nbetween L2 NUMA nodes as the observed NUMA latency gaps for accessing remote NUMA node of L2 and DRAM are\nsimilar. Specifically, on the A100, we observe a NUMA latency gap of 161 cycles for DRAM and 161 cycles for L2 caches,\nwhile on the H100, the NUMA latency gaps on DRAM and L2 are 174 cycles and 175 cycles, respectively.\nSecond, DGNA reveals the corresponding relationship between SMs, GPCs, L2 NUMA nodes, and DRAM NUMA\nnodes. We find that 2 GPCs, each containing a group of SMs, connect to a sub-NUMA node, while 4 GPCs connect to an\nL2 NUMA node on both the A100 and H100. The distribution of SMs on the A100 is imbalanced across different L2\nNUMA nodes, while the H100 addresses this imbalance for L2 NUMA nodes. However, H100 still exhibits imbalances\nwhen it comes to the sub-NUMA nodes.\nThird, DGNA reveals the read and write mechanisms of NUMA nodes on A100 and H100 GPUs. The home node for\na data block refers to the node that stores its values [15]. We define the DRAM home node as the node that contains the\nphysical page of the data block. The L2 home node is the node directly connected to the DRAM home node, while the\nhome SM refers to the SM node that is directly connected to the L2 home node. The terms DRAM remote node, L2 remote\nnode, and remote SM refer to the reverse of the home nodes.\nOur findings indicate that for read operations, home SMs directly read the data block into the L2 home node, while\nremote SMs buffer data into both L2 home and remote NUMA nodes. For write operations, home SMs write data blocks\nsolely to the L2 ho"
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:19:32"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T17:20:59",
+      "user": "tìm kiếm kiếm bài báo mới nhất về phân loại nhịp tim pcg bằng cnn",
+      "status": "answered",
+      "assistant_text": "Rất tiếc, hiện tại không có bài báo khoa học mới nhất nào trên arXiv khớp chính xác với từ khóa \"PCG heartbeat classification CNN\".\n\nCó thể các nghiên cứu về chủ đề này đang được đăng tải trên các tạp chí chuyên ngành y sinh hoặc kỹ thuật khác (như IEEE Xplore, PubMed, hoặc ScienceDirect) thay vì trên kho lưu trữ arXiv.\n\nNếu bạn muốn, tôi có thể thử tìm kiếm trên web tổng quát (không giới hạn trong arXiv) để xem có các bài báo hoặc công trình nghiên cứu mới nhất về chủ đề này không. Bạn có muốn tôi thực hiện việc này không?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "papers",
+              "args": {
+                "query": "PCG heartbeat classification CNN",
+                "sort_by": "submittedDate"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "papers",
+              "args": {
+                "query": "PCG heartbeat classification CNN",
+                "sort_by": "submittedDate"
+              },
+              "result": {
+                "tool": "arxiv_search",
+                "query": "PCG heartbeat classification CNN",
+                "api_query": "all:PCG AND all:heartbeat AND all:classification AND all:CNN",
+                "total_results": 0,
+                "items": [],
+                "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Rất tiếc, hiện tại không có bài báo khoa học mới nhất nào trên arXiv khớp chính xác với từ khóa \"PCG heartbeat classification CNN\".\n\nCó thể các nghiên cứu về chủ đề này đang được đăng tải trên các tạp chí chuyên ngành y sinh hoặc kỹ thuật khác (như IEEE Xplore, PubMed, hoặc ScienceDirect) thay vì trên kho lưu trữ arXiv.\n\nNếu bạn muốn, tôi có thể thử tìm kiếm trên web tổng quát (không giới hạn trong arXiv) để xem có các bài báo hoặc công trình nghiên cứu mới nhất về chủ đề này không. Bạn có muốn tôi thực hiện việc này không?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "papers",
+          "args": {
+            "query": "PCG heartbeat classification CNN",
+            "sort_by": "submittedDate"
+          },
+          "result": {
+            "tool": "arxiv_search",
+            "query": "PCG heartbeat classification CNN",
+            "api_query": "all:PCG AND all:heartbeat AND all:classification AND all:CNN",
+            "total_results": 0,
+            "items": [],
+            "rate_limit_note": "arXiv may return 429 if called too frequently; this tool waits at least 3 seconds between requests in-process."
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:21:03"
+    },
+    {
+      "turn_index": 4,
+      "started_at": "2026-07-29T17:22:06",
+      "user": "5 twett mới nhất về world cup 2026",
+      "status": "answered",
+      "assistant_text": "Dưới đây là 5 bài đăng mới nhất trên mạng xã hội liên quan đến World Cup 2026:\n\n*   **Lịch sử World Cup của Ai Cập:** Bài viết nhìn lại hành trình của đội tuyển Ai Cập qua các thế hệ từ năm 1934 đến 2026. ([Nguồn](https://x.com/AO_Sports/status/2082410860455055804))\n*   **Esports World Cup 2026 (Ngày 1):** Các nội dung phát trực tiếp về vòng bảng của giải đấu Esports World Cup 2026, bao gồm cả các trận đấu Street Fighter 6. ([Nguồn 1](https://x.com/bind_pad/status/2082410858429460576), [Nguồn 2](https://x.com/namakura_/status/2082410824669544842))\n*   **Thảo luận về đội tuyển Anh:** Một cuộc thảo luận về khả năng trở lại đội hình của một cầu thủ trong bối cảnh hướng tới các giải đấu lớn trong tương lai. ([Nguồn](https://x.com/Tweetingseagull/status/2082410349987291478))\n*   **Giao dịch thẻ NFT World Cup 2026:** Thông tin về việc bán thẻ NFT Panini Prizm của cầu thủ Lamine Yamal với giá 300 USD. ([Nguồn](https://x.com/paninitracker/status/2082410315245887692))",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "search_type": "Latest",
+                "query": "World Cup 2026",
+                "limit": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "search_type": "Latest",
+                "query": "World Cup 2026",
+                "limit": 5
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "World Cup 2026",
+                "search_type": "Latest",
+                "items": [
+                  {
+                    "title": "From 1934 to 2026: Egypt’s World Cup story across generations https://t.co/pvYsYOw5LB #Egypt #football #soccer",
+                    "summary": "From 1934 to 2026: Egypt’s World Cup story across generations https://t.co/pvYsYOw5LB #Egypt #football #soccer",
+                    "url": "https://x.com/AO_Sports/status/2082410860455055804",
+                    "source": "@AO_Sports",
+                    "date": "Wed Jul 29 10:20:13 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "8"
+                    }
+                  },
+                  {
+                    "title": "Day 1 - Group Stage - Esports World Cup 2026 https://t.co/ssIERQgv9Q @YouTubeより",
+                    "summary": "Day 1 - Group Stage - Esports World Cup 2026 https://t.co/ssIERQgv9Q @YouTubeより\n\n去年のハイライトから始まった！",
+                    "url": "https://x.com/bind_pad/status/2082410858429460576",
+                    "source": "@bind_pad",
+                    "date": "Wed Jul 29 10:20:12 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "3"
+                    }
+                  },
+                  {
+                    "title": "【日本語実況】「Esports World Cup 2026」- ストリートファイター6 - Day1 https://t.co/l7P7Eu5ihI @YouTubeより",
+                    "summary": "【日本語実況】「Esports World Cup 2026」- ストリートファイター6 - Day1 https://t.co/l7P7Eu5ihI @YouTubeより",
+                    "url": "https://x.com/namakura_/status/2082410824669544842",
+                    "source": "@namakura_",
+                    "date": "Wed Jul 29 10:20:04 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "16"
+                    }
+                  },
+                  {
+                    "title": "@AndyNaylorBHAFC @footballontnt Then there’s England, sure he still thinks he could do it. And with a home Euros in 2 ye",
+                    "summary": "@AndyNaylorBHAFC @footballontnt Then there’s England, sure he still thinks he could do it. And with a home Euros in 2 years too. He wasn’t far off the squad this time around. Who knows maybe that tournament could see an incredible comeback\n\n Like it or not, at Chelsea that’s more likely. https://t.co/EM7c2PoQp8",
+                    "url": "https://x.com/Tweetingseagull/status/2082410349987291478",
+                    "source": "@Tweetingseagull",
+                    "date": "Wed Jul 29 10:18:11 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "12"
+                    }
+                  },
+                  {
+                    "title": "⚽ Lamine Yamal #63/259 SOLD for $300.00 (0.16 ETH)",
+                    "summary": "⚽ Lamine Yamal #63/259 SOLD for $300.00 (0.16 ETH)\n\n2026 Panini NFT Prizm World Cup Soccer · Base Prizms Silver\n\nBuyer: VenturesBrand 👤 https://t.co/d3NHUSnBZp\n\nSee more #LamineYamal for sale 👉 https://t.co/Y4lExCv2Sj\n\n#whodoyoucollect #nft #PaniniNFT #PaniniBlockchain https://t.co/0o2bYrgttI",
+                    "url": "https://x.com/paninitracker/status/2082410315245887692",
+                    "source": "@paninitracker",
+                    "date": "Wed Jul 29 10:18:03 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "15"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là 5 bài đăng mới nhất trên mạng xã hội liên quan đến World Cup 2026:\n\n*   **Lịch sử World Cup của Ai Cập:** Bài viết nhìn lại hành trình của đội tuyển Ai Cập qua các thế hệ từ năm 1934 đến 2026. ([Nguồn](https://x.com/AO_Sports/status/2082410860455055804))\n*   **Esports World Cup 2026 (Ngày 1):** Các nội dung phát trực tiếp về vòng bảng của giải đấu Esports World Cup 2026, bao gồm cả các trận đấu Street Fighter 6. ([Nguồn 1](https://x.com/bind_pad/status/2082410858429460576), [Nguồn 2](https://x.com/namakura_/status/2082410824669544842))\n*   **Thảo luận về đội tuyển Anh:** Một cuộc thảo luận về khả năng trở lại đội hình của một cầu thủ trong bối cảnh hướng tới các giải đấu lớn trong tương lai. ([Nguồn](https://x.com/Tweetingseagull/status/2082410349987291478))\n*   **Giao dịch thẻ NFT World Cup 2026:** Thông tin về việc bán thẻ NFT Panini Prizm của cầu thủ Lamine Yamal với giá 300 USD. ([Nguồn](https://x.com/paninitracker/status/2082410315245887692))",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "search_type": "Latest",
+            "query": "World Cup 2026",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "World Cup 2026",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "From 1934 to 2026: Egypt’s World Cup story across generations https://t.co/pvYsYOw5LB #Egypt #football #soccer",
+                "summary": "From 1934 to 2026: Egypt’s World Cup story across generations https://t.co/pvYsYOw5LB #Egypt #football #soccer",
+                "url": "https://x.com/AO_Sports/status/2082410860455055804",
+                "source": "@AO_Sports",
+                "date": "Wed Jul 29 10:20:13 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "8"
+                }
+              },
+              {
+                "title": "Day 1 - Group Stage - Esports World Cup 2026 https://t.co/ssIERQgv9Q @YouTubeより",
+                "summary": "Day 1 - Group Stage - Esports World Cup 2026 https://t.co/ssIERQgv9Q @YouTubeより\n\n去年のハイライトから始まった！",
+                "url": "https://x.com/bind_pad/status/2082410858429460576",
+                "source": "@bind_pad",
+                "date": "Wed Jul 29 10:20:12 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "3"
+                }
+              },
+              {
+                "title": "【日本語実況】「Esports World Cup 2026」- ストリートファイター6 - Day1 https://t.co/l7P7Eu5ihI @YouTubeより",
+                "summary": "【日本語実況】「Esports World Cup 2026」- ストリートファイター6 - Day1 https://t.co/l7P7Eu5ihI @YouTubeより",
+                "url": "https://x.com/namakura_/status/2082410824669544842",
+                "source": "@namakura_",
+                "date": "Wed Jul 29 10:20:04 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "16"
+                }
+              },
+              {
+                "title": "@AndyNaylorBHAFC @footballontnt Then there’s England, sure he still thinks he could do it. And with a home Euros in 2 ye",
+                "summary": "@AndyNaylorBHAFC @footballontnt Then there’s England, sure he still thinks he could do it. And with a home Euros in 2 years too. He wasn’t far off the squad this time around. Who knows maybe that tournament could see an incredible comeback\n\n Like it or not, at Chelsea that’s more likely. https://t.co/EM7c2PoQp8",
+                "url": "https://x.com/Tweetingseagull/status/2082410349987291478",
+                "source": "@Tweetingseagull",
+                "date": "Wed Jul 29 10:18:11 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "12"
+                }
+              },
+              {
+                "title": "⚽ Lamine Yamal #63/259 SOLD for $300.00 (0.16 ETH)",
+                "summary": "⚽ Lamine Yamal #63/259 SOLD for $300.00 (0.16 ETH)\n\n2026 Panini NFT Prizm World Cup Soccer · Base Prizms Silver\n\nBuyer: VenturesBrand 👤 https://t.co/d3NHUSnBZp\n\nSee more #LamineYamal for sale 👉 https://t.co/Y4lExCv2Sj\n\n#whodoyoucollect #nft #PaniniNFT #PaniniBlockchain https://t.co/0o2bYrgttI",
+                "url": "https://x.com/paninitracker/status/2082410315245887692",
+                "source": "@paninitracker",
+                "date": "Wed Jul 29 10:18:03 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "15"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:22:14"
+    },
+    {
+      "turn_index": 5,
+      "started_at": "2026-07-29T17:22:59",
+      "user": "cr7 khi nào vô địch world cup",
+      "status": "answered",
+      "assistant_text": "Cristiano Ronaldo (CR7) chưa từng vô địch World Cup trong sự nghiệp thi đấu của mình.\n\nWorld Cup là danh hiệu lớn duy nhất còn thiếu trong bộ sưu tập danh hiệu đồ sộ của anh. Ronaldo đã tham dự 5 kỳ World Cup liên tiếp (từ năm 2006 đến 2022), trong đó thành tích tốt nhất của anh cùng đội tuyển Bồ Đào Nha là lọt vào vòng bán kết năm 2006 (xếp hạng 4 chung cuộc).\n\nVới việc World Cup 2026 đang đến gần, hiện chưa có thông tin chính thức về việc liệu Ronaldo có tiếp tục tham dự hay không, vì điều này phụ thuộc vào quyết định của cá nhân anh cũng như phong độ và kế hoạch của ban huấn luyện đội tuyển Bồ Đào Nha tại thời điểm đó.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Cristiano Ronaldo (CR7) chưa từng vô địch World Cup trong sự nghiệp thi đấu của mình.\n\nWorld Cup là danh hiệu lớn duy nhất còn thiếu trong bộ sưu tập danh hiệu đồ sộ của anh. Ronaldo đã tham dự 5 kỳ World Cup liên tiếp (từ năm 2006 đến 2022), trong đó thành tích tốt nhất của anh cùng đội tuyển Bồ Đào Nha là lọt vào vòng bán kết năm 2006 (xếp hạng 4 chung cuộc).\n\nVới việc World Cup 2026 đang đến gần, hiện chưa có thông tin chính thức về việc liệu Ronaldo có tiếp tục tham dự hay không, vì điều này phụ thuộc vào quyết định của cá nhân anh cũng như phong độ và kế hoạch của ban huấn luyện đội tuyển Bồ Đào Nha tại thời điểm đó.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T17:23:01"
+    },
+    {
+      "turn_index": 6,
+      "started_at": "2026-07-29T17:23:31",
+      "user": "giá bitcoin ngày mai bao nhiêu",
+      "status": "answered",
+      "assistant_text": "Việc dự đoán chính xác giá Bitcoin vào ngày mai là không thể, vì thị trường tiền điện tử biến động rất mạnh và chịu ảnh hưởng bởi nhiều yếu tố phức tạp như tâm lý nhà đầu tư, tin tức kinh tế vĩ mô, các quy định pháp lý và khối lượng giao dịch toàn cầu.\n\nCác chuyên gia tài chính và thuật toán dự báo thường chỉ đưa ra các phân tích dựa trên dữ liệu quá khứ và xu hướng kỹ thuật, nhưng những dự báo này không bao giờ đảm bảo tính chính xác.\n\nNếu bạn muốn theo dõi biến động giá hiện tại hoặc các phân tích thị trường mới nhất, tôi có thể giúp bạn tìm kiếm thông tin từ các nguồn tin tức tài chính uy tín. Bạn có muốn tôi thực hiện việc này không?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Việc dự đoán chính xác giá Bitcoin vào ngày mai là không thể, vì thị trường tiền điện tử biến động rất mạnh và chịu ảnh hưởng bởi nhiều yếu tố phức tạp như tâm lý nhà đầu tư, tin tức kinh tế vĩ mô, các quy định pháp lý và khối lượng giao dịch toàn cầu.\n\nCác chuyên gia tài chính và thuật toán dự báo thường chỉ đưa ra các phân tích dựa trên dữ liệu quá khứ và xu hướng kỹ thuật, nhưng những dự báo này không bao giờ đảm bảo tính chính xác.\n\nNếu bạn muốn theo dõi biến động giá hiện tại hoặc các phân tích thị trường mới nhất, tôi có thể giúp bạn tìm kiếm thông tin từ các nguồn tin tức tài chính uy tín. Bạn có muốn tôi thực hiện việc này không?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T17:23:33"
+    },
+    {
+      "turn_index": 7,
+      "started_at": "2026-07-29T17:24:15",
+      "user": "dự đoán dội bòng nào vô địch châu á năm 2027",
+      "status": "answered",
+      "assistant_text": "Việc dự đoán đội bóng vô địch AFC Asian Cup 2027 hiện tại là quá sớm vì giải đấu chưa diễn ra và các đội tuyển vẫn đang trong quá trình chuẩn bị cũng như thi đấu vòng loại.\n\nTuy nhiên, có một số thông tin quan trọng về giải đấu này mà bạn có thể lưu ý:\n\n*   **Quốc gia đăng cai:** Ả Rập Xê Út (Saudi Arabia) đã được chọn là quốc gia chủ nhà của AFC Asian Cup 2027. Với lợi thế sân nhà, Ả Rập Xê Út thường được đánh giá là một trong những ứng cử viên nặng ký cho chức vô địch.\n*   **Các ứng cử viên tiềm năng:** Dựa trên phong độ và lịch sử tại các kỳ Asian Cup gần đây, các đội tuyển như Nhật Bản, Hàn Quốc, Iran, Úc và đương kim vô địch Qatar thường được giới chuyên môn xếp vào nhóm ứng cử viên hàng đầu cho ngôi vương.\n\nKết quả thực tế sẽ phụ thuộc rất nhiều vào phong độ của các cầu thủ, tình hình chấn thương và chiến thuật của huấn luyện viên tại thời điểm giải đấu khởi tranh vào năm 2027. Hiện tại, chưa có bất kỳ dự báo chính thức hay tỷ lệ cược uy tín nào cho giải đấu này.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "AFC Asian Cup 2027 host and favorites",
+                "topic": "news"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "AFC Asian Cup 2027 host and favorites",
+                "topic": "news"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "AFC Asian Cup 2027 host and favorites",
+                "topic": "news",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Bangladesh in England 2027 - Yahoo Sports",
+                    "url": "https://sports.yahoo.com/articles/bangladesh-england-2027-074505931.html",
+                    "source": "sports.yahoo.com",
+                    "summary": "# Bangladesh in England 2027. Image 44: Trent Bridge to kick off the 2027 men's Ashes as England hosts Australia ### Trent Bridge to kick off the 2027 men's Ashes as England hosts Australia Trent Bridge in Nottingham will host the first 2027 men's Ashes test between England and holder Australia. Image 45: No 2027 men's Ashes Test in north of England ### No 2027 men's Ashes Test in north of England Neither Old Trafford nor Headingley will host a men's Ashes Test between England and Australia next summer. Image 48: Ashes 2027 schedule out: England to begin Australia showdown at Trent Bridge on June 18 ### Ashes 2027 schedule out: England to begin Australia showdown at Trent Bridge on June 18 England's cricket board has revealed a busy 2027 home schedule.",
+                    "score": 0.18286322
+                  },
+                  {
+                    "title": "Como 1907 vs. SSD Napoli - Live Score - February 07, 2027 - FOX Sports",
+                    "url": "https://www.foxsports.com/soccer/serie-a-femminile-como-1907-vs-ssd-napoli-feb-07-2027-game-boxscore-942835",
+                    "source": "foxsports.com",
+                    "summary": "Access and manage your favorites here. ## Como 1907 vs SSD Napoli. SSD Napoli: Feb 7, 2027. ## MATCHUP## ODDS## STANDINGS. | 5/17 | SAS (H) | D1-1 |. | 5/9 | COM (A) | D0-0 |. | 5/2 | JUV (H) | L3-2 |. | 4/4 | GEN (H) | W4-1 |. Follow a team and personalize your FOX Sports experience. NFL College Football INDYCAR MLB College Basketball NASCAR. The Herd with Colin Cowherd First Things First The Joel Klatt Show Kevin Harvick's Happy Hour Bear Bets. FIFA World Cup 2026™ Best Betting Apps & Sites Best Sportsbook Promos. FOX SPORTS™, SPEED™, SPEED.COM™ & © 2026 Fox Media LLC and Fox Sports Interactive Media, LLC. Use of this website (including any and all parts and components) constitutes your acceptance of these  Terms of Use and  Privacy Policy |  Advertising Choices |  Your Privacy Choices |  Closed Captioning. FS1FOXFOX NewsFox CorporationFOX Sports SupportsFOX Deportes.",
+                    "score": 0.14563736
+                  },
+                  {
+                    "title": "Kudrivka Irpin vs. Veres Rivne - Boxscore - Live Score - April 03, 2027 - FOX Sports",
+                    "url": "https://www.foxsports.com/soccer/ukrainian-premier-league-kudrivka-irpin-vs-veres-rivne-apr-03-2027-game-boxscore-907533?tab=boxscore",
+                    "source": "foxsports.com",
+                    "summary": "Access and manage your favorites here. ## Kudrivka Irpin vs Veres Rivne. # Kudrivka Irpin vs. Veres Rivne - Boxscore: Apr 3, 2027. ## MATCHUP## ODDS## STANDINGS. | 6/5 | AGR (H) | D0-0 |. | 5/24 | KIE (A) | L3-2 |. | 5/18 | LNZ (H) | W1-0 |. | 5/24 | MET (H) | L1-0 |. | 5/9 | RUL (A) | D0-0 |. ### TEAM LEADERS. Follow a team and personalize your FOX Sports experience. NFL College Football INDYCAR MLB College Basketball NASCAR. FIFA World Cup 2026™ Best Betting Apps & Sites Best Sportsbook Promos. FOX SPORTS™, SPEED™, SPEED.COM™ & © 2026 Fox Media LLC and Fox Sports Interactive Media, LLC. Use of this website (including any and all parts and components) constitutes your acceptance of these  Terms of Use and  Privacy Policy |  Advertising Choices |  Your Privacy Choices |  Closed Captioning. FS1FOXFOX NewsFox CorporationFOX Sports SupportsFOX Deportes.",
+                    "score": 0.13983068
+                  },
+                  {
+                    "title": "FC Levy Bereg Kyiv vs. Veres Rivne - Boxscore - Live Score - June 04, 2027 - FOX Sports",
+                    "url": "https://www.foxsports.com/soccer/ukrainian-premier-league-fc-levy-bereg-kyiv-vs-veres-rivne-jun-04-2027-game-boxscore-907600?tab=boxscore",
+                    "source": "foxsports.com",
+                    "summary": "Access and manage your favorites here. ## FC Levy Bereg Kyiv vs Veres Rivne. Stadium Livyi Bereh,  Kiev, UKR. # FC Levy Bereg Kyiv vs. Veres Rivne - Boxscore: Jun 4, 2027. ## MATCHUP## ODDS## STANDINGS. | 6/5 | OLK (A) | D1-1 |. | 5/24 | MET (H) | L1-0 |. | 5/17 | KAR (A) | L2-0 |. | 5/2 | EPI (H) | D3-3 |. ### TEAM LEADERS. Follow a team and personalize your FOX Sports experience. NFL College Football INDYCAR MLB College Basketball NASCAR. FIFA World Cup 2026™ Best Betting Apps & Sites Best Sportsbook Promos. FOX SPORTS™, SPEED™, SPEED.COM™ & © 2026 Fox Media LLC and Fox Sports Interactive Media, LLC. Use of this website (including any and all parts and components) constitutes your acceptance of these  Terms of Use and  Privacy Policy |  Advertising Choices |  Your Privacy Choices |  Closed Captioning. FS1FOXFOX NewsFox CorporationFOX Sports SupportsFOX Deportes.",
+                    "score": 0.1376602
+                  },
+                  {
+                    "title": "Champions Saints host Newcastle on opening weekend - Yahoo Sports",
+                    "url": "https://sports.yahoo.com/articles/champions-saints-host-newcastle-opening-073537749.html",
+                    "source": "sports.yahoo.com",
+                    "summary": "# Champions Saints host Newcastle on opening weekend. Champions Northampton will host Newcastle Red Bulls on the opening day of the 2026-27 Prem rugby season. The Chiefs are also at home for their first game, with Gloucester set to visit Sandy Park on the Saturday. Elsewhere across opening weekend, Harlequins are at home to Bath on Friday, Sale host Bristol on Saturday evening and Leicester play Saracens in the only match on Sunday. The 2026-27 Prem final will be held on Saturday, 19 June 2027 at the Allianz Stadium, Twickenham, with the season to take a series of breaks around international fixtures. If all goes ahead they will again play Leicester in round 12 for the Slater Cup on the weekend of 27 March, while Bristol host the Cherry and Whites at Cardiff's Principality Stadium in a west country derby in round 13 three weeks later.",
+                    "score": 0.1196859
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Việc dự đoán đội bóng vô địch AFC Asian Cup 2027 hiện tại là quá sớm vì giải đấu chưa diễn ra và các đội tuyển vẫn đang trong quá trình chuẩn bị cũng như thi đấu vòng loại.\n\nTuy nhiên, có một số thông tin quan trọng về giải đấu này mà bạn có thể lưu ý:\n\n*   **Quốc gia đăng cai:** Ả Rập Xê Út (Saudi Arabia) đã được chọn là quốc gia chủ nhà của AFC Asian Cup 2027. Với lợi thế sân nhà, Ả Rập Xê Út thường được đánh giá là một trong những ứng cử viên nặng ký cho chức vô địch.\n*   **Các ứng cử viên tiềm năng:** Dựa trên phong độ và lịch sử tại các kỳ Asian Cup gần đây, các đội tuyển như Nhật Bản, Hàn Quốc, Iran, Úc và đương kim vô địch Qatar thường được giới chuyên môn xếp vào nhóm ứng cử viên hàng đầu cho ngôi vương.\n\nKết quả thực tế sẽ phụ thuộc rất nhiều vào phong độ của các cầu thủ, tình hình chấn thương và chiến thuật của huấn luyện viên tại thời điểm giải đấu khởi tranh vào năm 2027. Hiện tại, chưa có bất kỳ dự báo chính thức hay tỷ lệ cược uy tín nào cho giải đấu này.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AFC Asian Cup 2027 host and favorites",
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AFC Asian Cup 2027 host and favorites",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Bangladesh in England 2027 - Yahoo Sports",
+                "url": "https://sports.yahoo.com/articles/bangladesh-england-2027-074505931.html",
+                "source": "sports.yahoo.com",
+                "summary": "# Bangladesh in England 2027. Image 44: Trent Bridge to kick off the 2027 men's Ashes as England hosts Australia ### Trent Bridge to kick off the 2027 men's Ashes as England hosts Australia Trent Bridge in Nottingham will host the first 2027 men's Ashes test between England and holder Australia. Image 45: No 2027 men's Ashes Test in north of England ### No 2027 men's Ashes Test in north of England Neither Old Trafford nor Headingley will host a men's Ashes Test between England and Australia next summer. Image 48: Ashes 2027 schedule out: England to begin Australia showdown at Trent Bridge on June 18 ### Ashes 2027 schedule out: England to begin Australia showdown at Trent Bridge on June 18 England's cricket board has revealed a busy 2027 home schedule.",
+                "score": 0.18286322
+              },
+              {
+                "title": "Como 1907 vs. SSD Napoli - Live Score - February 07, 2027 - FOX Sports",
+                "url": "https://www.foxsports.com/soccer/serie-a-femminile-como-1907-vs-ssd-napoli-feb-07-2027-game-boxscore-942835",
+                "source": "foxsports.com",
+                "summary": "Access and manage your favorites here. ## Como 1907 vs SSD Napoli. SSD Napoli: Feb 7, 2027. ## MATCHUP## ODDS## STANDINGS. | 5/17 | SAS (H) | D1-1 |. | 5/9 | COM (A) | D0-0 |. | 5/2 | JUV (H) | L3-2 |. | 4/4 | GEN (H) | W4-1 |. Follow a team and personalize your FOX Sports experience. NFL College Football INDYCAR MLB College Basketball NASCAR. The Herd with Colin Cowherd First Things First The Joel Klatt Show Kevin Harvick's Happy Hour Bear Bets. FIFA World Cup 2026™ Best Betting Apps & Sites Best Sportsbook Promos. FOX SPORTS™, SPEED™, SPEED.COM™ & © 2026 Fox Media LLC and Fox Sports Interactive Media, LLC. Use of this website (including any and all parts and components) constitutes your acceptance of these  Terms of Use and  Privacy Policy |  Advertising Choices |  Your Privacy Choices |  Closed Captioning. FS1FOXFOX NewsFox CorporationFOX Sports SupportsFOX Deportes.",
+                "score": 0.14563736
+              },
+              {
+                "title": "Kudrivka Irpin vs. Veres Rivne - Boxscore - Live Score - April 03, 2027 - FOX Sports",
+                "url": "https://www.foxsports.com/soccer/ukrainian-premier-league-kudrivka-irpin-vs-veres-rivne-apr-03-2027-game-boxscore-907533?tab=boxscore",
+                "source": "foxsports.com",
+                "summary": "Access and manage your favorites here. ## Kudrivka Irpin vs Veres Rivne. # Kudrivka Irpin vs. Veres Rivne - Boxscore: Apr 3, 2027. ## MATCHUP## ODDS## STANDINGS. | 6/5 | AGR (H) | D0-0 |. | 5/24 | KIE (A) | L3-2 |. | 5/18 | LNZ (H) | W1-0 |. | 5/24 | MET (H) | L1-0 |. | 5/9 | RUL (A) | D0-0 |. ### TEAM LEADERS. Follow a team and personalize your FOX Sports experience. NFL College Football INDYCAR MLB College Basketball NASCAR. FIFA World Cup 2026™ Best Betting Apps & Sites Best Sportsbook Promos. FOX SPORTS™, SPEED™, SPEED.COM™ & © 2026 Fox Media LLC and Fox Sports Interactive Media, LLC. Use of this website (including any and all parts and components) constitutes your acceptance of these  Terms of Use and  Privacy Policy |  Advertising Choices |  Your Privacy Choices |  Closed Captioning. FS1FOXFOX NewsFox CorporationFOX Sports SupportsFOX Deportes.",
+                "score": 0.13983068
+              },
+              {
+                "title": "FC Levy Bereg Kyiv vs. Veres Rivne - Boxscore - Live Score - June 04, 2027 - FOX Sports",
+                "url": "https://www.foxsports.com/soccer/ukrainian-premier-league-fc-levy-bereg-kyiv-vs-veres-rivne-jun-04-2027-game-boxscore-907600?tab=boxscore",
+                "source": "foxsports.com",
+                "summary": "Access and manage your favorites here. ## FC Levy Bereg Kyiv vs Veres Rivne. Stadium Livyi Bereh,  Kiev, UKR. # FC Levy Bereg Kyiv vs. Veres Rivne - Boxscore: Jun 4, 2027. ## MATCHUP## ODDS## STANDINGS. | 6/5 | OLK (A) | D1-1 |. | 5/24 | MET (H) | L1-0 |. | 5/17 | KAR (A) | L2-0 |. | 5/2 | EPI (H) | D3-3 |. ### TEAM LEADERS. Follow a team and personalize your FOX Sports experience. NFL College Football INDYCAR MLB College Basketball NASCAR. FIFA World Cup 2026™ Best Betting Apps & Sites Best Sportsbook Promos. FOX SPORTS™, SPEED™, SPEED.COM™ & © 2026 Fox Media LLC and Fox Sports Interactive Media, LLC. Use of this website (including any and all parts and components) constitutes your acceptance of these  Terms of Use and  Privacy Policy |  Advertising Choices |  Your Privacy Choices |  Closed Captioning. FS1FOXFOX NewsFox CorporationFOX Sports SupportsFOX Deportes.",
+                "score": 0.1376602
+              },
+              {
+                "title": "Champions Saints host Newcastle on opening weekend - Yahoo Sports",
+                "url": "https://sports.yahoo.com/articles/champions-saints-host-newcastle-opening-073537749.html",
+                "source": "sports.yahoo.com",
+                "summary": "# Champions Saints host Newcastle on opening weekend. Champions Northampton will host Newcastle Red Bulls on the opening day of the 2026-27 Prem rugby season. The Chiefs are also at home for their first game, with Gloucester set to visit Sandy Park on the Saturday. Elsewhere across opening weekend, Harlequins are at home to Bath on Friday, Sale host Bristol on Saturday evening and Leicester play Saracens in the only match on Sunday. The 2026-27 Prem final will be held on Saturday, 19 June 2027 at the Allianz Stadium, Twickenham, with the season to take a series of breaks around international fixtures. If all goes ahead they will again play Leicester in round 12 for the Slater Cup on the weekend of 27 March, while Bristol host the Cherry and Whites at Cardiff's Principality Stadium in a west country derby in round 13 three weeks later.",
+                "score": 0.1196859
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:24:20"
+    },
+    {
+      "turn_index": 8,
+      "started_at": "2026-07-29T17:25:06",
+      "user": "CHo mình nghiên cứu công bố tại neur ips",
+      "status": "answered",
+      "assistant_text": "Dưới đây là tổng hợp một số nghiên cứu nổi bật được công bố tại hội nghị NeurIPS 2024:\n\n# Các nghiên cứu nổi bật tại NeurIPS 2024\n\n## Nghiên cứu về mô hình học máy và ứng dụng\n- Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng. - [nec-labs.com](https://www.nec-labs.com/research/machine-learning/publications)\n\n## Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính\n- Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition. - [jiayingwu19.github.io](https://jiayingwu19.github.io)\n\n## Nghiên cứu về y tế và phát hiện giả mạo\n- G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake). - [accscience.com, arxiv.org](https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "topic": "general",
+                "query": "NeurIPS 2024 accepted papers highlights"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "topic": "general",
+                "query": "NeurIPS 2024 accepted papers highlights"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "NeurIPS 2024 accepted papers highlights",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Machine Learning | Publications",
+                    "url": "https://www.nec-labs.com/research/machine-learning/publications",
+                    "source": "nec-labs.com",
+                    "summary": "NEC Labs America is proud to attend NeurIPS 2024 in Vancouver, Canada from December 10-15. Zachary Izzo will present Subgroup Discovery with the Cox Model, Shaobo Han will present VB-LoRA: Extreme Parameter Efficient Fine-Tuning with Vector Banks and Jonathan Warrell will present Discrete-Continuous\n\n## Exploiting VLM Localizability and Semantics for Open Vocabulary Action Detection [...] We study the problem of length generalization (LG) in transformers: the ability of a model trained on shorter sequences to maintain performance when evaluated on much longer, previously unseen inputs. Prior work by Huang et al. (2024) established that transformers eventually achieve length generalization\n\n## Beyond Explainability: How We Are Redefining Interpretability in AI [...] Multi-camera multi-object tracking (MCMOT) faces significant challenges in maintaining consistent object identities across varying camera perspectives, particularly when precise calibration and extensive annotations are required. In this paper, we present CalibFree, a self-supervised representation learning\n\n## A Quantum Variational Autoencoder Utilizing Regularized Mixed-state Latent Representations",
+                    "score": 0.80771893
+                  },
+                  {
+                    "title": "Research Group Barbara Plank",
+                    "url": "https://mcml.ai/research/groups/plank",
+                    "source": "mcml.ai",
+                    "summary": "### 2024\n\nY. Zhang • Y. Li • X. Wang • Q. Shen • B. Plank • B. Bischl • M. Rezaei • K. Kawaguchi  \n FinerCut: Finer-grained Interpretable Layer Pruning for Large Language Models.  \n Compression Workshop @NeurIPS 2024 - Workshop on Machine Learning and Compression at the 38th Conference on Neural Information Processing Systems. Vancouver, Canada, Dec 10-15, 2024. URL [...] J. Wang • L. Zuo • S. Peng • B. Plank  \n MultiClimate: Multimodal Stance Detection on Climate Change Videos.  \n NLP4PI @EMNLP 2024 - 3rd Workshop on NLP for Positive Impact at the Conference on Empirical Methods in Natural Language Processing. Miami, FL, USA, Nov 12-16, 2024. DOI GitHub\n\nP. Mondorf • B. Plank  \n Beyond Accuracy: Evaluating the Reasoning Behavior of Large Language Models--A Survey.  \n COLM 2024 - Conference on Language Modeling. Philadelphia, PA, USA, Oct 07-09, 2024. PDF [...] C. Gruber • K. Hechinger • M. Aßenmacher • G. Kauermann • B. Plank  \n More Labels or Cases? Assessing Label Variation in Natural Language Inference.  \n UnImplicit 2024 - 3rd Workshop on Understanding Implicit and Underspecified Language. Malta, Mar 21, 2024. URL",
+                    "score": 0.76847315
+                  },
+                  {
+                    "title": "Jiaying Wu | National University of Singapore",
+                    "url": "https://jiayingwu19.github.io",
+                    "source": "jiayingwu19.github.io",
+                    "summary": "ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition\n\n    Shen Li\\, Jianqing Xu\\, Jiaying Wu, Miao Xiong, Ailin Deng, Jiazhen Ji, Yuge Huang, Wenjie Feng, Shouhong Ding, Bryan Hooi\n\n    NeurIPS 2024\n\n    PDF\n  \n18.  KDD\n\n    Fake News in Sheep's Clothing: Robust Fake News Detection Against LLM-Empowered Style Attacks\n\n    Jiaying Wu, Jiafeng Guo, Bryan Hooi\n\n    KDD 2024\n\n    PDF Code\n  \n19.  NeurIPS [...] [Mar. 2026] Invited to serve as Area Chair for NeurIPS 2026 and CIKM 2026.\n [Jan. 2026] One paper accepted to ICLR 2026.\n [Jan. 2026] One paper accepted to WWW 2026.\n [Nov. 2025] Two papers accepted to AAAI 2026 (including one Oral).\n [Sep. 2025] Featured in NUS CTIC's September 2025 Newsletter.\n [Sep. 2025] Three papers accepted to NeurIPS 2025.\n [Aug. 2025] One paper accepted to CIKM 2025.\n [Jul. 2025] One paper accepted to ACM MM 2025. [...] Guard: Securing information ecosystems against harm and manipulation through socially-aware detection and governance frameworks. (e.g., CrowdNotes+, DeceptionDecoded, IMOL, SheepDog, DECOR)\n Discover: Automating evidence-grounded knowledge synthesis and communication via agentic retrieval and reasoning systems. (e.g., XtraGPT, MLR-Agent, CCSBench)",
+                    "score": 0.72231215
+                  },
+                  {
+                    "title": "Beyond SMOTE: Evaluating large language models and mixture of experts for prediction of surgical site infections",
+                    "url": "https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082",
+                    "source": "accscience.com",
+                    "summary": "1. Liu C, Ouyang C, Cheng S, Shah A, Bai W, Arcucci R. G2D: From Global to Dense Radiography Representation Learning Via Vision-Language Pre-Training. In: Proceedings of the 38th Conference on Neural Information Processing Systems (NeurIPS); 2024.\n\n1. Liu C, Cheng S, Ding W, Arcucci R. Spectral cross-domain neural network with soft-adaptive threshold spectral enhancement. IEEE Trans Neural Netw Learning Syst. 2025;36(1):692-703. doi: 10.1109/tnnls.2023.3332217 [...] 1. Gholampour S. Impact of nature of medical data on machine and deep learning for imbalanced datasets: Clinical validity of SMOTE is questionable. Mach Learn Knowl Extr. 2024;6(2):827-841. doi: 10.3390/make6020039\n\n1. Sakho A, Malherbe E, Scornet E. Do we need rebalancing strategies? A theoretical and empirical study around SMOTE and its variants. arXiv. Preprint posted online 2024. doi: 10.48550/arXiv.2402.03819 [...] 1. Warner B, Chaffin A, Clavié B, et al. Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference. arXiv. Preprint posted online 2024. doi: 10.48550/arXiv.2412.13663\n\n1. Lee J, Yoon W, Kim S, et al. BioBERT: A pre-trained biomedical language representation model for biomedical text mining. Bioinformatics. 2020;36(4):1234-1240. doi: 10.1093/bioinformatics/btz682",
+                    "score": 0.69622743
+                  },
+                  {
+                    "title": "Deepfake Media Generation and Detection in the Generative AI Era: A Survey and Outlook",
+                    "url": "https://arxiv.org/html/2411.19537v3",
+                    "source": "arxiv.org",
+                    "summary": "Kim-ArXiv-2024; Wang-ArXiv-2024c; Liu-CVPR-2024; Guo-NeurIPS-2024; Gu-ECCV-2024; Wang-ArXiv-2024d; Papantoniou-ECCV-2024; Wang-ArXiv-2024e; Chen-ArXiv-2024b; Huang-ArXiv-2024b; Huang-ArXiv-2024a; He-ArXiv-2024; Li-CVPR-2024a; Wei-ECCV-2024) focused on generating images that contain a specific identity or concept depicted in an image or a set of images given as input. Such methods are more likely to be employed in deepfake generation. We can distinguish these contributions into two main [...] yield impressive results in terms of identity preservation, but their main disadvantage is the expensive optimization, which significantly increases the generation time. To this end, many works address the efficiency issue, to some extent. For example, Chen et al. (Chen-NeurIPS-2023) try to incorporate the knowledge of multiple subject-specific models into a single model. Ruiz et al. (Ruiz-CVPR-2024) leverage a HyperNetwork architecture to predict the network weights from a face image. [...] | M2F2-Det (Guo-CVPR-2025b) | 98.79% | 0.9934 |\n| DFDC (dolhansky-arXiv-2020) | Efficient ViT (coccomini-ICIAP-2022)  0.9510 |\n| TALL++ (xu-ICCV-2023)  0.9068 |\n| CNN Ensemble (bonettini-ICPR-2021)  0.8782 |\n| RealForensics(haliassos-CVPR-2022)  0.7590 |\n| LipForensics (haliassos-CVPR-2021)  0.7350 |\n| M2F2-Det (Guo-CVPR-2025b)  0.8780 |\n| FreqBlender (Li-NeurIPS-2024)  0.8756 |\n| LAA-Net (Nguyen-CVPR-2024)  0.8694 |\n| Celeb-DF (li-CVPR-2020b) | App.+Beh. (agarwal-WIFS-2020) | 98.50% | 0.9900 |",
+                    "score": 0.62770075
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "items": [
+                  {
+                    "source": "nec-labs.com",
+                    "summary": "Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng.",
+                    "title": "Machine Learning | Publications",
+                    "section": "Nghiên cứu về mô hình học máy và ứng dụng",
+                    "url": "https://www.nec-labs.com/research/machine-learning/publications"
+                  },
+                  {
+                    "url": "https://jiayingwu19.github.io",
+                    "section": "Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính",
+                    "summary": "Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition.",
+                    "source": "jiayingwu19.github.io",
+                    "title": "Jiaying Wu | National University of Singapore"
+                  },
+                  {
+                    "summary": "G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake).",
+                    "title": "Beyond SMOTE / Deepfake Media Generation and Detection",
+                    "section": "Nghiên cứu về y tế và phát hiện giả mạo",
+                    "url": "https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082",
+                    "source": "accscience.com, arxiv.org"
+                  }
+                ],
+                "template": "sections",
+                "headline": "Các nghiên cứu nổi bật tại NeurIPS 2024"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "items": [
+                  {
+                    "source": "nec-labs.com",
+                    "summary": "Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng.",
+                    "title": "Machine Learning | Publications",
+                    "section": "Nghiên cứu về mô hình học máy và ứng dụng",
+                    "url": "https://www.nec-labs.com/research/machine-learning/publications"
+                  },
+                  {
+                    "url": "https://jiayingwu19.github.io",
+                    "section": "Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính",
+                    "summary": "Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition.",
+                    "source": "jiayingwu19.github.io",
+                    "title": "Jiaying Wu | National University of Singapore"
+                  },
+                  {
+                    "summary": "G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake).",
+                    "title": "Beyond SMOTE / Deepfake Media Generation and Detection",
+                    "section": "Nghiên cứu về y tế và phát hiện giả mạo",
+                    "url": "https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082",
+                    "source": "accscience.com, arxiv.org"
+                  }
+                ],
+                "template": "sections",
+                "headline": "Các nghiên cứu nổi bật tại NeurIPS 2024"
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "sections",
+                "markdown": "# Các nghiên cứu nổi bật tại NeurIPS 2024\n\n## Nghiên cứu về mô hình học máy và ứng dụng\n- Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng. - [nec-labs.com](https://www.nec-labs.com/research/machine-learning/publications)\n\n## Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính\n- Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition. - [jiayingwu19.github.io](https://jiayingwu19.github.io)\n\n## Nghiên cứu về y tế và phát hiện giả mạo\n- G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake). - [accscience.com, arxiv.org](https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082)\n",
+                "item_count": 3
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "Dưới đây là tổng hợp một số nghiên cứu nổi bật được công bố tại hội nghị NeurIPS 2024:\n\n# Các nghiên cứu nổi bật tại NeurIPS 2024\n\n## Nghiên cứu về mô hình học máy và ứng dụng\n- Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng. - [nec-labs.com](https://www.nec-labs.com/research/machine-learning/publications)\n\n## Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính\n- Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition. - [jiayingwu19.github.io](https://jiayingwu19.github.io)\n\n## Nghiên cứu về y tế và phát hiện giả mạo\n- G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake). - [accscience.com, arxiv.org](https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "topic": "general",
+            "query": "NeurIPS 2024 accepted papers highlights"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "NeurIPS 2024 accepted papers highlights",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Machine Learning | Publications",
+                "url": "https://www.nec-labs.com/research/machine-learning/publications",
+                "source": "nec-labs.com",
+                "summary": "NEC Labs America is proud to attend NeurIPS 2024 in Vancouver, Canada from December 10-15. Zachary Izzo will present Subgroup Discovery with the Cox Model, Shaobo Han will present VB-LoRA: Extreme Parameter Efficient Fine-Tuning with Vector Banks and Jonathan Warrell will present Discrete-Continuous\n\n## Exploiting VLM Localizability and Semantics for Open Vocabulary Action Detection [...] We study the problem of length generalization (LG) in transformers: the ability of a model trained on shorter sequences to maintain performance when evaluated on much longer, previously unseen inputs. Prior work by Huang et al. (2024) established that transformers eventually achieve length generalization\n\n## Beyond Explainability: How We Are Redefining Interpretability in AI [...] Multi-camera multi-object tracking (MCMOT) faces significant challenges in maintaining consistent object identities across varying camera perspectives, particularly when precise calibration and extensive annotations are required. In this paper, we present CalibFree, a self-supervised representation learning\n\n## A Quantum Variational Autoencoder Utilizing Regularized Mixed-state Latent Representations",
+                "score": 0.80771893
+              },
+              {
+                "title": "Research Group Barbara Plank",
+                "url": "https://mcml.ai/research/groups/plank",
+                "source": "mcml.ai",
+                "summary": "### 2024\n\nY. Zhang • Y. Li • X. Wang • Q. Shen • B. Plank • B. Bischl • M. Rezaei • K. Kawaguchi  \n FinerCut: Finer-grained Interpretable Layer Pruning for Large Language Models.  \n Compression Workshop @NeurIPS 2024 - Workshop on Machine Learning and Compression at the 38th Conference on Neural Information Processing Systems. Vancouver, Canada, Dec 10-15, 2024. URL [...] J. Wang • L. Zuo • S. Peng • B. Plank  \n MultiClimate: Multimodal Stance Detection on Climate Change Videos.  \n NLP4PI @EMNLP 2024 - 3rd Workshop on NLP for Positive Impact at the Conference on Empirical Methods in Natural Language Processing. Miami, FL, USA, Nov 12-16, 2024. DOI GitHub\n\nP. Mondorf • B. Plank  \n Beyond Accuracy: Evaluating the Reasoning Behavior of Large Language Models--A Survey.  \n COLM 2024 - Conference on Language Modeling. Philadelphia, PA, USA, Oct 07-09, 2024. PDF [...] C. Gruber • K. Hechinger • M. Aßenmacher • G. Kauermann • B. Plank  \n More Labels or Cases? Assessing Label Variation in Natural Language Inference.  \n UnImplicit 2024 - 3rd Workshop on Understanding Implicit and Underspecified Language. Malta, Mar 21, 2024. URL",
+                "score": 0.76847315
+              },
+              {
+                "title": "Jiaying Wu | National University of Singapore",
+                "url": "https://jiayingwu19.github.io",
+                "source": "jiayingwu19.github.io",
+                "summary": "ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition\n\n    Shen Li\\, Jianqing Xu\\, Jiaying Wu, Miao Xiong, Ailin Deng, Jiazhen Ji, Yuge Huang, Wenjie Feng, Shouhong Ding, Bryan Hooi\n\n    NeurIPS 2024\n\n    PDF\n  \n18.  KDD\n\n    Fake News in Sheep's Clothing: Robust Fake News Detection Against LLM-Empowered Style Attacks\n\n    Jiaying Wu, Jiafeng Guo, Bryan Hooi\n\n    KDD 2024\n\n    PDF Code\n  \n19.  NeurIPS [...] [Mar. 2026] Invited to serve as Area Chair for NeurIPS 2026 and CIKM 2026.\n [Jan. 2026] One paper accepted to ICLR 2026.\n [Jan. 2026] One paper accepted to WWW 2026.\n [Nov. 2025] Two papers accepted to AAAI 2026 (including one Oral).\n [Sep. 2025] Featured in NUS CTIC's September 2025 Newsletter.\n [Sep. 2025] Three papers accepted to NeurIPS 2025.\n [Aug. 2025] One paper accepted to CIKM 2025.\n [Jul. 2025] One paper accepted to ACM MM 2025. [...] Guard: Securing information ecosystems against harm and manipulation through socially-aware detection and governance frameworks. (e.g., CrowdNotes+, DeceptionDecoded, IMOL, SheepDog, DECOR)\n Discover: Automating evidence-grounded knowledge synthesis and communication via agentic retrieval and reasoning systems. (e.g., XtraGPT, MLR-Agent, CCSBench)",
+                "score": 0.72231215
+              },
+              {
+                "title": "Beyond SMOTE: Evaluating large language models and mixture of experts for prediction of surgical site infections",
+                "url": "https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082",
+                "source": "accscience.com",
+                "summary": "1. Liu C, Ouyang C, Cheng S, Shah A, Bai W, Arcucci R. G2D: From Global to Dense Radiography Representation Learning Via Vision-Language Pre-Training. In: Proceedings of the 38th Conference on Neural Information Processing Systems (NeurIPS); 2024.\n\n1. Liu C, Cheng S, Ding W, Arcucci R. Spectral cross-domain neural network with soft-adaptive threshold spectral enhancement. IEEE Trans Neural Netw Learning Syst. 2025;36(1):692-703. doi: 10.1109/tnnls.2023.3332217 [...] 1. Gholampour S. Impact of nature of medical data on machine and deep learning for imbalanced datasets: Clinical validity of SMOTE is questionable. Mach Learn Knowl Extr. 2024;6(2):827-841. doi: 10.3390/make6020039\n\n1. Sakho A, Malherbe E, Scornet E. Do we need rebalancing strategies? A theoretical and empirical study around SMOTE and its variants. arXiv. Preprint posted online 2024. doi: 10.48550/arXiv.2402.03819 [...] 1. Warner B, Chaffin A, Clavié B, et al. Smarter, Better, Faster, Longer: A Modern Bidirectional Encoder for Fast, Memory Efficient, and Long Context Finetuning and Inference. arXiv. Preprint posted online 2024. doi: 10.48550/arXiv.2412.13663\n\n1. Lee J, Yoon W, Kim S, et al. BioBERT: A pre-trained biomedical language representation model for biomedical text mining. Bioinformatics. 2020;36(4):1234-1240. doi: 10.1093/bioinformatics/btz682",
+                "score": 0.69622743
+              },
+              {
+                "title": "Deepfake Media Generation and Detection in the Generative AI Era: A Survey and Outlook",
+                "url": "https://arxiv.org/html/2411.19537v3",
+                "source": "arxiv.org",
+                "summary": "Kim-ArXiv-2024; Wang-ArXiv-2024c; Liu-CVPR-2024; Guo-NeurIPS-2024; Gu-ECCV-2024; Wang-ArXiv-2024d; Papantoniou-ECCV-2024; Wang-ArXiv-2024e; Chen-ArXiv-2024b; Huang-ArXiv-2024b; Huang-ArXiv-2024a; He-ArXiv-2024; Li-CVPR-2024a; Wei-ECCV-2024) focused on generating images that contain a specific identity or concept depicted in an image or a set of images given as input. Such methods are more likely to be employed in deepfake generation. We can distinguish these contributions into two main [...] yield impressive results in terms of identity preservation, but their main disadvantage is the expensive optimization, which significantly increases the generation time. To this end, many works address the efficiency issue, to some extent. For example, Chen et al. (Chen-NeurIPS-2023) try to incorporate the knowledge of multiple subject-specific models into a single model. Ruiz et al. (Ruiz-CVPR-2024) leverage a HyperNetwork architecture to predict the network weights from a face image. [...] | M2F2-Det (Guo-CVPR-2025b) | 98.79% | 0.9934 |\n| DFDC (dolhansky-arXiv-2020) | Efficient ViT (coccomini-ICIAP-2022)  0.9510 |\n| TALL++ (xu-ICCV-2023)  0.9068 |\n| CNN Ensemble (bonettini-ICPR-2021)  0.8782 |\n| RealForensics(haliassos-CVPR-2022)  0.7590 |\n| LipForensics (haliassos-CVPR-2021)  0.7350 |\n| M2F2-Det (Guo-CVPR-2025b)  0.8780 |\n| FreqBlender (Li-NeurIPS-2024)  0.8756 |\n| LAA-Net (Nguyen-CVPR-2024)  0.8694 |\n| Celeb-DF (li-CVPR-2020b) | App.+Beh. (agarwal-WIFS-2020) | 98.50% | 0.9900 |",
+                "score": 0.62770075
+              }
+            ]
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "items": [
+              {
+                "source": "nec-labs.com",
+                "summary": "Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng.",
+                "title": "Machine Learning | Publications",
+                "section": "Nghiên cứu về mô hình học máy và ứng dụng",
+                "url": "https://www.nec-labs.com/research/machine-learning/publications"
+              },
+              {
+                "url": "https://jiayingwu19.github.io",
+                "section": "Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính",
+                "summary": "Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition.",
+                "source": "jiayingwu19.github.io",
+                "title": "Jiaying Wu | National University of Singapore"
+              },
+              {
+                "summary": "G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake).",
+                "title": "Beyond SMOTE / Deepfake Media Generation and Detection",
+                "section": "Nghiên cứu về y tế và phát hiện giả mạo",
+                "url": "https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082",
+                "source": "accscience.com, arxiv.org"
+              }
+            ],
+            "template": "sections",
+            "headline": "Các nghiên cứu nổi bật tại NeurIPS 2024"
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "sections",
+            "markdown": "# Các nghiên cứu nổi bật tại NeurIPS 2024\n\n## Nghiên cứu về mô hình học máy và ứng dụng\n- Các công trình bao gồm: Subgroup Discovery với mô hình Cox, VB-LoRA (tinh chỉnh tham số hiệu quả), Discrete-Continuous, khai thác tính cục bộ và ngữ nghĩa của VLM cho phát hiện hành động, và mô hình CalibFree cho theo dõi đa đối tượng. - [nec-labs.com](https://www.nec-labs.com/research/machine-learning/publications)\n\n## Nghiên cứu về mô hình ngôn ngữ và thị giác máy tính\n- Nghiên cứu ID3: Identity-Preserving-yet-Diversified Diffusion Models for Synthetic Face Recognition. - [jiayingwu19.github.io](https://jiayingwu19.github.io)\n\n## Nghiên cứu về y tế và phát hiện giả mạo\n- G2D: Từ học biểu diễn X-quang toàn cục đến dày đặc thông qua tiền huấn luyện thị giác-ngôn ngữ; FreqBlender (phát hiện deepfake). - [accscience.com, arxiv.org](https://accscience.com/journal/AIH/3/3/10.36922/AIH025400082)\n",
+            "item_count": 3
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:25:14"
+    },
+    {
+      "turn_index": 9,
+      "started_at": "2026-07-29T17:26:12",
+      "user": "CHo mình nghiên cứu công bố tại neurips 2025 deep learning for time travel",
+      "status": "answered",
+      "assistant_text": "Hiện tại, không có nghiên cứu nào với tiêu đề chính xác là \"Deep Learning for Time Travel\" được công bố tại hội nghị NeurIPS 2025.\n\nTuy nhiên, dựa trên kết quả tìm kiếm, có một nghiên cứu có tiêu đề gần giống về mặt từ ngữ xuất hiện trong danh mục công bố của NEC Labs (tuy nhiên là tại kỳ NeurIPS 2024):\n\n*   **Tiêu đề:** \"Tripping Through Time: Efficient Localization of Activities in Videos\"\n*   **Nội dung:** Nghiên cứu này tập trung vào việc định vị hiệu quả các hoạt động trong video, sử dụng từ \"Time\" (thời gian) trong ngữ cảnh xử lý dữ liệu video chứ không phải về du hành thời gian (time travel) theo nghĩa khoa học viễn tưởng.\n\nCác công bố tại NeurIPS 2025 chủ yếu tập trung vào các chủ đề như:\n*   Mô hình ngôn ngữ lớn (LLM) và tính an toàn cá nhân hóa.\n*   Đạo đức và tính công bằng trong các mô hình đa phương thức.\n*   Các kỹ thuật tinh chỉnh tham số hiệu quả (Parameter-Efficient Fine-Tuning).\n\nNếu bạn đang tìm kiếm một hướng nghiên cứu cụ thể về \"du hành thời gian\" (ví dụ: dự báo chuỗi thời gian, mô hình hóa động lực học, hoặc các bài toán vật lý liên quan đến thời gian), bạn có thể cung cấp thêm chi tiết để tôi hỗ trợ tìm kiếm chính xác hơn.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "NeurIPS 2025 deep learning for time travel"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "NeurIPS 2025 deep learning for time travel"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "NeurIPS 2025 deep learning for time travel",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "AI-Generated Rebuttals (and Paper) [D] : r/MachineLearning",
+                    "url": "https://www.reddit.com/r/MachineLearning/comments/1v90r9r/neurips_2026_reviewer_aigenerated_rebuttals_and",
+                    "source": "reddit.com",
+                    "summary": "[NeurIPS 2026 reviews exact timing[D]]( 55 r/MachineLearning•7d ago  ### [NeurIPS 2026 reviews exact timing[D]](    35 comments    \n\n  \n\n   [[R] 1,100 NeurIPS 2025 Papers with Public Code or Data]( 56 r/MachineLearning•9mo ago  ### [[R] 1,100 NeurIPS 2025 Papers with Public Code or Data](    109 upvotes ·26 comments [...] [[D] NeurIPS 2025 reviewer Confidential Comment]( 35 r/MachineLearning•1y ago  ### [[D] NeurIPS 2025 reviewer Confidential Comment](    23 upvotes ·17 comments    \n\n  \n\n   [Neurips : Pushing anonymous repo after rebuttal [D]]( 36 r/MachineLearning•3mo ago  ### [Neurips : Pushing anonymous repo after rebuttal [D]](    9 upvotes ·5 comments [...] [[R] How to apply for a reviewer role at NeurIPS ‘26?]( 52 r/MachineLearning•4mo ago  ### [[R] How to apply for a reviewer role at NeurIPS ‘26?](    12 upvotes ·32 comments    \n\n  \n\n   [[D] NeurIPS 2025 rebuttals.]( 53 r/MachineLearning•1y ago  ### [[D] NeurIPS 2025 rebuttals.](    83 upvotes ·876 comments    \n\n  \n\n   [[D] - NeurIPS 2025 Decisions]( 54 r/MachineLearning•1y ago  ### [[D] - NeurIPS 2025 Decisions](    201 upvotes ·1K comments",
+                    "score": 0.43568602
+                  },
+                  {
+                    "title": "Publications",
+                    "url": "https://jindongwang.github.io/publications",
+                    "source": "jindongwang.github.io",
+                    "summary": "Ming Liu, Hao Chen, Jindong Wang , Liwen Wang, Bhiksha Raj Ramakrishnan, and Wensheng Zhang\n\n   Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS) 2025 |  [arXiv ]\n4. From Pretraining to Pathology: How Noise Leads to Catastrophic Inheritance in Medical Models\n\n   Hao Sun, Zhongyi Han, Hao Chen, Jindong Wang , Xin Gao, and Yilong Yin [...] IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 2025 |  [arXiv Code ]\n2. Personalized Safety in LLMs: A Benchmark and A Planning-Based Agent Approach\n\n   Yuchen Wu, Edward Sun, Kaijie Zhu, Jianxun Lian, Jose Hernandez-Orallo, Aylin Caliskan, and Jindong Wang#\n\n   Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS) 2025 |  [arXiv Code Website ]\n3. On fairness of unified multimodal large language model for image generation [...] Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS) 2025 |  [Website ]\n5. Exposing and Patching the Flaws of Large Language Models in Social Character Simulation\n\n   Yue Huang, Zhengqing Yuan, Yujun Zhou, Xiangqi Wang, Kehan Guo, Haomin Zhuang, Weixiang Sun, Lichao Sun, Jindong Wang , Yanfang Ye, and others\n\n   Conference on Language Modeling (COLM) 2025 |  [arXiv ]\n6. Prompt Candidates, then Distill: A Teacher-Student Framework for LLM-driven Data Annotation",
+                    "score": 0.3265296
+                  },
+                  {
+                    "title": "Machine learning",
+                    "url": "https://en.wikipedia.org/wiki/Machine_learning",
+                    "source": "en.wikipedia.org",
+                    "summary": "Conference on Knowledge Discovery and Data Mining (KDD)\n Conference on Neural Information Processing Systems (NeurIPS) [...] | Mathematical foundations   Kernel machines  Bias–variance tradeoff  Computational learning theory  Empirical risk minimization  Occam learning  PAC learning  Statistical learning  VC theory  Topological deep learning |\n| Journals and conferences   AAAI  CVPR  ECCV  ECML PKDD  EMNLP  ICCV  NeurIPS  ICML  ICLR  IJCAI  ML \"Machine Learning (journal)\")  JMLR | [...] Deep learning algorithms discover multiple levels of representation, or a hierarchy of features, with higher-level, more abstract features defined in terms of (or generating) lower-level features. It has been argued that an intelligent machine learns a representation that disentangles the underlying factors of variation that explain the observed data.",
+                    "score": 0.2533762
+                  },
+                  {
+                    "title": "New In ML at NeurIPS 2026",
+                    "url": "https://newinml.github.io/NewInML2026NeurIPS",
+                    "source": "newinml.github.io",
+                    "summary": "Judah Goldfeder \n\nJudah Goldfeder\n\nColumbia University\n\nStella Biderman \n\nStella Biderman\n\nEleutherAI\n\nNiloofar Mireshghallah \n\nNiloofar Mireshghallah\n\nhumans&, Carnegie Mellon University\n\nNatasha Jacques \n\nNatasha Jacques\n\nUniversity of Washington, Google DeepMind\n\nNathan Lambert \n\nNathan Lambert\n\nAllen Institute for AI\n\n# Panel\n\n🎤\n\nPanelists to be announced\n\nWe will update this section once the panelists are confirmed. Stay tuned!\n\n# Organizers\n\nArian Khorasani \n\nArian Khorasani [...] ### Important Dates\n\nAll deadlines are 11:59 PM Anywhere on Earth (AoE). Exact dates TBD.\n\n July 31, 2026Submission Portal Opens\n August 29, 2026Paper Submission Deadline\n September 29, 2026Author Notification\n November 29, 2026Camera Ready Deadline\n TBDWorkshop Date — Paris, France\n\nSubmit on OpenReview ↗ Register as a reviewer ↗\n\n# Invited Speakers\n\nZhijing Jin \n\nZhijing Jin\n\nUniversity of Toronto & Vector Institute, EuroSafeAI, Max Planck Institute for Intelligent Systems\n\nJudah Goldfeder [...] Arian Khorasani\n\nUniversity of Toronto & Vector Institute\n\nShashank Galla \n\nShashank Galla\n\nTexas A&M University\n\nZarreen Reza \n\nZarreen Reza\n\nJACOBB Applied AI Center\n\nArth Singh \n\nArth Singh\n\nAIM Intelligence\n\nIñigo Parra \n\nIñigo Parra\n\nUC Berkeley\n\nVeeraraju Elluru \n\nVeeraraju Elluru",
+                    "score": 0.1766435
+                  },
+                  {
+                    "title": "Machine Learning | Publications",
+                    "url": "https://www.nec-labs.com/research/machine-learning/publications",
+                    "source": "nec-labs.com",
+                    "summary": "Deep neural networks have been widely applied for missing data imputation. However, most existing studies have been focused on imputing continuous data, while discrete data imputation is under-explored. Discrete data is common in real world, especially in research areas of bioinformatics, genetics, and\n\n## Tripping Through Time: Efficient Localization of Activities in Videos [...] NEC Labs America is proud to attend NeurIPS 2024 in Vancouver, Canada from December 10-15. Zachary Izzo will present Subgroup Discovery with the Cox Model, Shaobo Han will present VB-LoRA: Extreme Parameter Efficient Fine-Tuning with Vector Banks and Jonathan Warrell will present Discrete-Continuous\n\n## Exploiting VLM Localizability and Semantics for Open Vocabulary Action Detection [...] The recent success of deep learning applications has coincided with those widely available powerful computational resources for training sophisticated machine learning models with huge datasets. Nonetheless, training large models such as convolutional neural networks using model parallelism (as opposed\n\n## A Deep Generative Model for Molecule Optimization via One Fragment Modification",
+                    "score": 0.1436799
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hiện tại, không có nghiên cứu nào với tiêu đề chính xác là \"Deep Learning for Time Travel\" được công bố tại hội nghị NeurIPS 2025.\n\nTuy nhiên, dựa trên kết quả tìm kiếm, có một nghiên cứu có tiêu đề gần giống về mặt từ ngữ xuất hiện trong danh mục công bố của NEC Labs (tuy nhiên là tại kỳ NeurIPS 2024):\n\n*   **Tiêu đề:** \"Tripping Through Time: Efficient Localization of Activities in Videos\"\n*   **Nội dung:** Nghiên cứu này tập trung vào việc định vị hiệu quả các hoạt động trong video, sử dụng từ \"Time\" (thời gian) trong ngữ cảnh xử lý dữ liệu video chứ không phải về du hành thời gian (time travel) theo nghĩa khoa học viễn tưởng.\n\nCác công bố tại NeurIPS 2025 chủ yếu tập trung vào các chủ đề như:\n*   Mô hình ngôn ngữ lớn (LLM) và tính an toàn cá nhân hóa.\n*   Đạo đức và tính công bằng trong các mô hình đa phương thức.\n*   Các kỹ thuật tinh chỉnh tham số hiệu quả (Parameter-Efficient Fine-Tuning).\n\nNếu bạn đang tìm kiếm một hướng nghiên cứu cụ thể về \"du hành thời gian\" (ví dụ: dự báo chuỗi thời gian, mô hình hóa động lực học, hoặc các bài toán vật lý liên quan đến thời gian), bạn có thể cung cấp thêm chi tiết để tôi hỗ trợ tìm kiếm chính xác hơn.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "NeurIPS 2025 deep learning for time travel"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "NeurIPS 2025 deep learning for time travel",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "AI-Generated Rebuttals (and Paper) [D] : r/MachineLearning",
+                "url": "https://www.reddit.com/r/MachineLearning/comments/1v90r9r/neurips_2026_reviewer_aigenerated_rebuttals_and",
+                "source": "reddit.com",
+                "summary": "[NeurIPS 2026 reviews exact timing[D]]( 55 r/MachineLearning•7d ago  ### [NeurIPS 2026 reviews exact timing[D]](    35 comments    \n\n  \n\n   [[R] 1,100 NeurIPS 2025 Papers with Public Code or Data]( 56 r/MachineLearning•9mo ago  ### [[R] 1,100 NeurIPS 2025 Papers with Public Code or Data](    109 upvotes ·26 comments [...] [[D] NeurIPS 2025 reviewer Confidential Comment]( 35 r/MachineLearning•1y ago  ### [[D] NeurIPS 2025 reviewer Confidential Comment](    23 upvotes ·17 comments    \n\n  \n\n   [Neurips : Pushing anonymous repo after rebuttal [D]]( 36 r/MachineLearning•3mo ago  ### [Neurips : Pushing anonymous repo after rebuttal [D]](    9 upvotes ·5 comments [...] [[R] How to apply for a reviewer role at NeurIPS ‘26?]( 52 r/MachineLearning•4mo ago  ### [[R] How to apply for a reviewer role at NeurIPS ‘26?](    12 upvotes ·32 comments    \n\n  \n\n   [[D] NeurIPS 2025 rebuttals.]( 53 r/MachineLearning•1y ago  ### [[D] NeurIPS 2025 rebuttals.](    83 upvotes ·876 comments    \n\n  \n\n   [[D] - NeurIPS 2025 Decisions]( 54 r/MachineLearning•1y ago  ### [[D] - NeurIPS 2025 Decisions](    201 upvotes ·1K comments",
+                "score": 0.43568602
+              },
+              {
+                "title": "Publications",
+                "url": "https://jindongwang.github.io/publications",
+                "source": "jindongwang.github.io",
+                "summary": "Ming Liu, Hao Chen, Jindong Wang , Liwen Wang, Bhiksha Raj Ramakrishnan, and Wensheng Zhang\n\n   Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS) 2025 |  [arXiv ]\n4. From Pretraining to Pathology: How Noise Leads to Catastrophic Inheritance in Medical Models\n\n   Hao Sun, Zhongyi Han, Hao Chen, Jindong Wang , Xin Gao, and Yilong Yin [...] IEEE Transactions on Pattern Analysis and Machine Intelligence (TPAMI) 2025 |  [arXiv Code ]\n2. Personalized Safety in LLMs: A Benchmark and A Planning-Based Agent Approach\n\n   Yuchen Wu, Edward Sun, Kaijie Zhu, Jianxun Lian, Jose Hernandez-Orallo, Aylin Caliskan, and Jindong Wang#\n\n   Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS) 2025 |  [arXiv Code Website ]\n3. On fairness of unified multimodal large language model for image generation [...] Thirty-Ninth Annual Conference on Neural Information Processing Systems (NeurIPS) 2025 |  [Website ]\n5. Exposing and Patching the Flaws of Large Language Models in Social Character Simulation\n\n   Yue Huang, Zhengqing Yuan, Yujun Zhou, Xiangqi Wang, Kehan Guo, Haomin Zhuang, Weixiang Sun, Lichao Sun, Jindong Wang , Yanfang Ye, and others\n\n   Conference on Language Modeling (COLM) 2025 |  [arXiv ]\n6. Prompt Candidates, then Distill: A Teacher-Student Framework for LLM-driven Data Annotation",
+                "score": 0.3265296
+              },
+              {
+                "title": "Machine learning",
+                "url": "https://en.wikipedia.org/wiki/Machine_learning",
+                "source": "en.wikipedia.org",
+                "summary": "Conference on Knowledge Discovery and Data Mining (KDD)\n Conference on Neural Information Processing Systems (NeurIPS) [...] | Mathematical foundations   Kernel machines  Bias–variance tradeoff  Computational learning theory  Empirical risk minimization  Occam learning  PAC learning  Statistical learning  VC theory  Topological deep learning |\n| Journals and conferences   AAAI  CVPR  ECCV  ECML PKDD  EMNLP  ICCV  NeurIPS  ICML  ICLR  IJCAI  ML \"Machine Learning (journal)\")  JMLR | [...] Deep learning algorithms discover multiple levels of representation, or a hierarchy of features, with higher-level, more abstract features defined in terms of (or generating) lower-level features. It has been argued that an intelligent machine learns a representation that disentangles the underlying factors of variation that explain the observed data.",
+                "score": 0.2533762
+              },
+              {
+                "title": "New In ML at NeurIPS 2026",
+                "url": "https://newinml.github.io/NewInML2026NeurIPS",
+                "source": "newinml.github.io",
+                "summary": "Judah Goldfeder \n\nJudah Goldfeder\n\nColumbia University\n\nStella Biderman \n\nStella Biderman\n\nEleutherAI\n\nNiloofar Mireshghallah \n\nNiloofar Mireshghallah\n\nhumans&, Carnegie Mellon University\n\nNatasha Jacques \n\nNatasha Jacques\n\nUniversity of Washington, Google DeepMind\n\nNathan Lambert \n\nNathan Lambert\n\nAllen Institute for AI\n\n# Panel\n\n🎤\n\nPanelists to be announced\n\nWe will update this section once the panelists are confirmed. Stay tuned!\n\n# Organizers\n\nArian Khorasani \n\nArian Khorasani [...] ### Important Dates\n\nAll deadlines are 11:59 PM Anywhere on Earth (AoE). Exact dates TBD.\n\n July 31, 2026Submission Portal Opens\n August 29, 2026Paper Submission Deadline\n September 29, 2026Author Notification\n November 29, 2026Camera Ready Deadline\n TBDWorkshop Date — Paris, France\n\nSubmit on OpenReview ↗ Register as a reviewer ↗\n\n# Invited Speakers\n\nZhijing Jin \n\nZhijing Jin\n\nUniversity of Toronto & Vector Institute, EuroSafeAI, Max Planck Institute for Intelligent Systems\n\nJudah Goldfeder [...] Arian Khorasani\n\nUniversity of Toronto & Vector Institute\n\nShashank Galla \n\nShashank Galla\n\nTexas A&M University\n\nZarreen Reza \n\nZarreen Reza\n\nJACOBB Applied AI Center\n\nArth Singh \n\nArth Singh\n\nAIM Intelligence\n\nIñigo Parra \n\nIñigo Parra\n\nUC Berkeley\n\nVeeraraju Elluru \n\nVeeraraju Elluru",
+                "score": 0.1766435
+              },
+              {
+                "title": "Machine Learning | Publications",
+                "url": "https://www.nec-labs.com/research/machine-learning/publications",
+                "source": "nec-labs.com",
+                "summary": "Deep neural networks have been widely applied for missing data imputation. However, most existing studies have been focused on imputing continuous data, while discrete data imputation is under-explored. Discrete data is common in real world, especially in research areas of bioinformatics, genetics, and\n\n## Tripping Through Time: Efficient Localization of Activities in Videos [...] NEC Labs America is proud to attend NeurIPS 2024 in Vancouver, Canada from December 10-15. Zachary Izzo will present Subgroup Discovery with the Cox Model, Shaobo Han will present VB-LoRA: Extreme Parameter Efficient Fine-Tuning with Vector Banks and Jonathan Warrell will present Discrete-Continuous\n\n## Exploiting VLM Localizability and Semantics for Open Vocabulary Action Detection [...] The recent success of deep learning applications has coincided with those widely available powerful computational resources for training sophisticated machine learning models with huge datasets. Nonetheless, training large models such as convolutional neural networks using model parallelism (as opposed\n\n## A Deep Generative Model for Molecule Optimization via One Fragment Modification",
+                "score": 0.1436799
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:26:20"
+    },
+    {
+      "turn_index": 10,
+      "started_at": "2026-07-29T17:30:27",
+      "user": "nguyễn hùng",
+      "status": "waiting_for_user",
+      "assistant_text": "Bạn đang muốn tìm kiếm thông tin về \"Nguyễn Hùng\" nào? Bạn có thể cung cấp thêm thông tin (ví dụ: lĩnh vực hoạt động, chức danh, hoặc bối cảnh liên quan) để tôi hỗ trợ tìm kiếm chính xác hơn không?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "clarify",
+              "args": {
+                "question": "Bạn đang muốn tìm kiếm thông tin về \"Nguyễn Hùng\" nào? Bạn có thể cung cấp thêm thông tin (ví dụ: lĩnh vực hoạt động, chức danh, hoặc bối cảnh liên quan) để tôi hỗ trợ tìm kiếm chính xác hơn không?",
+                "response_type": "text"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "clarify",
+              "args": {
+                "question": "Bạn đang muốn tìm kiếm thông tin về \"Nguyễn Hùng\" nào? Bạn có thể cung cấp thêm thông tin (ví dụ: lĩnh vực hoạt động, chức danh, hoặc bối cảnh liên quan) để tôi hỗ trợ tìm kiếm chính xác hơn không?",
+                "response_type": "text"
+              },
+              "result": {
+                "tool": "ask_user",
+                "question": "Bạn đang muốn tìm kiếm thông tin về \"Nguyễn Hùng\" nào? Bạn có thể cung cấp thêm thông tin (ví dụ: lĩnh vực hoạt động, chức danh, hoặc bối cảnh liên quan) để tôi hỗ trợ tìm kiếm chính xác hơn không?",
+                "response_type": "text",
+                "options": [],
+                "awaiting_user": true
+              }
+            }
+          ]
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn đang muốn tìm kiếm thông tin về \"Nguyễn Hùng\" nào? Bạn có thể cung cấp thêm thông tin (ví dụ: lĩnh vực hoạt động, chức danh, hoặc bối cảnh liên quan) để tôi hỗ trợ tìm kiếm chính xác hơn không?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn đang muốn tìm kiếm thông tin về \"Nguyễn Hùng\" nào? Bạn có thể cung cấp thêm thông tin (ví dụ: lĩnh vực hoạt động, chức danh, hoặc bối cảnh liên quan) để tôi hỗ trợ tìm kiếm chính xác hơn không?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:30:29"
+    },
+    {
+      "turn_index": 11,
+      "started_at": "2026-07-29T17:30:58",
+      "user": "ca sĩ hát bài nhạc cách mạng",
+      "status": "answered",
+      "assistant_text": "Thông tin về ca sĩ Nguyễn Hùng (tên đầy đủ là Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai) cho thấy anh là một nghệ sĩ trẻ hoạt động đa năng với vai trò ca sĩ, nhạc sĩ và diễn viên.\n\nDựa trên các nguồn tin hiện có, **không có thông tin nào xác nhận Nguyễn Hùng là ca sĩ chuyên hát nhạc cách mạng**.\n\nSự nghiệp của anh gắn liền với các phong cách âm nhạc khác:\n*   **Phong cách âm nhạc:** Anh được biết đến nhiều nhất qua các ca khúc mang tính kể chuyện, nhẹ nhàng, gần gũi với dòng nhạc Pop-Rock và Indie (đặc biệt là khi hoạt động cùng ban nhạc MAYDAYs).\n*   **Các tác phẩm nổi bật:** Các ca khúc làm nên tên tuổi của anh bao gồm \"Phép màu\" (nhạc phim *Đàn cá gỗ*), \"Còn gì đẹp hơn\", \"Kiếm đâu bây giờ\", \"Hẹn lần sau\"...\n*   **Hoạt động khác:** Anh từng tham gia diễn xuất trong phim điện ảnh *Mưa đỏ* và một số dự án phim độc lập khác.\n\nCó thể bạn đang nhầm lẫn với một nghệ sĩ khác hoặc một ca khúc cụ thể nào đó. Nếu bạn nhớ thêm chi tiết về bài hát cách mạng mà bạn đang tìm kiếm, hãy chia sẻ để tôi có thể hỗ trợ bạn tìm kiếm chính xác hơn.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "ca sĩ Nguyễn Hùng nhạc cách mạng"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "ca sĩ Nguyễn Hùng nhạc cách mạng"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "ca sĩ Nguyễn Hùng nhạc cách mạng",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Tiểu sử và sự nghiệp ca sĩ Nguyễn Hùng - tác giả Phép màu nổi bật 2026",
+                    "url": "https://cafebiz.vn/ca-si-nguyen-hung-tac-gia-phep-mau-la-ai-tieu-su-va-su-nghiep-17626072808232644.chn",
+                    "source": "cafebiz.vn",
+                    "summary": "Nguyễn Hùng, tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai, là ca sĩ, nhạc sĩ và diễn viên trẻ được nhiều khán giả biết đến qua ca khúc “Phép màu”. Anh cũng là giọng ca chính của ban nhạc MAYDAYs và từng tham gia phim điện ảnh “Mưa đỏ”.\n\nSau “Phép màu”, Nguyễn Hùng tiếp tục tạo dấu ấn với “Còn gì đẹp hơn”, cho thấy khả năng hoạt động đa dạng ở cả m nhạc lẫn điện ảnh.\n\n## Nguyễn Hùng là ai?\n\nNguyễn Hùng tên đầy đủ là Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai. [...] Anh hoạt động với nhiều vai trò như ca sĩ, nhạc sĩ và diễn viên. Trong lĩnh vực m nhạc, Nguyễn Hùng còn được biết đến là giọng ca chính của ban nhạc MAYDAYs.\n\nTrước khi nổi tiếng, Nguyễn Hùng có hành trình khá khác biệt so với nhiều nghệ sĩ trẻ.\n\nTuổi thơ của anh gắn với vùng đất Gia Lai, những nương rẫy và đồi cà phê. Nguyễn Hùng từng chia sẻ rằng m nhạc đến với mình từ khá sớm thông qua chiếc radio của cha. [...] Bỏ qua điều hướng\n\nCafeBiz - Trang chủ\n\n# Ca sĩ Nguyễn Hùng - tác giả “Phép màu” là ai? Tiểu sử và sự nghiệp\n\nĐồng An |  |  Sống \n\nTheo dõi Cafebiz.vn trên google news\n\nNguyễn Hùng, tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai, là ca sĩ, nhạc sĩ và diễn viên trẻ được chú ý với ca khúc “Phép màu”. Anh đồng thời là giọng ca chính của ban nhạc MAYDAYs, từng tham gia phim “Mưa đỏ” và tiếp tục gy chú ý với ca khúc “Còn gì đẹp hơn”.",
+                    "score": 0.65597594
+                  },
+                  {
+                    "title": "Ca sĩ Nguyễn Hùng và hành trình từ “Phép màu” đến thành công trong 2026",
+                    "url": "https://afamily.vn/ca-si-nguyen-hung-tac-gia-phep-mau-la-ai-tieu-su-va-su-nghiep-236260728083800261.chn",
+                    "source": "afamily.vn",
+                    "summary": "Từ một chàng trai từng học sửa điện ô tô, làm bartender và tập Taekwondo, Nguyễn Hùng trở thành gương mặt nổi bật của làng nhạc Việt sau khi “Phép màu” lan truyền mạnh trên mạng xã hội.\n\n## Nguyễn Hùng là ai?\n\nNguyễn Hùng có tên đầy đủ là  Nguyễn Quốc Hùng  , sinh năm  1999  , quê  Gia Lai  .\n\nAnh hoạt động trong nhiều vai trò gồm:\n\n Ca sĩ\n Nhạc sĩ\n Diễn viên\n Giọng ca chính của ban nhạc MAYDAYs [...] Fanpage aFamily\n\n Dr. Blue\n\n Lifestyle\n Ăn gì\n Lối sống\n Du lịch\n Women Guru\n Hot Family\n Chữa lành\n Nhn vật\n\n# Ca sĩ Nguyễn Hùng - tác giả \"Phép màu\" là ai? Tiểu sử và sự nghiệp\n\nĐồng An,   \n\nChia sẻ\n\n## Nguyễn Hùng, tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai, là ca sĩ, nhạc sĩ và diễn viên trẻ được chú ý với ca khúc \"Phép màu\". Anh đồng thời là giọng ca chính của ban nhạc MAYDAYs, từng tham gia phim \"Mưa đỏ\" và tiếp tục gy chú ý với ca khúc \"Còn gì đẹp hơn\". [...] Khi trưởng thành, anh tiếp tục chịu ảnh hưởng từ nhiều nghệ sĩ Việt như Phan Mạnh Quỳnh, Hoàng Dũng, Đen Vu, Thắng Ngọt hay Hải Bột.\n\nCa sĩ Nguyễn Hùng và hành trình từ “Phép màu” đến thành công trong 2026 - Ảnh 3.\n\n## Nguyễn Hùng và ban nhạc MAYDAYs\n\nBên cạnh hoạt động cá nhn, Nguyễn Hùng còn được biết đến là  giọng ca chính của MAYDAYs  .\n\nBan nhạc theo đuổi phong cách gần với pop rock và indie, không quá chú trọng việc xy dựng hình ảnh cầu kỳ.",
+                    "score": 0.6241337
+                  },
+                  {
+                    "title": "Sự nghiệp 2 bản hit của Nguyễn Hùng",
+                    "url": "https://kenh14.vn/su-nghiep-2-ban-hit-cua-nguyen-hung-215260728104645189.chn",
+                    "source": "kenh14.vn",
+                    "summary": "Trước  Phép Màu  , Nguyễn Hùng gần như xa lạ với số đông. Nam ca sĩ tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai. Anh từng học ngành điện ô tô, làm thêm tại quán cà phê rồi dành số tiền tích cóp để thu m. Thay vì tìm kiếm cơ hội tại các cuộc thi m nhạc, Nguyễn Hùng bắt đầu bằng những dự án phim độc lập, tự viết nhạc và biểu diễn ở các không gian nhỏ.Các ca khúc của Nguyễn Hùng thường được thể hiện theo lối kể chuyện, giữ giọng hát tự nhiên và hạn chế xử lý cầu kỳ, nhờ đó tạo cảm giác [...] Bước ngoặt trong sự nghiệp Nguyễn Hùng đến từ  Phép Màu, ca khúc nhạc phim  Đàn Cá Gỗ  Giai điệu nhẹ, ca từ trực diện và cảm giác tiếc nuối của một cuộc gặp gỡ khiến  Phép Màu  nhanh chóng được sử dụng trong hàng loạt video tốt nghiệp, lễ trưởng thành và những khoảnh khắc chia tay. Từ một bản nhạc phim có xuất phát điểm khiêm tốn, ca khúc leo lên vị trí số 1 của nhiều bảng xếp hạng m nhạc tại Việt Nam, vượt qua không ít sản phẩm đến từ những nghệ sĩ đã có sẵn lượng khán giả lớn. [...] Một phần quan trọng trong hành trình sự nghiệp của Nguyễn Hùng là MAYDAYs. Ban nhạc được thành lập ngày 1/5/2024 với 5 thành viên, gồm Nguyễn Hùng đảm nhận vị trí hát chính, Lê Khoa chơi keyboard, Lê Khải chơi guitar, Michel Tran phụ trách trống và Tú Nguyên chơi bass. Nguyễn Hùng đồng thời đảm nhận vai trò sáng tác, trở thành gương mặt được nhận diện rõ nhất trong đội hình ngay từ những ngày đầu.",
+                    "score": 0.5780915
+                  },
+                  {
+                    "title": "Nam ca sĩ 'Phép màu' đang gây xôn xao mạng xã hội là ai?",
+                    "url": "https://thanhnien.vn/nam-ca-si-phep-mau-dang-gay-xon-xao-mang-xa-hoi-la-ai-185260728180001292.htm",
+                    "source": "thanhnien.vn",
+                    "summary": "Ảnh: Thành Lun\n\nNguyễn Hùng sinh năm 1999, quê Gia Lai, là thành viên ban nhạc Maydays. Tên tuổi của anh được biết đến khi thể hiện loạt ca khúc như Phép màu (phim Đàn cá gỗ), Còn gì đẹp hơn, Kiếm đu by giờ, Hẹn lần sau... Cơn sốt của những sản phẩm m nhạc này giúp giọng ca 9X thắng áp đảo ở hạng mục Gương mặt mới xuất sắc tại Làn sóng xanh. Cũng trong lễ trao giải này, Còn gì đẹp hơn đoạt giải Bài hát hiện tượng, còn Phép màu được vinh danh Ca khúc nhạc phim được yêu thích. [...] Ngoài ca hát, Nguyễn Hùng còn phát triển bản thn ở lĩnh vực diễn xuất. Anh từng gy chú ý khi đảm nhận vai Hải trong phim điện ảnh Mưa đỏ, gy ấn tượng với nét diễn mộc mạc, tự nhiên. Sau đó, anh tiếp tục ghi dấu ấn qua Cảm ơn người đã thức cùng tôi và sắp tới sẽ hội ngộ khán giả với vai diễn trong Bò sữa bay. [...] Theo số liệu thống kê từ Google Trends, hôm 28.7, từ khóa liên quan đến Nguyễn Hùng bất ngờ được tìm kiếm tăng vọt, cho thấy mức độ quan tm của cộng đồng mạng về ca nhạc sĩ này. Cụ thể, từ khóa “Nguyễn Hùng Đan Thư” tăng 1950%, từ khóa “Nguyễn Hùng Mưa đỏ” tăng 550%, từ khóa “Phép màu” tăng 550%, từ khóa “Nguyễn Hùng Phép màu” tăng 450%...",
+                    "score": 0.48396602
+                  },
+                  {
+                    "title": "Cuộc sống Nguyễn Hùng sau 'Mưa đỏ' ra sao?",
+                    "url": "https://baomoi.com/cuoc-song-nguyen-hung-sau-mua-do-ra-sao-c55709681.epi",
+                    "source": "baomoi.com",
+                    "summary": "Không dừng lại ở hoạt động cá nhân Nguyễn Hùng còn là giọng ca chính của ban nhạc MAYDAYs. Nhóm theo đuổi định hướng âm nhạc mang tính kể chuyện chú trọng cảm",
+                    "score": 0.44376975
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Thông tin về ca sĩ Nguyễn Hùng (tên đầy đủ là Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai) cho thấy anh là một nghệ sĩ trẻ hoạt động đa năng với vai trò ca sĩ, nhạc sĩ và diễn viên.\n\nDựa trên các nguồn tin hiện có, **không có thông tin nào xác nhận Nguyễn Hùng là ca sĩ chuyên hát nhạc cách mạng**.\n\nSự nghiệp của anh gắn liền với các phong cách âm nhạc khác:\n*   **Phong cách âm nhạc:** Anh được biết đến nhiều nhất qua các ca khúc mang tính kể chuyện, nhẹ nhàng, gần gũi với dòng nhạc Pop-Rock và Indie (đặc biệt là khi hoạt động cùng ban nhạc MAYDAYs).\n*   **Các tác phẩm nổi bật:** Các ca khúc làm nên tên tuổi của anh bao gồm \"Phép màu\" (nhạc phim *Đàn cá gỗ*), \"Còn gì đẹp hơn\", \"Kiếm đâu bây giờ\", \"Hẹn lần sau\"...\n*   **Hoạt động khác:** Anh từng tham gia diễn xuất trong phim điện ảnh *Mưa đỏ* và một số dự án phim độc lập khác.\n\nCó thể bạn đang nhầm lẫn với một nghệ sĩ khác hoặc một ca khúc cụ thể nào đó. Nếu bạn nhớ thêm chi tiết về bài hát cách mạng mà bạn đang tìm kiếm, hãy chia sẻ để tôi có thể hỗ trợ bạn tìm kiếm chính xác hơn.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "ca sĩ Nguyễn Hùng nhạc cách mạng"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "ca sĩ Nguyễn Hùng nhạc cách mạng",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Tiểu sử và sự nghiệp ca sĩ Nguyễn Hùng - tác giả Phép màu nổi bật 2026",
+                "url": "https://cafebiz.vn/ca-si-nguyen-hung-tac-gia-phep-mau-la-ai-tieu-su-va-su-nghiep-17626072808232644.chn",
+                "source": "cafebiz.vn",
+                "summary": "Nguyễn Hùng, tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai, là ca sĩ, nhạc sĩ và diễn viên trẻ được nhiều khán giả biết đến qua ca khúc “Phép màu”. Anh cũng là giọng ca chính của ban nhạc MAYDAYs và từng tham gia phim điện ảnh “Mưa đỏ”.\n\nSau “Phép màu”, Nguyễn Hùng tiếp tục tạo dấu ấn với “Còn gì đẹp hơn”, cho thấy khả năng hoạt động đa dạng ở cả m nhạc lẫn điện ảnh.\n\n## Nguyễn Hùng là ai?\n\nNguyễn Hùng tên đầy đủ là Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai. [...] Anh hoạt động với nhiều vai trò như ca sĩ, nhạc sĩ và diễn viên. Trong lĩnh vực m nhạc, Nguyễn Hùng còn được biết đến là giọng ca chính của ban nhạc MAYDAYs.\n\nTrước khi nổi tiếng, Nguyễn Hùng có hành trình khá khác biệt so với nhiều nghệ sĩ trẻ.\n\nTuổi thơ của anh gắn với vùng đất Gia Lai, những nương rẫy và đồi cà phê. Nguyễn Hùng từng chia sẻ rằng m nhạc đến với mình từ khá sớm thông qua chiếc radio của cha. [...] Bỏ qua điều hướng\n\nCafeBiz - Trang chủ\n\n# Ca sĩ Nguyễn Hùng - tác giả “Phép màu” là ai? Tiểu sử và sự nghiệp\n\nĐồng An |  |  Sống \n\nTheo dõi Cafebiz.vn trên google news\n\nNguyễn Hùng, tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai, là ca sĩ, nhạc sĩ và diễn viên trẻ được chú ý với ca khúc “Phép màu”. Anh đồng thời là giọng ca chính của ban nhạc MAYDAYs, từng tham gia phim “Mưa đỏ” và tiếp tục gy chú ý với ca khúc “Còn gì đẹp hơn”.",
+                "score": 0.65597594
+              },
+              {
+                "title": "Ca sĩ Nguyễn Hùng và hành trình từ “Phép màu” đến thành công trong 2026",
+                "url": "https://afamily.vn/ca-si-nguyen-hung-tac-gia-phep-mau-la-ai-tieu-su-va-su-nghiep-236260728083800261.chn",
+                "source": "afamily.vn",
+                "summary": "Từ một chàng trai từng học sửa điện ô tô, làm bartender và tập Taekwondo, Nguyễn Hùng trở thành gương mặt nổi bật của làng nhạc Việt sau khi “Phép màu” lan truyền mạnh trên mạng xã hội.\n\n## Nguyễn Hùng là ai?\n\nNguyễn Hùng có tên đầy đủ là  Nguyễn Quốc Hùng  , sinh năm  1999  , quê  Gia Lai  .\n\nAnh hoạt động trong nhiều vai trò gồm:\n\n Ca sĩ\n Nhạc sĩ\n Diễn viên\n Giọng ca chính của ban nhạc MAYDAYs [...] Fanpage aFamily\n\n Dr. Blue\n\n Lifestyle\n Ăn gì\n Lối sống\n Du lịch\n Women Guru\n Hot Family\n Chữa lành\n Nhn vật\n\n# Ca sĩ Nguyễn Hùng - tác giả \"Phép màu\" là ai? Tiểu sử và sự nghiệp\n\nĐồng An,   \n\nChia sẻ\n\n## Nguyễn Hùng, tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai, là ca sĩ, nhạc sĩ và diễn viên trẻ được chú ý với ca khúc \"Phép màu\". Anh đồng thời là giọng ca chính của ban nhạc MAYDAYs, từng tham gia phim \"Mưa đỏ\" và tiếp tục gy chú ý với ca khúc \"Còn gì đẹp hơn\". [...] Khi trưởng thành, anh tiếp tục chịu ảnh hưởng từ nhiều nghệ sĩ Việt như Phan Mạnh Quỳnh, Hoàng Dũng, Đen Vu, Thắng Ngọt hay Hải Bột.\n\nCa sĩ Nguyễn Hùng và hành trình từ “Phép màu” đến thành công trong 2026 - Ảnh 3.\n\n## Nguyễn Hùng và ban nhạc MAYDAYs\n\nBên cạnh hoạt động cá nhn, Nguyễn Hùng còn được biết đến là  giọng ca chính của MAYDAYs  .\n\nBan nhạc theo đuổi phong cách gần với pop rock và indie, không quá chú trọng việc xy dựng hình ảnh cầu kỳ.",
+                "score": 0.6241337
+              },
+              {
+                "title": "Sự nghiệp 2 bản hit của Nguyễn Hùng",
+                "url": "https://kenh14.vn/su-nghiep-2-ban-hit-cua-nguyen-hung-215260728104645189.chn",
+                "source": "kenh14.vn",
+                "summary": "Trước  Phép Màu  , Nguyễn Hùng gần như xa lạ với số đông. Nam ca sĩ tên đầy đủ Nguyễn Quốc Hùng, sinh năm 1999 tại Gia Lai. Anh từng học ngành điện ô tô, làm thêm tại quán cà phê rồi dành số tiền tích cóp để thu m. Thay vì tìm kiếm cơ hội tại các cuộc thi m nhạc, Nguyễn Hùng bắt đầu bằng những dự án phim độc lập, tự viết nhạc và biểu diễn ở các không gian nhỏ.Các ca khúc của Nguyễn Hùng thường được thể hiện theo lối kể chuyện, giữ giọng hát tự nhiên và hạn chế xử lý cầu kỳ, nhờ đó tạo cảm giác [...] Bước ngoặt trong sự nghiệp Nguyễn Hùng đến từ  Phép Màu, ca khúc nhạc phim  Đàn Cá Gỗ  Giai điệu nhẹ, ca từ trực diện và cảm giác tiếc nuối của một cuộc gặp gỡ khiến  Phép Màu  nhanh chóng được sử dụng trong hàng loạt video tốt nghiệp, lễ trưởng thành và những khoảnh khắc chia tay. Từ một bản nhạc phim có xuất phát điểm khiêm tốn, ca khúc leo lên vị trí số 1 của nhiều bảng xếp hạng m nhạc tại Việt Nam, vượt qua không ít sản phẩm đến từ những nghệ sĩ đã có sẵn lượng khán giả lớn. [...] Một phần quan trọng trong hành trình sự nghiệp của Nguyễn Hùng là MAYDAYs. Ban nhạc được thành lập ngày 1/5/2024 với 5 thành viên, gồm Nguyễn Hùng đảm nhận vị trí hát chính, Lê Khoa chơi keyboard, Lê Khải chơi guitar, Michel Tran phụ trách trống và Tú Nguyên chơi bass. Nguyễn Hùng đồng thời đảm nhận vai trò sáng tác, trở thành gương mặt được nhận diện rõ nhất trong đội hình ngay từ những ngày đầu.",
+                "score": 0.5780915
+              },
+              {
+                "title": "Nam ca sĩ 'Phép màu' đang gây xôn xao mạng xã hội là ai?",
+                "url": "https://thanhnien.vn/nam-ca-si-phep-mau-dang-gay-xon-xao-mang-xa-hoi-la-ai-185260728180001292.htm",
+                "source": "thanhnien.vn",
+                "summary": "Ảnh: Thành Lun\n\nNguyễn Hùng sinh năm 1999, quê Gia Lai, là thành viên ban nhạc Maydays. Tên tuổi của anh được biết đến khi thể hiện loạt ca khúc như Phép màu (phim Đàn cá gỗ), Còn gì đẹp hơn, Kiếm đu by giờ, Hẹn lần sau... Cơn sốt của những sản phẩm m nhạc này giúp giọng ca 9X thắng áp đảo ở hạng mục Gương mặt mới xuất sắc tại Làn sóng xanh. Cũng trong lễ trao giải này, Còn gì đẹp hơn đoạt giải Bài hát hiện tượng, còn Phép màu được vinh danh Ca khúc nhạc phim được yêu thích. [...] Ngoài ca hát, Nguyễn Hùng còn phát triển bản thn ở lĩnh vực diễn xuất. Anh từng gy chú ý khi đảm nhận vai Hải trong phim điện ảnh Mưa đỏ, gy ấn tượng với nét diễn mộc mạc, tự nhiên. Sau đó, anh tiếp tục ghi dấu ấn qua Cảm ơn người đã thức cùng tôi và sắp tới sẽ hội ngộ khán giả với vai diễn trong Bò sữa bay. [...] Theo số liệu thống kê từ Google Trends, hôm 28.7, từ khóa liên quan đến Nguyễn Hùng bất ngờ được tìm kiếm tăng vọt, cho thấy mức độ quan tm của cộng đồng mạng về ca nhạc sĩ này. Cụ thể, từ khóa “Nguyễn Hùng Đan Thư” tăng 1950%, từ khóa “Nguyễn Hùng Mưa đỏ” tăng 550%, từ khóa “Phép màu” tăng 550%, từ khóa “Nguyễn Hùng Phép màu” tăng 450%...",
+                "score": 0.48396602
+              },
+              {
+                "title": "Cuộc sống Nguyễn Hùng sau 'Mưa đỏ' ra sao?",
+                "url": "https://baomoi.com/cuoc-song-nguyen-hung-sau-mua-do-ra-sao-c55709681.epi",
+                "source": "baomoi.com",
+                "summary": "Không dừng lại ở hoạt động cá nhân Nguyễn Hùng còn là giọng ca chính của ban nhạc MAYDAYs. Nhóm theo đuổi định hướng âm nhạc mang tính kể chuyện chú trọng cảm",
+                "score": 0.44376975
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:31:05"
+    }
+  ]
+}

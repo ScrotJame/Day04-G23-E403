@@ -1,0 +1,148 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T170840490518",
+  "version": "v3",
+  "artifact_version": "v3+p45e4d8681430+t56c7d22fe845",
+  "prompt_hash": "45e4d868143079853b306c5440279eac3089dbd15c3af4e86b9b301a1795da54",
+  "tools_hash": "56c7d22fe8451bc68ba7762048fcccc6e44f3ae0644d325b3fde75b50d763ae0",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T17:08:40",
+  "updated_at": "2026-07-29T17:09:27",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T17:09:21",
+      "user": "tìm người bm đắc đạo",
+      "status": "answered",
+      "assistant_text": "Dựa trên kết quả tìm kiếm, cụm từ \"người bm đắc đạo\" không chỉ đến một cá nhân hay khái niệm cụ thể nào. Các kết quả trả về mang tính chất rời rạc:\n\n*   **\"BM\" trong ngữ cảnh khác:** Một kết quả liên quan đến \"BM\" trong lĩnh vực tập luyện/đặt phòng (Instagram), không liên quan đến tâm linh hay sự đắc đạo.\n*   **Sử dụng từ ngữ trên mạng xã hội:** Cụm từ \"đắc đạo\" đôi khi được dùng với nghĩa mỉa mai hoặc hài hước trong các bài đăng cá nhân (như trên Threads).\n*   **Các nội dung khác:** Các kết quả còn lại liên quan đến văn học (Vũ Trọng Phụng), các chủ đề về tu tập (Thầy Minh Tuệ) hoặc suy ngẫm cá nhân, không chứa cụm từ \"người bm đắc đạo\".\n\nCó thể bạn đang nhầm lẫn về thuật ngữ hoặc đây là một cách gọi riêng trong một cộng đồng cụ thể. Nếu bạn có thêm thông tin hoặc ngữ cảnh rõ ràng hơn về \"bm\", tôi có thể hỗ trợ bạn tìm kiếm chính xác hơn.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "người bm đắc đạo"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "người bm đắc đạo"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "người bm đắc đạo",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Chắc cbi đắc đạo, móc mỉa chối cả tai ra bảo bthg 😀",
+                    "url": "https://www.threads.com/@tnpl.plin/post/DbGBI-KmhP3/ch%E1%BA%AFc-cbi-%C4%91%E1%BA%AFc-%C4%91%E1%BA%A1o-m%C3%B3c-m%E1%BB%89a-ch%E1%BB%91i-c%E1%BA%A3-tai-ra-b%E1%BA%A3o-bthg",
+                    "source": "threads.com",
+                    "summary": "Mn ra đường có thể gọi mình là (....). OK gọi chú cũng được luôn. Gọi chú thì tôi sẽ lơ luôn tôi sẽ không ơi đâu. Về đừng có mà phốt tôi thái độ nhé.",
+                    "score": 0.21079917
+                  },
+                  {
+                    "title": "Không phải lúc nào bạn cũng cần một nhóm đông để bắt đầu ...",
+                    "url": "https://www.instagram.com/reel/DbLMQ38owAv",
+                    "source": "instagram.com",
+                    "summary": "Một buổi tập trọn vẹn luôn bắt đầu từ việc chọn đúng không gian. BM sẽ bật mí những điều bạn nên kiểm tra trước khi đặt phòng trong video này Bạn còn những",
+                    "score": 0.07217119
+                  },
+                  {
+                    "title": "[ Trúng Số Độc Đắc ] - Chương 3 l Vũ Trọng Phụng l ...",
+                    "url": "https://www.youtube.com/watch?v=X98gYq6N-xk",
+                    "source": "youtube.com",
+                    "summary": "#truyenngan #truyenaudio #vănradio [ Trúng Số Độc Đắc ] - Chương 3 l Vũ Trọng Phụng l Audiobook VTC Now --------------------------- •®Mời quý bạn đọc và quý",
+                    "score": 0.049409937
+                  },
+                  {
+                    "title": "TẨU HỎA NHẬP MA! Thầy Minh Tuệ Tiết Lộ Bí Mật Rùng Mình ...",
+                    "url": "https://www.youtube.com/watch?v=o6HQkQGlPwc",
+                    "source": "youtube.com",
+                    "summary": "TẨU HỎA NHẬP MA! Thầy Minh Tuệ Tiết Lộ Bí Mật Rùng Mình Phía Sau Giấc Ngủ Của Người Tu. @nhanquavanghiepbao70 likes1K views4 hours ago",
+                    "score": 0.030725269
+                  },
+                  {
+                    "title": "NGÀY GIỖ MẸ - SUY NGẪM Về mình về bạn bè và mối ...",
+                    "url": "https://www.facebook.com/nguyentatdungdcnq/posts/ng%C3%A0y-gi%E1%BB%97-m%E1%BA%B9-suy-ng%E1%BA%ABmv%E1%BB%81-m%C3%ACnh-v%E1%BB%81-b%E1%BA%A1n-b%C3%A8-v%C3%A0-m%E1%BB%91i-quan-h%E1%BB%87-gi%E1%BB%AFa-m%C3%ACnh-v%E1%BB%9Bi-m%E1%BB%8Di-ng%C6%B0%E1%BB%9Dih%C3%ACnh/5439438666281572",
+                    "source": "facebook.com",
+                    "summary": "NGÀY GIỖ MẸ - SUY NGẪM Về mình về bạn bè và mối quan hệ giữa mình với mọi người. Hình hài của mẹ cha cho Trí khôn đời dạy, đói no tự mình Sang hèn",
+                    "score": 0.03065555
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dựa trên kết quả tìm kiếm, cụm từ \"người bm đắc đạo\" không chỉ đến một cá nhân hay khái niệm cụ thể nào. Các kết quả trả về mang tính chất rời rạc:\n\n*   **\"BM\" trong ngữ cảnh khác:** Một kết quả liên quan đến \"BM\" trong lĩnh vực tập luyện/đặt phòng (Instagram), không liên quan đến tâm linh hay sự đắc đạo.\n*   **Sử dụng từ ngữ trên mạng xã hội:** Cụm từ \"đắc đạo\" đôi khi được dùng với nghĩa mỉa mai hoặc hài hước trong các bài đăng cá nhân (như trên Threads).\n*   **Các nội dung khác:** Các kết quả còn lại liên quan đến văn học (Vũ Trọng Phụng), các chủ đề về tu tập (Thầy Minh Tuệ) hoặc suy ngẫm cá nhân, không chứa cụm từ \"người bm đắc đạo\".\n\nCó thể bạn đang nhầm lẫn về thuật ngữ hoặc đây là một cách gọi riêng trong một cộng đồng cụ thể. Nếu bạn có thêm thông tin hoặc ngữ cảnh rõ ràng hơn về \"bm\", tôi có thể hỗ trợ bạn tìm kiếm chính xác hơn.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "người bm đắc đạo"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "người bm đắc đạo",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Chắc cbi đắc đạo, móc mỉa chối cả tai ra bảo bthg 😀",
+                "url": "https://www.threads.com/@tnpl.plin/post/DbGBI-KmhP3/ch%E1%BA%AFc-cbi-%C4%91%E1%BA%AFc-%C4%91%E1%BA%A1o-m%C3%B3c-m%E1%BB%89a-ch%E1%BB%91i-c%E1%BA%A3-tai-ra-b%E1%BA%A3o-bthg",
+                "source": "threads.com",
+                "summary": "Mn ra đường có thể gọi mình là (....). OK gọi chú cũng được luôn. Gọi chú thì tôi sẽ lơ luôn tôi sẽ không ơi đâu. Về đừng có mà phốt tôi thái độ nhé.",
+                "score": 0.21079917
+              },
+              {
+                "title": "Không phải lúc nào bạn cũng cần một nhóm đông để bắt đầu ...",
+                "url": "https://www.instagram.com/reel/DbLMQ38owAv",
+                "source": "instagram.com",
+                "summary": "Một buổi tập trọn vẹn luôn bắt đầu từ việc chọn đúng không gian. BM sẽ bật mí những điều bạn nên kiểm tra trước khi đặt phòng trong video này Bạn còn những",
+                "score": 0.07217119
+              },
+              {
+                "title": "[ Trúng Số Độc Đắc ] - Chương 3 l Vũ Trọng Phụng l ...",
+                "url": "https://www.youtube.com/watch?v=X98gYq6N-xk",
+                "source": "youtube.com",
+                "summary": "#truyenngan #truyenaudio #vănradio [ Trúng Số Độc Đắc ] - Chương 3 l Vũ Trọng Phụng l Audiobook VTC Now --------------------------- •®Mời quý bạn đọc và quý",
+                "score": 0.049409937
+              },
+              {
+                "title": "TẨU HỎA NHẬP MA! Thầy Minh Tuệ Tiết Lộ Bí Mật Rùng Mình ...",
+                "url": "https://www.youtube.com/watch?v=o6HQkQGlPwc",
+                "source": "youtube.com",
+                "summary": "TẨU HỎA NHẬP MA! Thầy Minh Tuệ Tiết Lộ Bí Mật Rùng Mình Phía Sau Giấc Ngủ Của Người Tu. @nhanquavanghiepbao70 likes1K views4 hours ago",
+                "score": 0.030725269
+              },
+              {
+                "title": "NGÀY GIỖ MẸ - SUY NGẪM Về mình về bạn bè và mối ...",
+                "url": "https://www.facebook.com/nguyentatdungdcnq/posts/ng%C3%A0y-gi%E1%BB%97-m%E1%BA%B9-suy-ng%E1%BA%ABmv%E1%BB%81-m%C3%ACnh-v%E1%BB%81-b%E1%BA%A1n-b%C3%A8-v%C3%A0-m%E1%BB%91i-quan-h%E1%BB%87-gi%E1%BB%AFa-m%C3%ACnh-v%E1%BB%9Bi-m%E1%BB%8Di-ng%C6%B0%E1%BB%9Dih%C3%ACnh/5439438666281572",
+                "source": "facebook.com",
+                "summary": "NGÀY GIỖ MẸ - SUY NGẪM Về mình về bạn bè và mối quan hệ giữa mình với mọi người. Hình hài của mẹ cha cho Trí khôn đời dạy, đói no tự mình Sang hèn",
+                "score": 0.03065555
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:09:27"
+    }
+  ]
+}

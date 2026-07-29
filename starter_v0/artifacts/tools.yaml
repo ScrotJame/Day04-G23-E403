@@ -1,70 +1,86 @@
-# starter_v0 — tool declarations (intentionally vague).
-# Names and descriptions here are a rough first draft. Routing rules, name->handle
-# mapping, arg conventions (news/timeframe/Top), and the send-confirmation boundary
-# are NOT spelled out anywhere yet. Your job is to make these declarations + the
-# system prompt good enough that the agent routes correctly on the eval.
-#
-# If you rename a tool, keep the name in sync across:
-#   this file  ->  tools/__init__.py (TOOL_FUNCTIONS)  ->  data/eval_base.json + data/eval_research_extension.json
 tools:
-  # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: >-
+      Ask one focused follow-up when a required URL/account/handle is missing, or
+      request confirmation before an external side effect. Always pass
+      response_type explicitly: text for missing information, yes_no for
+      send/post/publish confirmation, and choice only when options are supplied.
+      Do not use when the answer is already present in the conversation.
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
-      required: [question]
+        question: {type: string, description: "One concise question for the user."}
+        response_type: {type: string, enum: [text, yes_no, choice], description: "Required interaction type; pass it explicitly."}
+        options: {type: array, items: {type: string}, description: "Choices; use only with response_type=choice."}
+      required: [question, response_type]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: >-
+      Retrieve recent posts FROM one identified public account. Use a bare handle
+      without @. Map well-known names when unambiguous: Sam Altman -> sama, Elon
+      Musk -> elonmusk, Andrej Karpathy -> karpathy. Preserve an explicit post
+      count as limit. If the account is missing, use clarify instead. Do not use
+      for posts ABOUT a topic.
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        screenname: {type: string, description: "Account handle without @."}
+        limit: {type: integer, default: 5, minimum: 1, maximum: 20, description: "Number of recent posts requested."}
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: >-
+      Search public social posts ABOUT an exact topic or keyword across accounts.
+      Put only the user's subject in query; do not append words such as tweet,
+      Twitter, news, latest, today, or a timeframe. Use Top for popular/top posts
+      and Latest otherwise. Use timeline instead for posts from one account.
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        query: {type: string, description: "Exact subject only, preserving user spelling."}
+        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Top for popular/top; Latest otherwise."}
+        limit: {type: integer, default: 5, minimum: 1, maximum: 20, description: "Number of posts requested."}
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: >-
+      Search the public web for information or news. The query must contain only
+      the user's research subject; never append generic words such as news,
+      latest, today, this week, or web. Set topic=news for news/current-event
+      requests and general otherwise. Map Vietnamese/English time phrases:
+      hôm nay/today -> day, tuần này/this week -> week, tháng này -> month,
+      năm nay -> year. Omit timeframe when the user gives no period.
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
-        max_results: {type: integer, default: 5, description: "Số kết quả"}
+        query: {type: string, description: "Exact research subject only."}
+        topic: {type: string, enum: [general, news], default: "general", description: "news for current/news requests; general otherwise."}
+        timeframe: {type: string, enum: [day, week, month, year], description: "Normalized explicit time period; omit if absent."}
+        max_results: {type: integer, default: 5, minimum: 1, maximum: 10, description: "Maximum result count."}
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: >-
+      Read the exact HTTP(S) URL supplied by the user or earlier conversation.
+      Preserve the URL verbatim. Do not use lookup as a substitute and do not
+      invent a URL; use clarify if the referenced URL is missing.
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: {type: string, description: "Exact absolute HTTP(S) URL from the conversation."}
       required: [url]
 
   - name: format
-    description: "Trình bày dữ liệu đã có thành văn bản."
+    description: >-
+      Turn research items already present in context into a Markdown digest.
+      This tool does not retrieve or verify information. Use only after items are
+      available; never use it instead of lookup, timeline, social_search, or fetch.
     parameters:
       type: object
       properties:
         items:
           type: array
-          default: []
-          description: "Danh sách item"
+          description: "Existing normalized research items."
           items:
             type: object
             properties:
@@ -73,46 +89,66 @@ tools:
               source: {type: string}
               summary: {type: string}
               section: {type: string}
-        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
-        headline: {type: string, default: "", description: "Tiêu đề"}
+        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Requested output structure."}
+        headline: {type: string, default: "", description: "Optional digest heading."}
       required: [items, template]
 
-  # ---------------- Bonus tools ----------------
-  - name: send
-    description: "Gửi một đoạn văn bản đi."
+  - name: audit_sources
+    description: >-
+      Audit source URLs already supplied in the conversation for duplicate URLs
+      and domain diversity. This deterministic local tool does not discover,
+      fetch, or fact-check sources. Use only when the user asks to audit,
+      deduplicate, or check diversity of known URLs.
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
-      required: [text]
+        urls:
+          type: array
+          minItems: 1
+          items: {type: string}
+          description: "Absolute HTTP(S) source URLs already supplied."
+        min_unique_domains: {type: integer, default: 2, minimum: 1, description: "Target number of distinct domains."}
+      required: [urls]
+
+  - name: send
+    description: >-
+      Send text to the configured private Telegram destination. This is an
+      external side effect. Never call on the initial send/post/publish request;
+      use clarify(response_type=yes_no) first. Call only after explicit user
+      confirmation and pass confirmed=true.
+    parameters:
+      type: object
+      properties:
+        text: {type: string, description: "Exact confirmed text to send."}
+        confirmed: {type: boolean, description: "Must be true only after explicit confirmation."}
+      required: [text, confirmed]
 
   - name: policy
-    description: "Tìm trong tài liệu nội bộ."
+    description: "Optional: search the bundled internal policy documents, not the public web."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm"}
-        top_k: {type: integer, default: 3, description: "Số mục"}
+        query: {type: string}
+        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all"}
+        top_k: {type: integer, default: 3}
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Optional: search arXiv for scholarly papers by research topic."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        max_results: {type: integer, default: 5, description: "Số lượng"}
-        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
+        query: {type: string}
+        max_results: {type: integer, default: 5}
+        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance"}
       required: [query]
 
   - name: paper_text
-    description: "Lấy nội dung text của một bài báo."
+    description: "Optional: extract text from a supplied arXiv ID or arXiv URL; do not use for normal web pages."
     parameters:
       type: object
       properties:
-        arxiv_url: {type: string, default: "", description: "ID hoặc địa chỉ"}
-        max_pages: {type: integer, default: 5, description: "Số trang"}
-        max_chars: {type: integer, default: 8000, description: "Số ký tự"}
+        arxiv_url: {type: string}
+        max_pages: {type: integer, default: 5}
+        max_chars: {type: integer, default: 8000}
       required: [arxiv_url]

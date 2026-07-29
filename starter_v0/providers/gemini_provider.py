@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import json
 import os
+import re
+import time
 from typing import Any
 
 from providers.base import ModelResponse, ToolCall
@@ -73,7 +75,9 @@ class GeminiProvider:
         self,
         *,
         api_key_env: str = "GEMINI_API_KEY",
-        default_model: str = "gemini-3.5-flash",
+        # default_model: str = "gemini-3.1-flash-lite",
+        default_model: str = "gemini-2.0-flash-lite",
+
     ) -> None:
         self.api_key_env = api_key_env
         self.default_model = default_model
@@ -106,11 +110,25 @@ class GeminiProvider:
             config_kwargs["tools"] = [types.Tool(function_declarations=declarations)]
 
         client = genai.Client(api_key=api_key)
-        resp = client.models.generate_content(
-            model=model or self.default_model,
-            contents=contents,
-            config=types.GenerateContentConfig(**config_kwargs),
-        )
+        resp = None
+        for attempt in range(4):
+            try:
+                resp = client.models.generate_content(
+                    model=model or self.default_model,
+                    contents=contents,
+                    config=types.GenerateContentConfig(**config_kwargs),
+                )
+                break
+            except Exception as exc:
+                status_code = getattr(exc, "status_code", getattr(exc, "code", None))
+                if status_code != 429 or attempt == 3:
+                    raise
+                match = re.search(r"(?:retry in|retryDelay['\"]?:\s*['\"]?)(\d+(?:\.\d+)?)", str(exc), re.IGNORECASE)
+                retry_after = float(match.group(1)) if match else 15.0 * (attempt + 1)
+                time.sleep(min(60.0, retry_after + 1.0))
+
+        if resp is None:  # defensive; the loop either returns a response or raises
+            raise RuntimeError("Gemini did not return a response")
 
         text_parts: list[str] = []
         calls: list[ToolCall] = []

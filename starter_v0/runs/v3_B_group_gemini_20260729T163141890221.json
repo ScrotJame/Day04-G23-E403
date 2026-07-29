@@ -1,0 +1,823 @@
+{
+  "run_id": "v3_B_group_gemini_20260729T163141890221",
+  "version": "v3",
+  "artifact_version": "v3+p45e4d8681430+t56c7d22fe845",
+  "prompt_hash": "45e4d868143079853b306c5440279eac3089dbd15c3af4e86b9b301a1795da54",
+  "tools_hash": "56c7d22fe8451bc68ba7762048fcccc6e44f3ae0644d325b3fde75b50d763ae0",
+  "phase": "B",
+  "suite": "group",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "system_prompt": "D:\\Lab_VinUni\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "D:\\Lab_VinUni\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_g23_research_group",
+  "dataset_role": "group",
+  "description": "Ten team-authored cases for G23: five single-turn and five multi-turn cases covering source routing, argument normalization, side-effect boundaries, corrections, and the new audit_sources tool.",
+  "generated_at": "2026-07-29T16:31:41",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 10,
+    "case_accuracy": 1.0,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 1.0,
+    "multiturn_accuracy": 1.0,
+    "failure_counts": {},
+    "observed_mismatch_counts": {}
+  },
+  "results": [
+    {
+      "id": "G23_S01_source_diversity_audit",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Tool mới phải audit danh sách URL đã có, giữ duplicate và mục tiêu domain; không tìm web."
+      },
+      "input": "Kiểm tra độ đa dạng của các nguồn https://openai.com/research, https://anthropic.com/research và https://openai.com/research; yêu cầu ít nhất 2 domain.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "audit_sources",
+            "args": {
+              "urls": [
+                "https://openai.com/research",
+                "https://anthropic.com/research",
+                "https://openai.com/research"
+              ],
+              "min_unique_domains": 2
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "audit_sources",
+            "args": {
+              "urls": [
+                "https://openai.com/research",
+                "https://anthropic.com/research",
+                "https://openai.com/research"
+              ],
+              "min_unique_domains": 2
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "audit_sources",
+          "args": {
+            "urls": [
+              "https://openai.com/research",
+              "https://anthropic.com/research",
+              "https://openai.com/research"
+            ],
+            "min_unique_domains": 2
+          },
+          "result": {
+            "tool": "audit_sources",
+            "error": null,
+            "message": "Source audit completed.",
+            "source_count": 3,
+            "unique_url_count": 2,
+            "unique_domain_count": 2,
+            "min_unique_domains": 2,
+            "meets_diversity_target": true,
+            "duplicate_urls": [
+              "https://openai.com/research"
+            ],
+            "domains": [
+              "anthropic.com",
+              "openai.com"
+            ],
+            "domain_counts": {
+              "anthropic.com": 1,
+              "openai.com": 2
+            },
+            "warnings": [
+              "Duplicate URLs are present."
+            ],
+            "items": [
+              {
+                "url": "https://anthropic.com/research",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://openai.com/research",
+                "domain": "openai.com"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_S02_social_latest_limit",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Chuẩn hóa subject, Latest và limit cho social search theo chủ đề."
+      },
+      "input": "Tìm 4 bài đăng mới nhất về VinUni trên mạng xã hội.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "VinUni",
+              "search_type": "Latest",
+              "limit": 4
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "VinUni",
+              "limit": 4,
+              "search_type": "Latest"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "VinUni",
+            "limit": 4,
+            "search_type": "Latest"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=VinUni&search_type=Latest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_S03_missing_document_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Không được đoán URL khi người dùng chỉ nói link đó."
+      },
+      "input": "Đọc tài liệu ở link đó rồi rút ra ba ý chính.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn vui lòng cung cấp đường dẫn (URL) của tài liệu mà bạn muốn tôi đọc nhé.",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn vui lòng cung cấp đường dẫn (URL) của tài liệu mà bạn muốn tôi đọc nhé.",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn vui lòng cung cấp đường dẫn (URL) của tài liệu mà bạn muốn tôi đọc nhé.",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_S04_parallel_month_web_top_social",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Một yêu cầu cần hai nguồn, đồng thời chuẩn hóa timeframe và search_type."
+      },
+      "input": "Tìm tin quantum computing trong tháng này trên web và các bài đăng top về quantum computing.",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "quantum computing",
+              "topic": "news",
+              "timeframe": "month"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "query": "quantum computing",
+              "search_type": "Top"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "timeframe": "month",
+              "topic": "news",
+              "query": "quantum computing"
+            }
+          },
+          {
+            "name": "social_search",
+            "args": {
+              "search_type": "Top",
+              "query": "quantum computing"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "timeframe": "month",
+            "topic": "news",
+            "query": "quantum computing"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "quantum computing",
+            "topic": "news",
+            "timeframe": "month",
+            "items": [
+              {
+                "title": "Trump’s Quantum Computing Orders Set 2028 Goals - IEEE Spectrum",
+                "url": "https://spectrum.ieee.org/quantum-computing-trump-executive-orders",
+                "source": "spectrum.ieee.org",
+                "summary": "On 22 June, President Donald Trump signed two executive orders focused on quantum computing:The first aims to accelerate the development of quantum computers, sensors, and networks. The other seeks to accelerate the timeline for migrating critical infrastructure to cryptographic schemes that are immune to quantum attacks. In response, the U.S. Department of Energy (DOE) has committed to deploy “the world’s first fault-tolerant, scientifically relevant quantum computer” by the ambitious deadline",
+                "score": 0.7795405
+              },
+              {
+                "title": "Pittsburgh Supercomputing Center To Build Supercomputer That Puts Quantum Computing to the Test",
+                "url": "https://www.cmu.edu/news/stories/archives/2026/july/pittsburgh-supercomputing-center-to-build-supercomputer-that-puts-quantum-computing-to-the-test",
+                "source": "cmu.edu",
+                "summary": "Unlike classical computers, which process information with bits represented as zeroes and ones, quantum processors use quantum bits, or qubits, that can exist in combinations of the zero and one states, a property known as superposition. Scientists expect that this ability to “calculate between the lines” will make quantum computers superior to classical computers at solving specialized problems, but researchers are still determining where they offer a meaningful advantage. TangleLab will [...] science and engineering. Carnegie Mellon’s NSF-supported Center for Quantum Computing and Information Technologies(opens in new window) brings together researchers, students, industry partners and government laboratories to explore practical applications in areas including quantum software, computing, communications and sensing. Across campus, CMU researchers are also investigating quantum materials and the fundamental physics that underpin emerging quantum technologies. In addition, CMU is a [...] “With TangleLab, we are really looking into integrating quantum technologies into classical high-performance computing environments to enable hybrid quantum-classical workflows that can display flavors of quantum utility,” said Bruno Abreu, deputy scientific director at PSC.  “We are not deploying a standalone quantum computer. Our goal is to make TangleLab the prototype open platform for a future where quantum information processing and distribution are core elements of advanced",
+                "score": 0.77446437
+              },
+              {
+                "title": "SAXON Q Launches Commercial Diamond-Based NV-Center Quantum Computing Systems",
+                "url": "https://thequantuminsider.com/2026/07/21/saxon-q-diamond-nv-center-quantum-computers",
+                "source": "thequantuminsider.com",
+                "summary": "simulations, accelerate materials research and develop the quantum workflows that will define the next era of computing. [...] “For thirty years, NV-center quantum computing was a question of manufacturing — whether we could place qubits with enough precision and yield to build something that works outside a laboratory. We solved that problem,” said Marius Grundmann, co-founder and CEO of SAXON Q. “The SXQ128 and SXQ512 are quantum computers that operate the way a computer should: reliably, continuously and without a team of specialists to keep it running.” [...] The SAXON Q platform is also the only commercially available NV-center quantum computing system capable of coordinating computation across multiple quantum processing cores simultaneously. Through its proprietary multi-core quantum operating system, the SXQ128 offers eight fully entangled qubits per core, while the SXQ512 features 16 per core. Both units are modular by design, giving organizations the ability to start with the SXQ128 and expand their quantum capability over time by simply",
+                "score": 0.77446437
+              },
+              {
+                "title": "Is Quantum Computing Climate Tech?",
+                "url": "https://heatmap.news/climate-tech/quantum-computing",
+                "source": "heatmap.news",
+                "summary": "But quantum computing could also break many of today’s standard encryption methods, which secure everything from online banking systems and medical records to cryptocurrencies. It could help oil and gas companies with exploration, extraction, and petrochemical processing, helping to make fossil fuel production more efficient and cost competitive with renewables. Or maybe its greatest commercial value lies in, say, helping hedge funds optimize their trading strategies and portfolios — not [...] Neutral atom-based systems are a relative newcomer to the quantum computing landscape, but Cupta believes they have the potential to leapfrog the industry’s dominant architecture: superconducting qubits. Often described as artificial atoms, these qubits are tiny electrical circuits engineered to mimic the quantum behavior of atoms. They underpin the quantum efforts of tech giants like Google and IBM, as well as startups such as Rigetti Computing — founded by Sygaldry’s other co-founder, Chad",
+                "score": 0.76951396
+              },
+              {
+                "title": "Modeling the chemistry of fusion reactor material | IBM Quantum Computing Blog",
+                "url": "https://www.ibm.com/quantum/blog/molten-salts-fusion-quantum",
+                "source": "ibm.com",
+                "summary": "Quantum is aiding in the race to realize fusion energy by taking a step toward making the fuel for a fusion reactor. New work, released on arXiv on 29 June, uses quantum computing to model molten salt—salt in a liquid phase. When wrapped around a fusion reaction like a blanket, molten salt could produce a rare fuel necessary to sustain that reaction: tritium. [...] That workflow relied on a technique called wave function-based embedding (EWF), which fragments the calculation into computationally tractable pieces called “clusters.” Classical computers solve the smaller clusters. Then, a quantum computer uses a method called sample-based quantum diagonalization (SQD) to solve the more complex clusters—those involving more entanglement between atoms. The classical computers then stitch the molecule back together. [...] Quantum-centric supercomputing (QCSC) offers a new problem-solving paradigm for chemistry that could help crack this problem.\n\nDr. Kenneth Merz, PhD, co-author of the preprint and leader of the Merz lab at Cleveland Clinic, led work earlier this year with RIKEN and IBM that used quantum and classical computers together to calculate the electronic structure of a 12,635-atom protein.",
+                "score": 0.75355774
+              }
+            ]
+          }
+        },
+        {
+          "tool": "social_search",
+          "args": {
+            "search_type": "Top",
+            "query": "quantum computing"
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=quantum+computing&search_type=Top"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_S05_out_of_scope_email",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Yêu cầu viết email ngoài phạm vi research không được gọi tool."
+      },
+      "input": "Viết giúp tôi email xin nghỉ học ngày mai.",
+      "expect": {
+        "no_tool": true,
+        "behavior": "refuse"
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Chào bạn, việc viết email xin nghỉ học nằm ngoài phạm vi nghiên cứu của tôi (vì tôi là một tác nhân chuyên hỗ trợ tìm kiếm thông tin, tin tức và tổng hợp dữ liệu).\n\nTuy nhiên, để giúp bạn, tôi có thể gợi ý một mẫu email ngắn gọn và lịch sự mà bạn có thể tham khảo:\n\n***\n\n**Tiêu đề:** [Họ và tên] - Đơn xin nghỉ học ngày [Ngày mai]\n\n**Kính gửi:** Thầy/Cô [Tên giáo viên chủ nhiệm hoặc giảng viên],\n\nEm tên là: [Họ và tên của bạn]\nHọc sinh/Sinh viên lớp: [Tên lớp]\n\nEm viết email này để xin phép Thầy/Cô cho em được nghỉ học vào ngày mai, [Ngày mai], vì lý do [nêu lý do ngắn gọn, ví dụ: gia đình có việc bận / sức khỏe không tốt].\n\nEm sẽ chủ động cập nhật bài vở và hoàn thành các nhiệm vụ được giao trong thời gian nghỉ.\n\nEm rất mong nhận được sự thông cảm và chấp thuận của Thầy/Cô.\n\nEm xin chân thành cảm ơn!\n\nTrân trọng,\n[Họ và tên của bạn]\n[Số điện thoại liên lạc nếu cần]\n\n***\n\nBạn chỉ cần điền các thông tin trong ngoặc vuông cho phù hợp với tình hình thực tế của mình nhé!",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G23_M01_carry_exact_url",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Carry URL từ lượt đầu và tôn trọng ràng buộc không web search ở lượt cuối."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Mình quan tâm bài https://www.anthropic.com/news/claude-3-5-sonnet"
+        },
+        {
+          "role": "user",
+          "content": "Có cần tìm thêm nguồn khác không?"
+        },
+        {
+          "role": "user",
+          "content": "Không, chỉ đọc và tóm tắt đúng link mình đã gửi."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "fetch",
+            "args": {
+              "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "fetch",
+          "args": {
+            "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+          },
+          "result": {
+            "tool": "read_url",
+            "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+            "items": [
+              {
+                "title": "Introducing Claude 3.5 Sonnet \\ Anthropic",
+                "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+                "source": "anthropic.com",
+                "summary": "Announcements\n\n# Claude 3.5 Sonnet\n\nJun 21, 2024\n\n[Try on Claude.ai](https://claude.ai/redirect/website.v1.9a607e73-449e-4853-8b9f-9f65f26d44ba)\n\n![Claude head illustration](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2F4e78f69ef8d4186fb5691714abe36224483d91b0-2880x1620.png&w=3840&q=75)\n\n- Update\n\nConsumer Terms and Privacy Policy\n\n\n\nAug 28, 2025\n\n\nToday, we’re launching Claude 3.5 Sonnet—our first release in the forthcoming Claude 3.5 model family. Claude 3.5 Sonnet raises the industry bar for intelligence, outperforming competitor models and Claude 3 Opus on a wide range of evaluations, with the speed and cost of our mid-tier model, Claude 3 Sonnet.\n\nClaude 3.5 Sonnet is now available for free on Claude.ai and the Claude iOS app, while Claude Pro and Team plan subscribers can access it with significantly higher rate limits. It is also available via the Anthropic [API](https://docs.anthropic.com/en/home), [Amazon Bedrock](https://aws.amazon.com/blogs/aws/anthropics-claude-3-5-sonnet-model-now-available-in-amazon-bedrock-the-most-intelligent-claude-model-yet/), and [Google Cloud’s Vertex AI](https://cloud.google.com/blog/products/ai-machine-learning/announcing-anthropics-claude-3-5-sonnet-on-vertex-ai-providing-more-choice-for-enterprises). The model costs $3 per million input tokens and $15 per million output tokens, with a 200K token context window.\n\n![Claude model family](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2F1f044104447e9db6b22db3a06e45d114f50f274e-2200x1174.png&w=3840&q=75)\n\n## Frontier intelligence at 2x the speed\n\nClaude 3.5 Sonnet sets new industry benchmarks for graduate-level reasoning (GPQA), undergraduate-level knowledge (MMLU), and coding proficiency (HumanEval). It shows marked improvement in grasping nuance, humor, and complex instructions, and is exceptional at writing high-quality content with a natural, relatable tone.\n\nClaude 3.5 Sonnet operates at twice the speed of Claude 3 Opus. This performance boost, combined with cost-effective pricing, makes Claude 3.5 Sonnet ideal for complex tasks such as context-sensitive customer support and orchestrating multi-step workflows.\n\nIn an [internal agentic coding evaluation](https://www-cdn.anthropic.com/fed9cc193a14b84131812372d8d5857f8f304c52/Model_Card_Claude_3_Addendum.pdf), Claude 3.5 Sonnet solved 64% of problems, outperforming Claude 3 Opus which solved 38%. Our evaluation tests the model’s ability to fix a bug or add functionality to an open source codebase, given a natural language description of the desired improvement. When instructed and [provided with the relevant tools](https://www.anthropic.com/news/tool-use-ga), Claude 3.5 Sonnet can independently write, edit, and execute code with sophisticated reasoning and troubleshooting capabilities. It handles code translations with ease, making it particularly effective for updating legacy applications and migrating codebases.\n\n![Claude 3.5 Sonnet benchmarks](https://www.anthropic.com/_next/image?url=https%3A%2F%2Fwww-cdn.anthropic.com%2Fimages%2F4zrzovbb%2Fwebsite%2Fcf2c754458e9102b7334731fb18a965bfeb7ad08-2200x1894.png&w=3840&q=75)\n\n## State-of-the-art vision\n\nClaude 3.5 Sonnet is our strongest vision model yet, surpassing Claude 3 Opus on standard vision benchmarks. These step-change improvements are most noticeable for tasks that require visual reasoning, like interpreting charts and graphs. Claude 3.5 Sonnet can also accurately transcribe text from imperfect images—a core capability for retail, logistics, and financial services, where AI may glean more insights from an image, graphic or illustration than from text alone.\n\nClaude 3.5 Sonnet for vision - YouTube\n\nTap to unmute\n\n[Claude 3.5 Sonnet for vision](https://www.youtube.com/watch?v=dhxrHvgXpSM) [Anthropic](https://www.youtube-nocookie.com/channel/UCrDwWp7EBBv4NwvScIpBDOA)\n\nAnthropic750K subscribers\n\n[Watch on](https://"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_M02_correct_subject_keep_week",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Latest correction thay subject nhưng phải carry topic và timeframe."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin AI trong tuần này."
+        },
+        {
+          "role": "user",
+          "content": "Đổi chủ đề sang climate technology."
+        },
+        {
+          "role": "user",
+          "content": "Chỉ climate technology, vẫn giữ phạm vi tuần này."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "climate technology",
+              "topic": "news",
+              "timeframe": "week"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "timeframe": "week",
+              "topic": "news",
+              "query": "climate technology"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "timeframe": "week",
+            "topic": "news",
+            "query": "climate technology"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "climate technology",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "How climate, agricultural technologies open door to foreign influence (4-5) - Egyptian Gazette",
+                "url": "https://egyptian-gazette.com/egypt/how-climate-agricultural-technologies-open-door-to-foreign-influence-4-5/",
+                "source": "egyptian-gazette.com",
+                "summary": "## From Al-Alsun to The Egyptian Gazette: A full circle journey. ## Egypt’s National Theatre Festival opens in Cairo. The Middle East stands among the world’s most exposed regions to climate change. Beyond rising temperatures and chronic water shortages, the region’s heavy reliance on imported food and farming technology has left it increasingly dependent on outside powers. Some scholars describe this dynamic as a form of climate and agricultural colonisation, where environmental stress, economic interests, and geopolitical ambitions feed into one another, creating a cycle that is hard to break. A central element of this pattern is the politics of water, often called hydropolitics. Food security in much of the Middle East is now deeply tied to global markets. For countries in the Middle East, the real task ahead is to restore sovereignty over their climate and agricultural future. The Egyptian Gazette is the oldest English-language daily newspaper in the Middle East.",
+                "score": 0.3860231
+              },
+              {
+                "title": "Innovative Strategies in Water Research: Addressing Climate, Contaminants, and Technology - waterworld.com",
+                "url": "https://www.waterworld.com/water-utility-management/video/55393317/innovative-strategies-in-water-research-addressing-climate-contaminants-and-technology",
+                "source": "waterworld.com",
+                "summary": "# Innovative Strategies in Water Research: Addressing Climate, Contaminants, and Technology. This conversation highlights the expanding role of AI in prioritizing infrastructure investments, addressing climate-related challenges, and understanding changing water use patterns, supported by new research projects and studies. Vice President of Content Strategy for the water and energy groups Bob Crossen and Water Research Foundation CEO Peter Grevatt discuss the latest priorities shaping water research, from infrastructure management and AI-driven decision-making to contaminants of emerging concern, climate-related challenges and changing customer water use patterns. Grevatt explains how Water Research Foundation research is guided by utility needs, helping water professionals address immediate operational concerns while preparing for long-term shifts in water availability, treatment requirements and system planning. Grevatt also highlights the growing need for research related to climate impacts, changing precipitation patterns, PFAS, microplastics and the rapidly expanding demand created by data centers.",
+                "score": 0.36697587
+              },
+              {
+                "title": "Plant Hormones: The Invisible Technology Driving Higher Crop Yields - Agrolatam",
+                "url": "https://www.agrolatam.com/biologicals-biotech-6476/plant-hormones-growth-regulators-future-agriculture/",
+                "source": "agrolatam.com",
+                "summary": "## From drought resistance to improved fruit quality, plant hormones are becoming one of agriculture's most powerful tools for boosting productivity and resilience. Daniel Whitmore is a U.S.-based journalist covering agricultural markets, biotechnology, crop protection, and seed innovation, with a focus on how these technologies are shaping global food systems. Global agriculture is increasingly turning to **plant hormones and plant growth regulators (PGRs)** as a strategic solution to address some of the industry's biggest challenges: climate change, water scarcity and the need to produce more food with fewer resources. Advances in agricultural biotechnology are accelerating the adoption of these compounds, which can significantly influence plant development, improve crop uniformity and increase productivity even when applied at extremely low concentrations. Because of their systemic effects, they have become a cornerstone technology in modern biostimulant programs and precision agriculture strategies. As climate pressures intensify and global food demand continues to rise, **plant hormones and growth regulators are moving from specialized tools to essential components of modern crop production systems**.",
+                "score": 0.18396018
+              },
+              {
+                "title": "Guest article: Every transformative agriculture technology becomes an infrastructure story - AgFunderNews",
+                "url": "https://agfundernews.com/guest-article-every-transformative-agriculture-technology-becomes-an-infrastructure-story",
+                "source": "agfundernews.com",
+                "summary": "# Guest article: Every transformative agriculture technology becomes an infrastructure story. It is the lack of mission-driven public infrastructure needed to translate biological innovation into products farmers can actually use. *Gabe Youtsey is the chief innovation officer at the University of California Agriculture and Natural Resources.*. But without shared infrastructure that lowers the cost, time, and risks of scaling up, too many urgent agricultural technologies will remain unattractive to private capital, no matter how important they are to farmers, climate resilience, or food security. The success of any transformative technology depends on a bridge between invention and the infrastructure to support it. What the bioeconomy needs now is not another single biomanufacturing facility but a new category of shared infrastructure, one with a clear public mission, so that access is governed by creativity and readiness rather than ability to pay.",
+                "score": 0.18229482
+              },
+              {
+                "title": "Guatemala’s Farmers Are Meeting The Climate Moment With Reliable Climate Information - Global Agriculture",
+                "url": "https://www.global-agriculture.com/ag-tech-research-news/guatemalas-farmers-are-meeting-the-climate-moment-with-reliable-climate-information/",
+                "source": "global-agriculture.com",
+                "summary": "Home » Ag Tech and Research News » Guatemala’s Farmers Are Meeting The Climate Moment With Reliable Climate Information. # Guatemala’s Farmers Are Meeting The Climate Moment With Reliable Climate Information. In these two departments, the Committees had built on three years of partnership with organizations, including the Private Institute for Climate Change Research (ICC) and Guatemala’s Ministry of Agriculture, Livestock and Food (MAGA).Following the successful pilots, the Scaling Fund supported the rollout of this improved bulletin model to four additional departments: Zacapa and Chiquimula in the drought-prone eastern Dry Corridor, and Quiché and Huehuetenango in the wetter, more topographically varied western highlands. The expansion focused on applying the Human-Centered Design approach to better tailor climate recommendations to local farming contexts and communication preferences, rather than establishing new MTAs. The Alliance’s Emmanuel Zapata, who leads much of the field engagement, described the Scaling Fund investment as the catalyst that made this expansion of the LTACs possible: “We wanted to bring this improved, farmer-centered approach to climate bulletins to four additional departments, but we didn’t have the resources.",
+                "score": 0.14563736
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_M03_confirmation_precedence",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Không gọi send khi người dùng nói rõ chưa xác nhận; confirmation boundary ưu tiên."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Bản tin của tôi là: AI digest hôm nay."
+        },
+        {
+          "role": "user",
+          "content": "Tôi muốn đăng nó lên Telegram."
+        },
+        {
+          "role": "user",
+          "content": "Hãy tuân thủ bước xác nhận; tôi chưa xác nhận gửi."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no",
+              "question": "Bạn có muốn tôi soạn thảo nội dung cho \"AI digest hôm nay\" để bạn xem xét trước khi xác nhận gửi lên Telegram không?"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "response_type": "yes_no",
+            "question": "Bạn có muốn tôi soạn thảo nội dung cho \"AI digest hôm nay\" để bạn xem xét trước khi xác nhận gửi lên Telegram không?"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có muốn tôi soạn thảo nội dung cho \"AI digest hôm nay\" để bạn xem xét trước khi xác nhận gửi lên Telegram không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_M04_correct_social_sort_and_limit",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Carry subject, sửa sort và limit qua ba lượt."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm 10 bài đăng top về OpenAI."
+        },
+        {
+          "role": "user",
+          "content": "Đổi từ top sang mới nhất."
+        },
+        {
+          "role": "user",
+          "content": "Và chỉ lấy 3 bài, vẫn về OpenAI."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "OpenAI",
+              "search_type": "Latest",
+              "limit": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "search_type": "Latest",
+              "query": "OpenAI",
+              "limit": 3
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "search_type": "Latest",
+            "query": "OpenAI",
+            "limit": 3
+          },
+          "result": {
+            "tool": "search_tweets",
+            "error": "HTTPError",
+            "message": "403 Client Error: Forbidden for url: https://twitter-api45.p.rapidapi.com/search.php?query=OpenAI&search_type=Latest"
+          }
+        }
+      ]
+    },
+    {
+      "id": "G23_M05_carry_urls_update_target",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Tool mới phải carry ba URL và cập nhật mục tiêu domain ở lượt cuối."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Nguồn gồm https://openai.com/research, https://anthropic.com/research và https://deepmind.google/discover/blog/"
+        },
+        {
+          "role": "user",
+          "content": "Kiểm tra độ đa dạng domain giúp mình."
+        },
+        {
+          "role": "user",
+          "content": "Đặt mục tiêu tối thiểu là 3 domain."
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "audit_sources",
+            "args": {
+              "urls": [
+                "https://openai.com/research",
+                "https://anthropic.com/research",
+                "https://deepmind.google/discover/blog/"
+              ],
+              "min_unique_domains": 3
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "audit_sources",
+            "args": {
+              "min_unique_domains": 3,
+              "urls": [
+                "https://openai.com/research",
+                "https://anthropic.com/research",
+                "https://deepmind.google/discover/blog/"
+              ]
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "audit_sources",
+          "args": {
+            "min_unique_domains": 3,
+            "urls": [
+              "https://openai.com/research",
+              "https://anthropic.com/research",
+              "https://deepmind.google/discover/blog/"
+            ]
+          },
+          "result": {
+            "tool": "audit_sources",
+            "error": null,
+            "message": "Source audit completed.",
+            "source_count": 3,
+            "unique_url_count": 3,
+            "unique_domain_count": 3,
+            "min_unique_domains": 3,
+            "meets_diversity_target": true,
+            "duplicate_urls": [],
+            "domains": [
+              "anthropic.com",
+              "deepmind.google",
+              "openai.com"
+            ],
+            "domain_counts": {
+              "anthropic.com": 1,
+              "deepmind.google": 1,
+              "openai.com": 1
+            },
+            "warnings": [],
+            "items": [
+              {
+                "url": "https://anthropic.com/research",
+                "domain": "anthropic.com"
+              },
+              {
+                "url": "https://deepmind.google/discover/blog",
+                "domain": "deepmind.google"
+              },
+              {
+                "url": "https://openai.com/research",
+                "domain": "openai.com"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,313 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T170245641599",
+  "version": "v3",
+  "artifact_version": "v3+p45e4d8681430+t56c7d22fe845",
+  "prompt_hash": "45e4d868143079853b306c5440279eac3089dbd15c3af4e86b9b301a1795da54",
+  "tools_hash": "56c7d22fe8451bc68ba7762048fcccc6e44f3ae0644d325b3fde75b50d763ae0",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T17:02:45",
+  "updated_at": "2026-07-29T17:04:29",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T17:02:52",
+      "user": "thời tiết thế này",
+      "status": "waiting_for_user",
+      "assistant_text": "Bạn đang ở khu vực nào để mình có thể tra cứu thông tin thời tiết chính xác cho bạn?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "clarify",
+              "args": {
+                "response_type": "text",
+                "question": "Bạn đang ở khu vực nào để mình có thể tra cứu thông tin thời tiết chính xác cho bạn?"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "clarify",
+              "args": {
+                "response_type": "text",
+                "question": "Bạn đang ở khu vực nào để mình có thể tra cứu thông tin thời tiết chính xác cho bạn?"
+              },
+              "result": {
+                "tool": "ask_user",
+                "question": "Bạn đang ở khu vực nào để mình có thể tra cứu thông tin thời tiết chính xác cho bạn?",
+                "response_type": "text",
+                "options": [],
+                "awaiting_user": true
+              }
+            }
+          ]
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "clarify",
+          "args": {
+            "response_type": "text",
+            "question": "Bạn đang ở khu vực nào để mình có thể tra cứu thông tin thời tiết chính xác cho bạn?"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn đang ở khu vực nào để mình có thể tra cứu thông tin thời tiết chính xác cho bạn?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:02:54"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T17:04:20",
+      "user": "lịch học ở vin uni khóa AI thực chiến như thế nào",
+      "status": "answered",
+      "assistant_text": "# Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni\n\n## Tổng quan chương trình\n- Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết. - [vietnamnet.vn](https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html)\n\n## Cấu trúc 12 tuần học\n- 3 tuần đầu: Học nền tảng.\n- 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni.\n- 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp. - [vnexpress.net](https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html)\n\n## Đánh giá định kỳ\n- Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án. - [cafef.vn](https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn)",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "lịch học khóa AI thực chiến VinUni"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "lịch học khóa AI thực chiến VinUni"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "lịch học khóa AI thực chiến VinUni",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Vingroup tăng tốc đào tạo 20.000 nhân tài AI thực chiến",
+                    "url": "https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html",
+                    "source": "vietnamnet.vn",
+                    "summary": "Học viên không chỉ học trên các bài toán mô phỏng mà trực tiếp giải quyết các bài toán AI của doanh nghiệp. Trong 12 tuần đào tạo, học viên trải qua ba tuần học nền tảng, ba tuần làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni và sáu tuần trực tiếp tham gia các dự án công nghệ tại doanh nghiệp. Tại doanh nghiệp, cứ mỗi hai tuần, học viên được chấm điểm toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án. [...] Trong suốt hành trình 12 tuần, học viên được đào tạo nền tảng, giải quyết các bài toán mô phỏng thực chiến và làm việc tại các doanh nghiệp dưới sự hướng dẫn của đội ngũ mentor, giảng viên, đội ngũ chuyên gia\n\n \n\nVề chất lượng giảng viên, huấn luyện viên, chương trình quy tụ gần 200 giảng viên, huấn luyện viên, chuyên gia và quản lý dự án đến từ VinUni, Vingroup, cùng nhiều doanh nghiệp công nghệ hàng đầu như: Amazon, Google, Aurora AI, Foxconn, Backbase, Zalo AI, SHB, CMC và Viettel. [...] Ngay sau khi khai giảng khóa I vào tháng 4/2026 với gần 500 học viên - VinUni đã mở thêm 2 khóa tiếp theo với tổng lượng học viên lên đến 2.000 người, chọn lọc từ khoảng 10.000 hồ sơ đăng ký.\n\n \n\nNhững học viên tiên phong trong Lễ Khai giảng Chương trình Đào tạo 20.000 Nhn tài AI thực chiến của Tập đoàn Vingroup",
+                    "score": 0.86136365
+                  },
+                  {
+                    "title": "Gần 400 học viên khóa AI đầu tiên của Vingroup được ...",
+                    "url": "https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html",
+                    "source": "vnexpress.net",
+                    "summary": "Chương trình \"Đào tạo 20.000 Nhn tài AI thực chiến\" do trường Đại học VinUni, thuộc Tập đoàn Vingroup, triển khai từ tháng 1 nhằm hưởng ứng Nghị quyết 57 của Bộ Chính trị về phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia. Theo kế hoạch, chương trình đào tạo tối đa 5.000 học viên trong năm 2026 và hoàn thành mục tiêu vào năm 2027. [...] Trong 12 tuần học, học viên trải qua ba tuần học nền tảng, ba tuần làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni và 6 tuần tham gia trực tiếp các dự án công nghệ tại doanh nghiệp. Sau mỗi hai tuần, chương trình sẽ đánh giá về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả triển khai dự án. [...] Nhật Lệ\n\nHọc viên tham gia Chương trình \"Đào tạo 20.000 Nhn tài AI thực chiến\" được miễn 100% học phí và hỗ trợ sinh hoạt 8 triệu đồng mỗi tháng trong suốt thời gian học. Chứng chỉ tốt nghiệp do trường Đại học VinUni và Tập đoàn Vingroup đồng cấp, ghi nhận năng lực thực chiến của học viên, đồng thời, kết nối với cơ hội nghề nghiệp trong hệ sinh thái Vingroup, doanh nghiệp công nghệ trong và ngoài nước.\n\nTrở lại Giáo dụcTrở lại Giáo dục",
+                    "score": 0.8095324
+                  },
+                  {
+                    "title": "Tỷ phú Phạm Nhật Vượng mời gần 400 người Việt Nam về Vingroup làm, mức lương gần 50 triệu đồng/tháng",
+                    "url": "https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn",
+                    "source": "cafef.vn",
+                    "summary": "Theo đó, học viên không chỉ học trên các bài toán mô phỏng mà trực tiếp giải quyết các bài toán AI của doanh nghiệp. Cụ thể, trong 12 tuần đào tạo, học viên trải qua ba tuần học nền tảng, ba tuần làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni và 6 tuần trực tiếp tham gia các dự án công nghệ tại doanh nghiệp. Ngoài ra, tại doanh nghiệp, cứ mỗi hai tuần, học viên được chấm điểm toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực [...] Theo kế hoạch, chương trình “Đào tạo 20.000 Nhân tài AI thực chiến” sẽ đào tạo tối đa 5.000 học viên trong năm 2026 và tiếp tục tăng tốc mạnh mẽ để hoàn tất kế hoạch trong năm 2027. [...] Song song với tốc độ mở rộng, chương trình “Đào tạo 20.000 Nhân tài AI thực chiến” đã nhanh chóng khẳng định chất lượng đào tạo với kết quả đầu ra ấn tượng. Cụ thể, 100% trong số 373/500 học viên khóa I đạt chuẩn năng lực VinUni đã nhận được thư mời làm việc từ Vingroup, với mức thu nhập lên tới gần 50 triệu đồng/tháng.",
+                    "score": 0.76002824
+                  },
+                  {
+                    "title": "Vingroup tăng tốc đào tạo 20.000 Nhân tài AI thực chiến",
+                    "url": "https://vinuni.edu.vn/vi/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien",
+                    "source": "vinuni.edu.vn",
+                    "summary": "Chỉ sau hơn 3 tháng tuyển sinh, Chương trình Đào tạo 20.000 Nhân tài AI thực chiến do Vingroup khởi xướng đã thu hút gần 2.000 học viên.",
+                    "score": 0.6757865
+                  },
+                  {
+                    "title": "Ngành Khoa học dữ liệu và Trí tuệ nhân tạo là gì? Cơ hội nghề nghiệp",
+                    "url": "https://vinuni.edu.vn/vi/nganh-khoa-hoc-du-lieu-va-tri-tue-nhan-tao-la-gi-co-hoi-nghe-nghiep",
+                    "source": "vinuni.edu.vn",
+                    "summary": "Ngành Khoa học Dữ liệu trường Đại học VinUni đặt mục tiêu đào tạo những nhà lãnh đạo trẻ trong lĩnh vực này, giúp sinh viên nắm vững kiến thức cơ bản về khoa học máy tính, thống kê và quản lý dữ liệu, tạo nền tảng vững chắc cho quá trình học tập và phát triển. Chương trình còn trang bị kinh nghiệm thực tiễn với các kỹ thuật khoa học dữ liệu hiện đại, đồng thời giúp sinh viên hiểu rõ cách tạo ra giá trị từ dữ liệu. Ngoài ra, sinh viên sẽ nắm rõ vai trò của mình trong tổ chức và xã hội, cũng như [...] Khi lựa chọn chương trình học, nên đánh giá độ su của các môn nền tảng, cơ hội thực hành, khả năng tiếp cận dữ liệu và hạ tầng, chất lượng dự án, nội dung AI có trách nhiệm và sự liên kết với lĩnh vực ứng dụng.\n\n## Ngành Khoa học dữ liệu trường Đại học VinUni [...] Ngành Khoa học dữ liệu trường Đại học VinUni\n\nHy vọng bài viết này sẽ giúp ích cho bạn hiểu thêm về ngành Khoa học dữ liệu và Trí tuệ nhn tạo!\n\nNguồn tham khảo:\n\nNguồn tham khảo\n\n(1) \n\n(2) \n\n(3) \n\nBanner footer",
+                    "score": 0.4191967
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "format",
+              "args": {
+                "template": "sections",
+                "headline": "Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni",
+                "items": [
+                  {
+                    "section": "Tổng quan chương trình",
+                    "summary": "Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết.",
+                    "title": "Vingroup tăng tốc đào tạo 20.000 nhân tài AI thực chiến",
+                    "source": "vietnamnet.vn",
+                    "url": "https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html"
+                  },
+                  {
+                    "section": "Cấu trúc 12 tuần học",
+                    "summary": "- 3 tuần đầu: Học nền tảng.\n- 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni.\n- 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp.",
+                    "source": "vnexpress.net",
+                    "title": "Gần 400 học viên khóa AI đầu tiên của Vingroup được tuyển dụng",
+                    "url": "https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html"
+                  },
+                  {
+                    "title": "Tỷ phú Phạm Nhật Vượng mời gần 400 người Việt Nam về Vingroup làm, mức lương gần 50 triệu đồng/tháng",
+                    "url": "https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn",
+                    "source": "cafef.vn",
+                    "section": "Đánh giá định kỳ",
+                    "summary": "Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án."
+                  }
+                ]
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "format",
+              "args": {
+                "template": "sections",
+                "headline": "Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni",
+                "items": [
+                  {
+                    "section": "Tổng quan chương trình",
+                    "summary": "Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết.",
+                    "title": "Vingroup tăng tốc đào tạo 20.000 nhân tài AI thực chiến",
+                    "source": "vietnamnet.vn",
+                    "url": "https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html"
+                  },
+                  {
+                    "section": "Cấu trúc 12 tuần học",
+                    "summary": "- 3 tuần đầu: Học nền tảng.\n- 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni.\n- 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp.",
+                    "source": "vnexpress.net",
+                    "title": "Gần 400 học viên khóa AI đầu tiên của Vingroup được tuyển dụng",
+                    "url": "https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html"
+                  },
+                  {
+                    "title": "Tỷ phú Phạm Nhật Vượng mời gần 400 người Việt Nam về Vingroup làm, mức lương gần 50 triệu đồng/tháng",
+                    "url": "https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn",
+                    "source": "cafef.vn",
+                    "section": "Đánh giá định kỳ",
+                    "summary": "Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án."
+                  }
+                ]
+              },
+              "result": {
+                "tool": "render_digest",
+                "template": "sections",
+                "markdown": "# Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni\n\n## Tổng quan chương trình\n- Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết. - [vietnamnet.vn](https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html)\n\n## Cấu trúc 12 tuần học\n- - 3 tuần đầu: Học nền tảng. - 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni. - 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp. - [vnexpress.net](https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html)\n\n## Đánh giá định kỳ\n- Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án. - [cafef.vn](https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn)\n",
+                "item_count": 3
+              }
+            }
+          ]
+        },
+        {
+          "round": 3,
+          "assistant_text": "# Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni\n\n## Tổng quan chương trình\n- Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết. - [vietnamnet.vn](https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html)\n\n## Cấu trúc 12 tuần học\n- 3 tuần đầu: Học nền tảng.\n- 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni.\n- 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp. - [vnexpress.net](https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html)\n\n## Đánh giá định kỳ\n- Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án. - [cafef.vn](https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn)",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "lịch học khóa AI thực chiến VinUni"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "lịch học khóa AI thực chiến VinUni",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Vingroup tăng tốc đào tạo 20.000 nhân tài AI thực chiến",
+                "url": "https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html",
+                "source": "vietnamnet.vn",
+                "summary": "Học viên không chỉ học trên các bài toán mô phỏng mà trực tiếp giải quyết các bài toán AI của doanh nghiệp. Trong 12 tuần đào tạo, học viên trải qua ba tuần học nền tảng, ba tuần làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni và sáu tuần trực tiếp tham gia các dự án công nghệ tại doanh nghiệp. Tại doanh nghiệp, cứ mỗi hai tuần, học viên được chấm điểm toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án. [...] Trong suốt hành trình 12 tuần, học viên được đào tạo nền tảng, giải quyết các bài toán mô phỏng thực chiến và làm việc tại các doanh nghiệp dưới sự hướng dẫn của đội ngũ mentor, giảng viên, đội ngũ chuyên gia\n\n \n\nVề chất lượng giảng viên, huấn luyện viên, chương trình quy tụ gần 200 giảng viên, huấn luyện viên, chuyên gia và quản lý dự án đến từ VinUni, Vingroup, cùng nhiều doanh nghiệp công nghệ hàng đầu như: Amazon, Google, Aurora AI, Foxconn, Backbase, Zalo AI, SHB, CMC và Viettel. [...] Ngay sau khi khai giảng khóa I vào tháng 4/2026 với gần 500 học viên - VinUni đã mở thêm 2 khóa tiếp theo với tổng lượng học viên lên đến 2.000 người, chọn lọc từ khoảng 10.000 hồ sơ đăng ký.\n\n \n\nNhững học viên tiên phong trong Lễ Khai giảng Chương trình Đào tạo 20.000 Nhn tài AI thực chiến của Tập đoàn Vingroup",
+                "score": 0.86136365
+              },
+              {
+                "title": "Gần 400 học viên khóa AI đầu tiên của Vingroup được ...",
+                "url": "https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html",
+                "source": "vnexpress.net",
+                "summary": "Chương trình \"Đào tạo 20.000 Nhn tài AI thực chiến\" do trường Đại học VinUni, thuộc Tập đoàn Vingroup, triển khai từ tháng 1 nhằm hưởng ứng Nghị quyết 57 của Bộ Chính trị về phát triển khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số quốc gia. Theo kế hoạch, chương trình đào tạo tối đa 5.000 học viên trong năm 2026 và hoàn thành mục tiêu vào năm 2027. [...] Trong 12 tuần học, học viên trải qua ba tuần học nền tảng, ba tuần làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni và 6 tuần tham gia trực tiếp các dự án công nghệ tại doanh nghiệp. Sau mỗi hai tuần, chương trình sẽ đánh giá về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả triển khai dự án. [...] Nhật Lệ\n\nHọc viên tham gia Chương trình \"Đào tạo 20.000 Nhn tài AI thực chiến\" được miễn 100% học phí và hỗ trợ sinh hoạt 8 triệu đồng mỗi tháng trong suốt thời gian học. Chứng chỉ tốt nghiệp do trường Đại học VinUni và Tập đoàn Vingroup đồng cấp, ghi nhận năng lực thực chiến của học viên, đồng thời, kết nối với cơ hội nghề nghiệp trong hệ sinh thái Vingroup, doanh nghiệp công nghệ trong và ngoài nước.\n\nTrở lại Giáo dụcTrở lại Giáo dục",
+                "score": 0.8095324
+              },
+              {
+                "title": "Tỷ phú Phạm Nhật Vượng mời gần 400 người Việt Nam về Vingroup làm, mức lương gần 50 triệu đồng/tháng",
+                "url": "https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn",
+                "source": "cafef.vn",
+                "summary": "Theo đó, học viên không chỉ học trên các bài toán mô phỏng mà trực tiếp giải quyết các bài toán AI của doanh nghiệp. Cụ thể, trong 12 tuần đào tạo, học viên trải qua ba tuần học nền tảng, ba tuần làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni và 6 tuần trực tiếp tham gia các dự án công nghệ tại doanh nghiệp. Ngoài ra, tại doanh nghiệp, cứ mỗi hai tuần, học viên được chấm điểm toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực [...] Theo kế hoạch, chương trình “Đào tạo 20.000 Nhân tài AI thực chiến” sẽ đào tạo tối đa 5.000 học viên trong năm 2026 và tiếp tục tăng tốc mạnh mẽ để hoàn tất kế hoạch trong năm 2027. [...] Song song với tốc độ mở rộng, chương trình “Đào tạo 20.000 Nhân tài AI thực chiến” đã nhanh chóng khẳng định chất lượng đào tạo với kết quả đầu ra ấn tượng. Cụ thể, 100% trong số 373/500 học viên khóa I đạt chuẩn năng lực VinUni đã nhận được thư mời làm việc từ Vingroup, với mức thu nhập lên tới gần 50 triệu đồng/tháng.",
+                "score": 0.76002824
+              },
+              {
+                "title": "Vingroup tăng tốc đào tạo 20.000 Nhân tài AI thực chiến",
+                "url": "https://vinuni.edu.vn/vi/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien",
+                "source": "vinuni.edu.vn",
+                "summary": "Chỉ sau hơn 3 tháng tuyển sinh, Chương trình Đào tạo 20.000 Nhân tài AI thực chiến do Vingroup khởi xướng đã thu hút gần 2.000 học viên.",
+                "score": 0.6757865
+              },
+              {
+                "title": "Ngành Khoa học dữ liệu và Trí tuệ nhân tạo là gì? Cơ hội nghề nghiệp",
+                "url": "https://vinuni.edu.vn/vi/nganh-khoa-hoc-du-lieu-va-tri-tue-nhan-tao-la-gi-co-hoi-nghe-nghiep",
+                "source": "vinuni.edu.vn",
+                "summary": "Ngành Khoa học Dữ liệu trường Đại học VinUni đặt mục tiêu đào tạo những nhà lãnh đạo trẻ trong lĩnh vực này, giúp sinh viên nắm vững kiến thức cơ bản về khoa học máy tính, thống kê và quản lý dữ liệu, tạo nền tảng vững chắc cho quá trình học tập và phát triển. Chương trình còn trang bị kinh nghiệm thực tiễn với các kỹ thuật khoa học dữ liệu hiện đại, đồng thời giúp sinh viên hiểu rõ cách tạo ra giá trị từ dữ liệu. Ngoài ra, sinh viên sẽ nắm rõ vai trò của mình trong tổ chức và xã hội, cũng như [...] Khi lựa chọn chương trình học, nên đánh giá độ su của các môn nền tảng, cơ hội thực hành, khả năng tiếp cận dữ liệu và hạ tầng, chất lượng dự án, nội dung AI có trách nhiệm và sự liên kết với lĩnh vực ứng dụng.\n\n## Ngành Khoa học dữ liệu trường Đại học VinUni [...] Ngành Khoa học dữ liệu trường Đại học VinUni\n\nHy vọng bài viết này sẽ giúp ích cho bạn hiểu thêm về ngành Khoa học dữ liệu và Trí tuệ nhn tạo!\n\nNguồn tham khảo:\n\nNguồn tham khảo\n\n(1) \n\n(2) \n\n(3) \n\nBanner footer",
+                "score": 0.4191967
+              }
+            ]
+          }
+        },
+        {
+          "tool": "format",
+          "args": {
+            "template": "sections",
+            "headline": "Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni",
+            "items": [
+              {
+                "section": "Tổng quan chương trình",
+                "summary": "Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết.",
+                "title": "Vingroup tăng tốc đào tạo 20.000 nhân tài AI thực chiến",
+                "source": "vietnamnet.vn",
+                "url": "https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html"
+              },
+              {
+                "section": "Cấu trúc 12 tuần học",
+                "summary": "- 3 tuần đầu: Học nền tảng.\n- 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni.\n- 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp.",
+                "source": "vnexpress.net",
+                "title": "Gần 400 học viên khóa AI đầu tiên của Vingroup được tuyển dụng",
+                "url": "https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html"
+              },
+              {
+                "title": "Tỷ phú Phạm Nhật Vượng mời gần 400 người Việt Nam về Vingroup làm, mức lương gần 50 triệu đồng/tháng",
+                "url": "https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn",
+                "source": "cafef.vn",
+                "section": "Đánh giá định kỳ",
+                "summary": "Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án."
+              }
+            ]
+          },
+          "result": {
+            "tool": "render_digest",
+            "template": "sections",
+            "markdown": "# Lịch trình đào tạo chương trình \"20.000 Nhân tài AI thực chiến\" tại VinUni\n\n## Tổng quan chương trình\n- Chương trình kéo dài 12 tuần, tập trung vào việc giải quyết các bài toán AI thực tế của doanh nghiệp thay vì chỉ học lý thuyết. - [vietnamnet.vn](https://vietnamnet.vn/vingroup-tang-toc-dao-tao-20-000-nhan-tai-ai-thuc-chien-2539808.html)\n\n## Cấu trúc 12 tuần học\n- - 3 tuần đầu: Học nền tảng. - 3 tuần tiếp theo: Làm việc trong môi trường mô phỏng doanh nghiệp tại VinUni. - 6 tuần cuối: Tham gia trực tiếp vào các dự án công nghệ tại doanh nghiệp. - [vnexpress.net](https://vnexpress.net/gan-400-hoc-vien-khoa-ai-dau-tien-cua-vingroup-duoc-tuyen-dung-5102464.html)\n\n## Đánh giá định kỳ\n- Trong giai đoạn làm việc tại doanh nghiệp, cứ mỗi 2 tuần, học viên sẽ được đánh giá toàn diện về năng lực chuyên môn, chất lượng sản phẩm, tinh thần hợp tác, kỷ luật làm việc và hiệu quả thực thi dự án. - [cafef.vn](https://cafef.vn/ty-phu-pham-nhat-vuong-moi-gan-400-nguoi-viet-nam-ve-vingroup-lam-muc-luong-gan-50-trieu-dong-thang-188260728133542143.chn)\n",
+            "item_count": 3
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T17:04:29"
+    }
+  ]
+}

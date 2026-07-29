@@ -1,0 +1,35 @@
+{
+  "transcript_id": "v3_gemini_ui_20260729T174221240681",
+  "version": "v3",
+  "artifact_version": "v3+p45e4d8681430+t56c7d22fe845",
+  "prompt_hash": "45e4d868143079853b306c5440279eac3089dbd15c3af4e86b9b301a1795da54",
+  "tools_hash": "56c7d22fe8451bc68ba7762048fcccc6e44f3ae0644d325b3fde75b50d763ae0",
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "interface": "streamlit",
+  "system_prompt": "artifacts\\system_prompt.md",
+  "tools": "artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T17:42:21",
+  "updated_at": "2026-07-29T17:44:03",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T17:44:00",
+      "user": "bạn biết ds sinh viên khoa công nghệ thông tin đại học mở hà nội năm học kì 1 năm 2024-2025",
+      "status": "answered",
+      "assistant_text": "Tôi không có quyền truy cập vào cơ sở dữ liệu nội bộ, danh sách sinh viên cá nhân hoặc thông tin bảo mật của các trường đại học, bao gồm danh sách sinh viên khoa Công nghệ thông tin của Đại học Mở Hà Nội.\n\nThông tin về danh sách sinh viên thường được quản lý nội bộ qua hệ thống đào tạo của nhà trường và được bảo mật để đảm bảo quyền riêng tư. Nếu bạn là sinh viên hoặc giảng viên của trường, bạn có thể tìm kiếm thông tin này thông qua các kênh chính thức sau:\n\n1.  **Cổng thông tin đào tạo của trường:** Đăng nhập vào tài khoản sinh viên/giảng viên trên hệ thống quản lý đào tạo của Đại học Mở Hà Nội.\n2.  **Văn phòng khoa:** Liên hệ trực tiếp với văn phòng khoa Công nghệ thông tin để được hỗ trợ các thông tin hành chính hợp lệ.\n3.  **Thông báo chính thức:** Kiểm tra các thông báo trên website chính thức của trường (hou.edu.vn) hoặc website của khoa.\n\nNếu bạn cần tìm kiếm thông tin công khai về các hoạt động, sự kiện hoặc thông báo chung của khoa, tôi có thể giúp bạn thực hiện tìm kiếm trên web. Bạn có muốn tôi thử tìm kiếm các thông báo công khai liên quan đến khoa Công nghệ thông tin của trường không?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Tôi không có quyền truy cập vào cơ sở dữ liệu nội bộ, danh sách sinh viên cá nhân hoặc thông tin bảo mật của các trường đại học, bao gồm danh sách sinh viên khoa Công nghệ thông tin của Đại học Mở Hà Nội.\n\nThông tin về danh sách sinh viên thường được quản lý nội bộ qua hệ thống đào tạo của nhà trường và được bảo mật để đảm bảo quyền riêng tư. Nếu bạn là sinh viên hoặc giảng viên của trường, bạn có thể tìm kiếm thông tin này thông qua các kênh chính thức sau:\n\n1.  **Cổng thông tin đào tạo của trường:** Đăng nhập vào tài khoản sinh viên/giảng viên trên hệ thống quản lý đào tạo của Đại học Mở Hà Nội.\n2.  **Văn phòng khoa:** Liên hệ trực tiếp với văn phòng khoa Công nghệ thông tin để được hỗ trợ các thông tin hành chính hợp lệ.\n3.  **Thông báo chính thức:** Kiểm tra các thông báo trên website chính thức của trường (hou.edu.vn) hoặc website của khoa.\n\nNếu bạn cần tìm kiếm thông tin công khai về các hoạt động, sự kiện hoặc thông báo chung của khoa, tôi có thể giúp bạn thực hiện tìm kiếm trên web. Bạn có muốn tôi thử tìm kiếm các thông báo công khai liên quan đến khoa Công nghệ thông tin của trường không?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T17:44:03"
+    }
+  ]
+}

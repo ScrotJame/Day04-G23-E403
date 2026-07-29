@@ -1,0 +1,58 @@
+{
+  "tested_at": "2026-07-29T16:20:00+07:00",
+  "provider": {
+    "name": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "structured_tool_call": "pass",
+    "observed_tool": "timeline"
+  },
+  "tools": [
+    {
+      "name": "lookup",
+      "backend": "Tavily",
+      "status": "pass",
+      "error": null,
+      "item_count": 1
+    },
+    {
+      "name": "fetch",
+      "backend": "Firecrawl",
+      "status": "pass",
+      "error": null,
+      "item_count": 1
+    },
+    {
+      "name": "timeline",
+      "backend": "RapidAPI Twitter API45",
+      "status": "blocked_external",
+      "http_status": 403,
+      "message": "You are not subscribed to this API."
+    },
+    {
+      "name": "social_search",
+      "backend": "RapidAPI Twitter API45",
+      "status": "blocked_external",
+      "http_status": 429,
+      "message": "Too many requests"
+    },
+    {
+      "name": "audit_sources",
+      "backend": "local deterministic implementation",
+      "status": "pass",
+      "error": null,
+      "source_count": 3,
+      "unique_domain_count": 2,
+      "duplicate_count": 1,
+      "meets_diversity_target": true
+    }
+  ],
+  "ui": {
+    "framework": "streamlit",
+    "http_status": 200,
+    "app_test_exceptions": 0,
+    "tabs": 2,
+    "chat_inputs": 1,
+    "dataframes": 1,
+    "visual_browser_check": "unavailable_in_current_codex_session"
+  }
+}
