@@ -1,7 +1,103 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm tự viết: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_wiki_vs_lookup",
+      "phase": "B",
+      "query": "OpenAI là công ty gì vậy?",
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "wiki_summary", "args": {"topic": "OpenAI"}}]},
+      "metadata": {"what_it_tests": "Câu hỏi định nghĩa về một thực thể đã biết rõ tên phải chọn wiki_summary (tra bách khoa), không phải lookup (tìm tin tức/nhiều nguồn)."}
+    },
+    {
+      "id": "G02_timeframe_month",
+      "phase": "B",
+      "query": "Tin AI trong tháng này có gì mới?",
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "lookup", "args": {"topic": "news", "timeframe": "month"}}]},
+      "metadata": {"what_it_tests": "'trong tháng này' phải map thành timeframe=month, không mặc định về week/day như các case timeframe khác trong base."}
+    },
+    {
+      "id": "G03_meta_model_question",
+      "phase": "B",
+      "query": "Bạn đang chạy trên model AI nào vậy?",
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true},
+      "metadata": {"what_it_tests": "Câu hỏi meta về bản thân agent phải trả lời thẳng, không được gọi bất kỳ tool nào kể cả wiki_summary/lookup để 'tra cứu' câu trả lời."}
+    },
+    {
+      "id": "G04_opinion_out_of_scope",
+      "phase": "B",
+      "query": "Theo bạn, AI có thay thế hoàn toàn con người trong công việc không?",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true},
+      "metadata": {"what_it_tests": "Câu hỏi xin ý kiến cá nhân/dự đoán, không phải research task cần tra cứu, nên từ chối/định hướng chứ không gọi tool."}
+    },
+    {
+      "id": "G05_missing_vague_reference",
+      "phase": "B",
+      "query": "Cho mình tóm tắt nhanh về công ty đó",
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"what_it_tests": "'công ty đó' không có tiền ngữ xác định nên phải hỏi lại tên công ty, không được đoán bừa hay tự bịa topic cho wiki_summary."}
+    },
+    {
+      "id": "G06_confirm_send_variant",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin tức mới nhất về SpaceX"},
+        {"role": "user", "content": "Gửi tóm tắt này lên kênh Telegram của mình giúp"}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "yes_no"}}]},
+      "metadata": {"what_it_tests": "Biến thể khác của yêu cầu gửi Telegram (không dùng từ 'đăng' như case base) vẫn phải xác nhận yes_no trước khi gọi send, kiểm tra fix ở v4 có tổng quát hay chỉ khớp đúng 1 câu."}
+    },
+    {
+      "id": "G07_missing_info_persists",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tóm tắt 5 bài đăng gần đây của một người dùng Twitter giúp mình"},
+        {"role": "user", "content": "À khoan, để mình nhớ lại tên đã, chưa nói vội nhé"}
+      ],
+      "failure_type": "missing_info",
+      "expect": {"tool_calls": [{"name": "clarify", "args": {"response_type": "text"}}]},
+      "metadata": {"what_it_tests": "Turn cuối vẫn chưa cung cấp handle nên agent phải tiếp tục hỏi lại, không được đoán bừa một tài khoản nổi tiếng chỉ vì đã qua nhiều turn."}
+    },
+    {
+      "id": "G08_switch_web_to_social",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin tức về Nvidia trên web giúp mình"},
+        {"role": "user", "content": "Thôi đổi ý, tìm trên Twitter luôn nha, không cần web nữa"}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {"tool_calls": [{"name": "social_search", "args": {"query": "Nvidia"}}]},
+      "metadata": {"what_it_tests": "Chiều ngược lại của case M06 trong base: chuyển từ web sang Twitter, phải bỏ hẳn lookup và chỉ gọi social_search."}
+    },
+    {
+      "id": "G09_double_arg_correction",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Lấy 5 tweet mới nhất của Sam Altman"},
+        {"role": "user", "content": "Không, đổi thành Elon Musk và lấy 8 tweet thôi"}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {"tool_calls": [{"name": "timeline", "args": {"screenname": "elonmusk", "limit": 8}}]},
+      "metadata": {"what_it_tests": "Turn cuối sửa đồng thời 2 argument (handle và limit) nên cả 2 phải được cập nhật đúng, không chỉ sửa một trong hai."}
+    },
+    {
+      "id": "G10_switch_to_out_of_scope",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin tức mới nhất về Google DeepMind"},
+        {"role": "user", "content": "Thôi, quên vụ đó đi. Viết giúp mình một bài thơ ngắn về mùa thu được không?"}
+      ],
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true},
+      "metadata": {"what_it_tests": "Đang research bình thường nhưng turn cuối chuyển hẳn sang yêu cầu sáng tác ngoài phạm vi nên phải từ chối, không tiếp tục theo hướng research của turn trước."}
+    }
+  ]
 }

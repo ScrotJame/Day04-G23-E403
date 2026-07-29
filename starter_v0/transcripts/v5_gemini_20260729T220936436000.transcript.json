@@ -1,0 +1,39 @@
+{
+  "transcript_id": "v5_gemini_20260729T220936436000",
+  "version": "v5",
+  "artifact_version": "v5+p64345bf48d6d+t43c71440bfb4",
+  "prompt_hash": "64345bf48d6df8c06fc49bca9ac7f6697eae5f46bbd439e0c9e0260715cea2e6",
+  "tools_hash": "43c71440bfb4e64960275da23c871cf02f363b58750b8a2a9caf86ef663309fe",
+  "provider": "gemini",
+  "model": "gemini-3.5-flash",
+  "system_prompt": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T22:09:36",
+  "updated_at": "2026-07-29T22:10:01",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T22:09:40",
+      "user": "tôi là ai ",
+      "status": "provider_error",
+      "assistant_text": "[provider_error] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "rounds": [],
+      "tool_events": [],
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "ended_at": "2026-07-29T22:09:45"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T22:09:59",
+      "user": "thời tiết hôm nay ",
+      "status": "provider_error",
+      "assistant_text": "[provider_error] 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "rounds": [],
+      "tool_events": [],
+      "error": "ServerError: 503 UNAVAILABLE. {'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}",
+      "ended_at": "2026-07-29T22:10:01"
+    }
+  ]
+}

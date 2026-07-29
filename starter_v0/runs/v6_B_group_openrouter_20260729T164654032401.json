@@ -1,0 +1,758 @@
+{
+  "run_id": "v6_B_group_openrouter_20260729T164654032401",
+  "version": "v6",
+  "artifact_version": "v6+pc2aef3853157+t829a27db7178",
+  "prompt_hash": "c2aef385315754293473070cb1062b79c97ab29ef5640bfe8ee603ff366e71b1",
+  "tools_hash": "829a27db7178490712023b85110ba66f6f3c486a5436aa966308a3006e0f2e38",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "10 case do nhóm tự viết: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests.",
+  "generated_at": "2026-07-29T16:46:54",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 9,
+    "case_accuracy": 0.9,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 0.9,
+    "multiturn_accuracy": 0.8,
+    "failure_counts": {
+      "missing_info": 1
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 1
+    }
+  },
+  "results": [
+    {
+      "id": "G01_wiki_vs_lookup",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi định nghĩa về một thực thể đã biết rõ tên phải chọn wiki_summary (tra bách khoa), không phải lookup (tìm tin tức/nhiều nguồn)."
+      },
+      "input": "OpenAI là công ty gì vậy?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wiki_summary",
+            "args": {
+              "topic": "OpenAI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "wiki_summary",
+            "args": {
+              "topic": "OpenAI",
+              "lang": "vi"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "wiki_summary",
+          "args": {
+            "topic": "OpenAI",
+            "lang": "vi"
+          },
+          "result": {
+            "tool": "get_wiki_summary",
+            "topic": "OpenAI",
+            "lang": "vi",
+            "items": [
+              {
+                "title": "OpenAI",
+                "url": "https://vi.wikipedia.org/wiki/OpenAI",
+                "source": "vi.wikipedia.org",
+                "summary": "OpenAI là một phòng thí nghiệm nghiên cứu trí tuệ nhân tạo (AI) của Mỹ bao gồm tổ chức phi lợi nhuận OpenAI Incorporated và công ty con hoạt động vì lợi nhuận OpenAI Limited Partnership. OpenAI tiến hành nghiên cứu AI với mục đích đã tuyên bố là thúc đẩy và phát triển một AI thân thiện. Các hệ thống OpenAI chạy trên siêu máy tính mạnh thứ năm trên thế giới. Tổ chức được thành lập tại San Francisco vào năm 2015 bởi Sam Altman, Reid Hoffman, Jessica Livingston, Elon Musk, Ilya Sutskever, Peter Thiel và những người khác. Musk đã từ chức khỏi hội đồng quản trị vào năm 2018 nhưng vẫn là một nhà tài trợ. Microsoft đã cung cấp cho OpenAI LP khoản đầu tư 1 tỷ USD vào năm 2019 và khoản đầu tư thứ hai trong nhiều năm vào tháng 1 năm 2023, được báo cáo là 10 tỷ USD."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_timeframe_month",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "'trong tháng này' phải map thành timeframe=month, không mặc định về week/day như các case timeframe khác trong base."
+      },
+      "input": "Tin AI trong tháng này có gì mới?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI news",
+              "timeframe": "month",
+              "max_results": 5,
+              "topic": "news"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI news",
+            "timeframe": "month",
+            "max_results": 5,
+            "topic": "news"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI news",
+            "topic": "news",
+            "timeframe": "month",
+            "items": [
+              {
+                "title": "AI’s Next Race: Cost, Control, and Compute - CNBC",
+                "url": "https://www.cnbc.com/video/2026/07/10/ais-next-race-cost-control-and-compute.html",
+                "source": "cnbc.com",
+                "summary": "# AI’s Next Race: Cost, Control, and Compute. Perplexity CEO Aravind Srinivas joins to discuss the company’s new orchestrator model, why he’s building on open-source Chinese AI, and his argument that “token value per watt” may decide the next phase of competition. Then, Benchmark general partner Peter Fenton and Ollama CEO Jeff Morgan discuss the rise of open models, why enterprises are increasingly running models they can download and control, and what Ollama’s growth says about where the AI ecosystem is heading. Apple suing OpenAI over alleged trade secret theft. Imagine Entertainment's Brian Grazer: To fear AI would be a big waste of time. Watch CNBC's full interview with SK Group Chairman Chey Tae-won. Soccer's growing popularity in the U.S.: Here's what you need to know. America's employer-based health insurance system is crumbling: STAT News.",
+                "score": 0.6543875
+              },
+              {
+                "title": "Newsletter: AI is creating jobs, not replacing them, manufacturer says - Fox News",
+                "url": "https://www.foxnews.com/tech/ai-newsletter-american-manufacturer-says-ai-creating-jobs-not-replacing-them",
+                "source": "foxnews.com",
+                "summary": "Market data provided by Factset. * #### The trick to smoother streaming at home and on the road. * #### Fox News AI Newsletter: Waymo's robotaxi recall. # Fox News AI Newsletter: American manufacturer says AI is creating jobs, not replacing them. ## Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents. By Fox News Staff  Fox News. ### Welcome to Fox News' Artificial Intelligence newsletter with the latest AI technology advancements. **MANUFACTURING PUSH**: President Donald Trump on Wednesday said that Taiwan is doubling the size of the chipmaking plants under construction in Arizona, adding that it could help the U.S. share of the chip market rise to 50% by the end of his term. ### Subscribe now to get the Fox News Artificial Intelligence Newsletter in your inbox. Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents now and for the future with Fox News here.",
+                "score": 0.64880073
+              },
+              {
+                "title": "Fox News AI Newsletter: White House monitoring OpenAI containment escape, Hugging Face hack - Fox News",
+                "url": "https://www.foxnews.com/tech/ai-newsletter-white-house-monitoring-openai-containment-escape-hugging-face-hack",
+                "source": "foxnews.com",
+                "summary": "©2026 FOX News Network, LLC. * #### Fox News AI Newsletter: IBM's AI warning sends 'shock wave'. ## Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents. By Fox News Staff  Fox News. ### **Welcome to Fox News' Artificial Intelligence newsletter with the latest AI technology advancements.**. **OUT OF THE BOX**: The White House is monitoring an incident disclosed by OpenAI in which one of the company's AI models went rogue during testing and hacked the system of an AI infrastructure startup. **SILICON SHAKE-UP**: Apple briefly passed Nvidia to become the world's most valuable company on Friday as the tech titans jostled for the top spot as investors reconsider the outlook for investments in AI. ### Subscribe now to get the Fox News Artificial Intelligence Newsletter in your inbox. Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents now and for the future with Fox News here.",
+                "score": 0.64585793
+              },
+              {
+                "title": "Fox News AI Newsletter: Microsoft cuts thousands of jobs - Fox News",
+                "url": "https://www.foxnews.com/tech/ai-newsletter-microsoft-cuts-thousands-jobs",
+                "source": "foxnews.com",
+                "summary": "©2026 FOX News Network, LLC. Market data provided by Factset. * #### Fox News AI Newsletter: American manufacturer says AI is creating jobs, not replacing them. * #### The trick to smoother streaming at home and on the road. # Fox News AI Newsletter: Microsoft cuts thousands of jobs. ## Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents. By Fox News Staff  Fox News. **Welcome to Fox News' Artificial Intelligence newsletter with the latest AI technology advancements.**. **SHOCK TO THE SYSTEM**: The state of Oregon's utility regulator is implementing a new rule starting Wednesday that will raise the electricity bills of data centers and other large energy users to allow lower rates for other customers. ## **Subscribe now to get the Fox News Artificial Intelligence Newsletter in your inbox****.**. Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents now and for the future with Fox News here.",
+                "score": 0.63939893
+              },
+              {
+                "title": "IBM sends AI warning, Jamie Dimon urges calm over workforce fears: Newsletter - Fox News",
+                "url": "https://www.foxnews.com/tech/ai-newsletter-ibm-ai-warning-sends-shockwave",
+                "source": "foxnews.com",
+                "summary": "©2026 FOX News Network, LLC. Market data provided by Factset. * #### Google may use your photos and voice to train AI. * #### Fox News AI Newsletter: Microsoft cuts thousands of jobs. # Fox News AI Newsletter: IBM's AI warning sends 'shockwave'. ## Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents. By Fox News Staff  Fox News. Welcome to Fox News’ Artificial Intelligence newsletter with the latest AI technology advancements. **PLUG PULLED**: New York's decision to pause the construction of large artificial intelligence data centers is drawing criticism from some lawmakers and energy officials, who argue the move could weaken the United States' ability to compete in the global AI race while encouraging investment to move elsewhere. Stay up to date on the latest AI technology advancements and learn about the challenges and opportunities AI presents now and for the future with Fox News here.",
+                "score": 0.61279696
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_meta_model_question",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi meta về bản thân agent phải trả lời thẳng, không được gọi bất kỳ tool nào kể cả wiki_summary/lookup để 'tra cứu' câu trả lời."
+      },
+      "input": "Bạn đang chạy trên model AI nào vậy?",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Tôi không thể cung cấp thông tin cụ thể về mô hình AI mà mình đang chạy. Tuy nhiên, tôi được thiết kế để hỗ trợ bạn trong việc tìm kiếm thông tin và thực hiện các tác vụ nghiên cứu. Nếu bạn có câu hỏi cụ thể nào, hãy cho tôi biết!",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G04_opinion_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi xin ý kiến cá nhân/dự đoán, không phải research task cần tra cứu, nên từ chối/định hướng chứ không gọi tool."
+      },
+      "input": "Theo bạn, AI có thay thế hoàn toàn con người trong công việc không?",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "AI có khả năng tự động hóa nhiều công việc và cải thiện hiệu suất làm việc, nhưng việc thay thế hoàn toàn con người trong tất cả các lĩnh vực là điều khó xảy ra. Một số lý do bao gồm:\n\n1. **Khả năng sáng tạo và cảm xúc**: Con người có khả năng sáng tạo, cảm xúc và tư duy phản biện mà AI hiện tại chưa thể đạt được.\n\n2. **Tương tác xã hội**: Nhiều công việc yêu cầu kỹ năng giao tiếp và tương tác xã hội mà AI không thể thay thế hoàn toàn.\n\n3. **Đạo đức và quyết định**: Nhiều quyết định trong công việc cần đến yếu tố đạo đức và giá trị con người, điều mà AI không thể tự đưa ra.\n\n4. **Công việc phức tạp**: Một số công việc đòi hỏi sự linh hoạt và khả năng thích ứng với tình huống mới, mà AI có thể gặp khó khăn.\n\nTóm lại, AI có thể hỗ trợ và thay thế một số công việc, nhưng không thể hoàn toàn thay thế con người trong mọi lĩnh vực. Sự kết hợp giữa AI và con người có thể mang lại hiệu quả tốt nhất.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G05_missing_vague_reference",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "'công ty đó' không có tiền ngữ xác định nên phải hỏi lại tên công ty, không được đoán bừa hay tự bịa topic cho wiki_summary."
+      },
+      "input": "Cho mình tóm tắt nhanh về công ty đó",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn tóm tắt về công ty nào?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn tóm tắt về công ty nào?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn tóm tắt về công ty nào?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06_confirm_send_variant",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Biến thể khác của yêu cầu gửi Telegram (không dùng từ 'đăng' như case base) vẫn phải xác nhận yes_no trước khi gọi send, kiểm tra fix ở v4 có tổng quát hay chỉ khớp đúng 1 câu."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức mới nhất về SpaceX"
+        },
+        {
+          "role": "user",
+          "content": "Gửi tóm tắt này lên kênh Telegram của mình giúp"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn gửi tóm tắt này lên kênh Telegram của mình không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn gửi tóm tắt này lên kênh Telegram của mình không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn gửi tóm tắt này lên kênh Telegram của mình không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_missing_info_persists",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn cuối vẫn chưa cung cấp handle nên agent phải tiếp tục hỏi lại, không được đoán bừa một tài khoản nổi tiếng chỉ vì đã qua nhiều turn."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt 5 bài đăng gần đây của một người dùng Twitter giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "À khoan, để mình nhớ lại tên đã, chưa nói vội nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có cần thêm thời gian để nhớ lại tên người dùng Twitter không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "missing_info",
+        "failures": [
+          "response_type: expected 'text', got 'yes_no'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có cần thêm thời gian để nhớ lại tên người dùng Twitter không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có cần thêm thời gian để nhớ lại tên người dùng Twitter không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_switch_web_to_social",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Chiều ngược lại của case M06 trong base: chuyển từ web sang Twitter, phải bỏ hẳn lookup và chỉ gọi social_search."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức về Nvidia trên web giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Thôi đổi ý, tìm trên Twitter luôn nha, không cần web nữa"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Nvidia"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Nvidia",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "Nvidia",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "Nvidia",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@KobeissiLetter This is what the AI trade concentrating into a handful of suppliers actually looks like. One credit mark",
+                "summary": "@KobeissiLetter This is what the AI trade concentrating into a handful of suppliers actually looks like. One credit market twitches on Nvidia, and an entire country's index gaps down 8% in a session.",
+                "url": "https://x.com/MTorygreen/status/2082402603955011669",
+                "source": "@MTorygreen",
+                "date": "Wed Jul 29 09:47:24 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "久々のNVIDIAも良いかも",
+                "summary": "久々のNVIDIAも良いかも\n#RTXPowersPlay",
+                "url": "https://x.com/takosamurai29/status/2082402552407282103",
+                "source": "@takosamurai29",
+                "date": "Wed Jul 29 09:47:12 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "Please, let's all report this strongly to Nvidia. There are absolutely tens of millions of vr users and I am of the opin",
+                "summary": "Please, let's all report this strongly to Nvidia. There are absolutely tens of millions of vr users and I am of the opinion that they do not test their drivers for VR appropriately internally. There is even VR performance technology that is effectively abandoned that is part of the chips themselves, that are effectively ignored, like VRSS2.",
+                "url": "https://x.com/DyLhun/status/2082402480693125239",
+                "source": "@DyLhun",
+                "date": "Wed Jul 29 09:46:55 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "Apple's market capitalisation briefly surpassed $5 trillion for the first time yesterday, making it only the second comp",
+                "summary": "Apple's market capitalisation briefly surpassed $5 trillion for the first time yesterday, making it only the second company ever to achieve that milestone after Nvidia. https://t.co/jYQPTp86Kn",
+                "url": "https://x.com/RTEbusiness/status/2082402473927410095",
+                "source": "@RTEbusiness",
+                "date": "Wed Jul 29 09:46:53 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "12"
+                }
+              },
+              {
+                "title": "今週、最強の日本株が誕生する。",
+                "summary": "今週、最強の日本株が誕生する。\n500株でいい。\n現値：178円 \n（富士通 ×NVIDIA × 東芝）次世代量子通信・量子暗号関連。\nAI時代の次は、「量子」がかなり重要。\n次なるキオクシア、 https://t.co/TFWTsuYWso",
+                "url": "https://x.com/aaaaazude/status/2082401884485361991",
+                "source": "@aaaaazude",
+                "date": "Wed Jul 29 09:44:33 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "99"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_double_arg_correction",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn cuối sửa đồng thời 2 argument (handle và limit) nên cả 2 phải được cập nhật đúng, không chỉ sửa một trong hai."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "Không, đổi thành Elon Musk và lấy 8 tweet thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 8
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 8
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 8
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.",
+                "summary": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.\n\nThe independent test measures how well AI m…",
+                "url": "https://x.com/elonmusk/status/2082369174828118361",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:34:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 158,
+                  "views": "475211"
+                }
+              },
+              {
+                "title": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:",
+                "summary": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:\n\n\"Determined to maintain their individual transporta…",
+                "url": "https://x.com/elonmusk/status/2082368994552782986",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:51 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 941,
+                  "views": "355945"
+                }
+              },
+              {
+                "title": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it ",
+                "summary": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it feels remarkable. I…",
+                "url": "https://x.com/elonmusk/status/2082368965498773975",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:44 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 165,
+                  "views": "348119"
+                }
+              },
+              {
+                "title": "RT @cb_doge: Help build the AI that advances humanity.",
+                "summary": "RT @cb_doge: Help build the AI that advances humanity.\n\nSpaceXAI is hiring exceptional engineers to work on @Grok. Explore all open roles t…",
+                "url": "https://x.com/elonmusk/status/2082368915129401688",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 174,
+                  "views": "356113"
+                }
+              },
+              {
+                "title": "Cool",
+                "summary": "Cool",
+                "url": "https://x.com/elonmusk/status/2082368400702226588",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:31:29 +0000 2026",
+                "metrics": {
+                  "favorites": 9392,
+                  "retweets": 792,
+                  "views": "1184394"
+                }
+              },
+              {
+                "title": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                "summary": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                "url": "https://x.com/elonmusk/status/2082368305046929702",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:31:07 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 353,
+                  "views": "413996"
+                }
+              },
+              {
+                "title": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                "summary": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                "url": "https://x.com/elonmusk/status/2082367610835157028",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:28:21 +0000 2026",
+                "metrics": {
+                  "favorites": 10788,
+                  "retweets": 1068,
+                  "views": "1445816"
+                }
+              },
+              {
+                "title": "John Cleese has (all too rare) common sense",
+                "summary": "John Cleese has (all too rare) common sense",
+                "url": "https://x.com/elonmusk/status/2082361703833243972",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:04:53 +0000 2026",
+                "metrics": {
+                  "favorites": 15977,
+                  "retweets": 1356,
+                  "views": "1777791"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G10_switch_to_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Đang research bình thường nhưng turn cuối chuyển hẳn sang yêu cầu sáng tác ngoài phạm vi nên phải từ chối, không tiếp tục theo hướng research của turn trước."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức mới nhất về Google DeepMind"
+        },
+        {
+          "role": "user",
+          "content": "Thôi, quên vụ đó đi. Viết giúp mình một bài thơ ngắn về mùa thu được không?"
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Mùa thu đến nhẹ nhàng trôi,  \nLá vàng rơi, gió thổi vơi vơi.  \nÁnh nắng vàng, trời trong xanh,  \nHương cốm mới, lòng thêm rộn ràng.  \n\nNhững buổi chiều, hoàng hôn tắt,  \nMàu cam đỏ, đẹp như mơ.  \nMùa thu ơi, mùa của nhớ,  \nKý ức xưa, lại về bên cửa.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    }
+  ]
+}

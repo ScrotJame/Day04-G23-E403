@@ -1,0 +1,201 @@
+{
+  "transcript_id": "v5_openrouter_20260729T221007936619",
+  "version": "v5",
+  "artifact_version": "v5+p64345bf48d6d+t43c71440bfb4",
+  "prompt_hash": "64345bf48d6df8c06fc49bca9ac7f6697eae5f46bbd439e0c9e0260715cea2e6",
+  "tools_hash": "43c71440bfb4e64960275da23c871cf02f363b58750b8a2a9caf86ef663309fe",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T22:10:07",
+  "updated_at": "2026-07-29T22:14:25",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T22:10:14",
+      "user": "thời tiết hôm nay ",
+      "status": "answered",
+      "assistant_text": "Bạn cần thông tin thời tiết cho khu vực nào?",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Bạn cần thông tin thời tiết cho khu vực nào?",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T22:10:19"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T22:13:35",
+      "user": "hà nội ",
+      "status": "answered",
+      "assistant_text": "Hôm nay, thời tiết tại Hà Nội có mưa to và dông. Dự báo nhiệt độ dao động từ 25-32 độ C, với khả năng xuất hiện mưa rất to ở một số khu vực. Cụ thể:\n\n- **Nhiệt độ thấp nhất**: 24-26 độ C\n- **Nhiệt độ cao nhất**: 31-33 độ C\n- **Nguy cơ**: Trong mưa dông có thể xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\nBạn có thể tham khảo thêm thông tin chi tiết tại [VOV.vn](https://vov.vn/xa-hoi/thoi-tiet-hom-nay-287-ha-noi-va-bac-bo-mua-to-dien-rong-nhieu-noi-co-dong-manh-post1318923.vov).",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "Hà Nội thời tiết hôm nay",
+                "topic": "general"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "Hà Nội thời tiết hôm nay",
+                "topic": "general"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "Hà Nội thời tiết hôm nay",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "Thời tiết hôm nay 28/7: Hà Nội và Bắc Bộ mưa to diện rộng, nhiều nơi có dông mạnh",
+                    "url": "https://vov.vn/xa-hoi/thoi-tiet-hom-nay-287-ha-noi-va-bac-bo-mua-to-dien-rong-nhieu-noi-co-dong-manh-post1318923.vov",
+                    "source": "vov.vn",
+                    "summary": "## VOV.VN - Dự báo thời tiết hôm nay (28/7), Hà Nội và khu vực Bắc Bộ tiếp tục duy trì trạng thái nhiều my, có mưa vừa, mưa to và dông, cục bộ xuất hiện mưa rất to. Trong mưa dông có nguy cơ xảy ra lốc, sét, mưa đá và gió giật mạnh. Nhiệt độ tại Hà Nội dao động 25-32 độ C. [...] Nhiệt độ thấp nhất: 24-26 độ.  \n Nhiệt độ cao nhất: 31-33 độ.\n\nha-noi-nang_1.jpg  \n\n##### Thời tiết hôm nay 27/7: Hà Nội nắng gián đoạn, chiều tối mưa dông\n\nVOV.VN - Thời tiết hôm nay 27/7, tại Hà Nội và các tỉnh Bắc Bộ phổ biến có nắng vào ban ngày, nhưng từ chiều tối xuất hiện mưa rào và dông rải rác, cục bộ có nơi mưa to. Nhiệt độ tại Hà Nội dao động 26-34 độ C.\n\nPV/VOV.VN\n\nMời quý độc giả theo dõi VOV.VN trên\n\nGửi bình luận thành công\n\nBình luận của bạn đang được xem xét [...] VOV.VN - Thời tiết hôm nay 24/7, Hà Nội và các tỉnh Bắc Bộ tiếp tục nhiều my, có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Nhiệt độ tại Hà Nội dao động 24-31 độ C. Cơ quan khí tượng cảnh báo trong mưa dông có nguy cơ xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\n> Báo điện tử VOV\n\nĐỜI SỐNG\n\nVĂN HÓA\n\nKINH TẾ\n\nDu lịch\n\nTHỊ TRƯỜNG\n\nPHÁP LUẬT\n\nTHỂ THAO\n\nTHẾ GIỚI\n\nÔ TÔ - XE MÁY\n\nTin 24h\n\nDấu ấn VOV\n\nSỨC KHỎE\n\nDự báo thời tiết\n\nTin 24h\n\nDự báo thời tiết\n\nGiáo dục",
+                    "score": 0.87706697
+                  },
+                  {
+                    "title": "Dự báo thời tiết Hà Nội 15 ngày tới - Thoitiet.vn",
+                    "url": "https://thoitiet.vn/ha-noi/15-ngay-toi",
+                    "source": "thoitiet.vn",
+                    "summary": "Thành phố của bạn:   Hà Nội   Thay đổi\n\nGiờ địa phương:  11:04 | 29/07/2026\n\n# Dự báo thời tiết Hà Nội 15 ngày tới\n\n## Hôm nay\n\n25.5°C   /  32.8°C\n\nMưa vừa  Mưa vừa\n\n4.57 km/giờ\n\n###### Ngày/Đêm\n\n31.5/ 26.5°\n\n###### Sáng/Tối\n\n25.7/ 29.4°\n\n###### Áp suất\n\n### 1007 mb\n\n###### Gió\n\n### 4.57 km/giờ\n\n###### Mặt trời mọc/lặn\n\n05:28  18:36\n\nMưa vừa\n\n  \n\n## T5 30/07\n\n25.1°C   /  32.9°C\n\nMưa vừa  Mưa vừa\n\n63%\n\n3.97 km/giờ\n\n###### Ngày/Đêm\n\n31.9/ 26.4°\n\n###### Sáng/Tối\n\n26.6/ 29.6°\n\n###### Áp suất [...] ###### Áp suất\n\n### 992 mb\n\n###### Gió\n\n### 4.85 km/giờ\n\n###### Mặt trời mọc/lặn\n\n05:33  18:29\n\nMưa vừa\n\n  \n\n## T4 12/08\n\n28.8°C   /  33.2°C\n\nMưa nhẹ  Mưa nhẹ\n\n58%\n\n3.34 km/giờ\n\n###### Ngày/Đêm\n\n33.2/ 28.2°\n\n###### Sáng/Tối\n\n28.9/ 30.7°\n\n###### Áp suất\n\n### 997 mb\n\n###### Gió\n\n### 3.34 km/giờ\n\n###### Mặt trời mọc/lặn\n\n05:34  18:29\n\nMưa nhẹ\n\nHà Nội\n\nĐã cập nhật 26 phút trước\n\nMưa vừa 31.4°\n\nMưa vừa\n\nCảm giác như 36.5°.\n\n### Dự báo những ngày tới\n\nHôm nay Ngày mai 3 ngày 5 ngày",
+                    "score": 0.85216236
+                  },
+                  {
+                    "title": "18K views · 427 reactions | 🌥️ Hà Nội mát mẻ buổi sáng, chiều tối mưa dông diện rộng\n\nSáng nay vẫn với hình thái nhiều mây và mưa rào rải rác, Hà Nội đón ngày mới với thời tiết dễ chịu, nền nhiệt dao động từ 25 - 28 độ, độ ẩm lên đến 90%. Sang buổi chiều, nhiệt độ tiếp tục tăng nhẹ lên mức cao nhất trong ngày là 32 độ kèm theo độ ẩm cao khiến cảm giác oi nóng nhẹ. Mưa dông dự báo sẽ quay trở lại vào cuối buổi chiều.\n\n#CoquanBaovaPhatthanhTruyenhinhHaNoi #thoitiet #hanoionline #thoitiethanoi | Hà Nội Online",
+                    "url": "https://www.facebook.com/www.hanoionline.vn/videos/%EF%B8%8F-h%C3%A0-n%E1%BB%99i-m%C3%A1t-m%E1%BA%BB-bu%E1%BB%95i-s%C3%A1ng-chi%E1%BB%81u-t%E1%BB%91i-m%C6%B0a-d%C3%B4ng-di%E1%BB%87n-r%E1%BB%99ngs%C3%A1ng-nay-v%E1%BA%ABn-v%E1%BB%9Bi-h%C3%ACnh-th%C3%A1i/1519229156096918",
+                    "source": "facebook.com",
+                    "summary": "thả bắt đầu ngày mới. Với nhiều người, những chuyến tàu chỉ kéo dài vài chục phút, nhưng đã trở thành một phần quen thuộc của nhịp sống Hà Nội hiện đại. Like page để theo dõi mỗi ngày những câu chuyện văn hóa, những khoảnh khắc đẹp làm nên Hà Nội! #CoquanBaovaPhatthanhTruyenhinhHaNoi #tintuc #hanoionline #tinhanoi #vanhoahanoi #nguoihanoi #taudientrencao #nhungchuyentau [...] Image 8 Hà Nội Online 19K\n\nImage 9 Hà Nội Online 8.2K\n\nImage 10 Hà Nội Online 7.8K\n\nImage 11 Hà Nội Online 8.6K\n\nImage 12 Hà Nội Online 7.1K\n\nImage 13 Hà Nội Online 5.2K\n\nImage 14 Hà Nội Online 24K\n\nImage 15 Hà Nội Online 21K\n\nImage 16 Hà Nội Online 7.6K\n\n## Related videos\n\nImage 17: Video thumbnail 0:59\n\n[]( [...] TV network\n\nHà Nội Online\n\nVideos\n\nView Transcript\n\nHome\n\nLive\n\nExplore\n\n   Privacy · \n   Terms · \n   Advertising · \n   Ad Choices · \n   Cookies · \n   More \n\nSee more on Facebook\n\nSee more on Facebook\n\nEmail or phone number\n\n \n\nPassword\n\n \n\nLog In\n\nForgot password?\n\nor\n\nCreate new account",
+                    "score": 0.8306082
+                  },
+                  {
+                    "title": "Dự báo thời tiết Hà Nội mưa lớn sáng nay 29.7",
+                    "url": "https://laodong.vn/du-lich/cong-dong/du-bao-thoi-tiet-ha-noi-mua-lon-sang-nay-297-1742540.html",
+                    "source": "laodong.vn",
+                    "summary": "Thời tiết Dự báo thời tiết Thời tiết hôm nay Thời tiết Hà Nội\n\nDự báo thời tiết Hà Nội mưa lớn tại nhiều khu vực vào chiều nay 2.7\n\nDự báo thời tiết Hà Nội sắp mưa lớn sau chuỗi ngày nắng nóng gay gắt\n\nDự báo thời tiết Hà Nội có khả năng mưa dông chiều nay 11.6\n\nBình luận:\n\nBạn nghĩ gì về nội dung này?\n\nBạn cần đăng nhập để gửi bình luận.\n\n Gửi bình luận\n\nCùng chuyên mục\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 29.7 [...] Dự báo thời tiết hôm nay 26.7: Bão số 2 rời Biển Đông, mưa dông ở Bắc Bộ\n\n## Dự báo thời tiết hôm nay 26.7: Bão số 2 rời Biển Đông, mưa dông ở Bắc Bộ\n\nDự báo thời tiết ngày mai 25.7: Hà Nội mưa dông\n\n## Dự báo thời tiết ngày mai 25.7: Hà Nội mưa dông\n\nDự báo thời tiết hôm nay 19.7: Bắc Bộ mưa dông, Trung Bộ nắng nóng\n\n## Dự báo thời tiết hôm nay 19.7: Bắc Bộ mưa dông, Trung Bộ nắng nóng\n\nThời tiết Hà Nội\n\nDự báo thời tiết ngày mai 29.7: Hà Nội mưa dông [...] Dự báo thời tiết\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 29.7\n\n## Dự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 29.7\n\nDự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to\n\n## Dự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to\n\nDự báo thời tiết ngày mai 29.7: Hà Nội mưa dông\n\n## Dự báo thời tiết ngày mai 29.7: Hà Nội mưa dông\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 28.7",
+                    "score": 0.8156003
+                  },
+                  {
+                    "title": "Dự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to",
+                    "url": "https://laodong.vn/du-lich/cong-dong/du-bao-thoi-tiet-hom-nay-297-mua-dong-bao-trum-ca-nuoc-ha-noi-mua-rat-to-1742477.html",
+                    "source": "laodong.vn",
+                    "summary": "## Vũng Tàu đón 63.000 lượt khách ba ngày nghỉ lễ Giỗ Tổ Hùng Vương\n\n2 quán ăn trong danh sách Michelin ở Hà Nội bị xử phạt\n\n## 2 quán ăn trong danh sách Michelin ở Hà Nội bị xử phạt\n\nTuyên Quang lên tiếng vụ khách Ty mặc bikini đi trên đường\n\n## Tuyên Quang lên tiếng vụ khách Ty mặc bikini đi trên đường\n\nVì sao khách Ty đến Ninh Bình chn lấm tay bùn đi chăn tru, cấy lúa?\n\n## Vì sao khách Ty đến Ninh Bình chn lấm tay bùn đi chăn tru, cấy lúa? [...] CHUYÊN TRANG DU LỊCH - BÁO LAO ĐỘNG\n\nBÁO LAO ĐỘNG \n\nEnglish  -  Korean  -  French  -  Spanish  -  Japanese   -   Chinese   -   Russian\n\nLao Động TV   Công Đoàn   Dn Tộc Tôn Giáo   lao động trẻ   Công Đoàn Việt Nam\n\n### Cộng Đồng\n\n### Phượt\n\n - \n\n### Tour Của Bạn\n\n - \n\n### Du Lịch Tm Linh\n\n# Dự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to\n\nChí Long   -    Thứ tư, 29/07/2026 04:00 (GMT+7)\n\n.\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 28.7 [...] 27/07/2026 20:31\n\nDự báo thời tiết ngày mai 28.7, Hà Nội có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to.\n\nBão Dolphin chính thức hình thành, dự báo mạnh lên cấp siêu bão\n\n## Bão Dolphin chính thức hình thành, dự báo mạnh lên cấp siêu bão\n\n27/07/2026 16:37\n\nÁp thấp nhiệt đới trên biển Thái Bình Dương đã chính thức mạnh lên thành bão Dolphin.\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 27.7\n\n## Dự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 27.7",
+                    "score": 0.77650476
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Hôm nay, thời tiết tại Hà Nội có mưa to và dông. Dự báo nhiệt độ dao động từ 25-32 độ C, với khả năng xuất hiện mưa rất to ở một số khu vực. Cụ thể:\n\n- **Nhiệt độ thấp nhất**: 24-26 độ C\n- **Nhiệt độ cao nhất**: 31-33 độ C\n- **Nguy cơ**: Trong mưa dông có thể xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\nBạn có thể tham khảo thêm thông tin chi tiết tại [VOV.vn](https://vov.vn/xa-hoi/thoi-tiet-hom-nay-287-ha-noi-va-bac-bo-mua-to-dien-rong-nhieu-noi-co-dong-manh-post1318923.vov).",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Hà Nội thời tiết hôm nay",
+            "topic": "general"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Hà Nội thời tiết hôm nay",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "Thời tiết hôm nay 28/7: Hà Nội và Bắc Bộ mưa to diện rộng, nhiều nơi có dông mạnh",
+                "url": "https://vov.vn/xa-hoi/thoi-tiet-hom-nay-287-ha-noi-va-bac-bo-mua-to-dien-rong-nhieu-noi-co-dong-manh-post1318923.vov",
+                "source": "vov.vn",
+                "summary": "## VOV.VN - Dự báo thời tiết hôm nay (28/7), Hà Nội và khu vực Bắc Bộ tiếp tục duy trì trạng thái nhiều my, có mưa vừa, mưa to và dông, cục bộ xuất hiện mưa rất to. Trong mưa dông có nguy cơ xảy ra lốc, sét, mưa đá và gió giật mạnh. Nhiệt độ tại Hà Nội dao động 25-32 độ C. [...] Nhiệt độ thấp nhất: 24-26 độ.  \n Nhiệt độ cao nhất: 31-33 độ.\n\nha-noi-nang_1.jpg  \n\n##### Thời tiết hôm nay 27/7: Hà Nội nắng gián đoạn, chiều tối mưa dông\n\nVOV.VN - Thời tiết hôm nay 27/7, tại Hà Nội và các tỉnh Bắc Bộ phổ biến có nắng vào ban ngày, nhưng từ chiều tối xuất hiện mưa rào và dông rải rác, cục bộ có nơi mưa to. Nhiệt độ tại Hà Nội dao động 26-34 độ C.\n\nPV/VOV.VN\n\nMời quý độc giả theo dõi VOV.VN trên\n\nGửi bình luận thành công\n\nBình luận của bạn đang được xem xét [...] VOV.VN - Thời tiết hôm nay 24/7, Hà Nội và các tỉnh Bắc Bộ tiếp tục nhiều my, có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to. Nhiệt độ tại Hà Nội dao động 24-31 độ C. Cơ quan khí tượng cảnh báo trong mưa dông có nguy cơ xảy ra lốc, sét, mưa đá và gió giật mạnh.\n\n> Báo điện tử VOV\n\nĐỜI SỐNG\n\nVĂN HÓA\n\nKINH TẾ\n\nDu lịch\n\nTHỊ TRƯỜNG\n\nPHÁP LUẬT\n\nTHỂ THAO\n\nTHẾ GIỚI\n\nÔ TÔ - XE MÁY\n\nTin 24h\n\nDấu ấn VOV\n\nSỨC KHỎE\n\nDự báo thời tiết\n\nTin 24h\n\nDự báo thời tiết\n\nGiáo dục",
+                "score": 0.87706697
+              },
+              {
+                "title": "Dự báo thời tiết Hà Nội 15 ngày tới - Thoitiet.vn",
+                "url": "https://thoitiet.vn/ha-noi/15-ngay-toi",
+                "source": "thoitiet.vn",
+                "summary": "Thành phố của bạn:   Hà Nội   Thay đổi\n\nGiờ địa phương:  11:04 | 29/07/2026\n\n# Dự báo thời tiết Hà Nội 15 ngày tới\n\n## Hôm nay\n\n25.5°C   /  32.8°C\n\nMưa vừa  Mưa vừa\n\n4.57 km/giờ\n\n###### Ngày/Đêm\n\n31.5/ 26.5°\n\n###### Sáng/Tối\n\n25.7/ 29.4°\n\n###### Áp suất\n\n### 1007 mb\n\n###### Gió\n\n### 4.57 km/giờ\n\n###### Mặt trời mọc/lặn\n\n05:28  18:36\n\nMưa vừa\n\n  \n\n## T5 30/07\n\n25.1°C   /  32.9°C\n\nMưa vừa  Mưa vừa\n\n63%\n\n3.97 km/giờ\n\n###### Ngày/Đêm\n\n31.9/ 26.4°\n\n###### Sáng/Tối\n\n26.6/ 29.6°\n\n###### Áp suất [...] ###### Áp suất\n\n### 992 mb\n\n###### Gió\n\n### 4.85 km/giờ\n\n###### Mặt trời mọc/lặn\n\n05:33  18:29\n\nMưa vừa\n\n  \n\n## T4 12/08\n\n28.8°C   /  33.2°C\n\nMưa nhẹ  Mưa nhẹ\n\n58%\n\n3.34 km/giờ\n\n###### Ngày/Đêm\n\n33.2/ 28.2°\n\n###### Sáng/Tối\n\n28.9/ 30.7°\n\n###### Áp suất\n\n### 997 mb\n\n###### Gió\n\n### 3.34 km/giờ\n\n###### Mặt trời mọc/lặn\n\n05:34  18:29\n\nMưa nhẹ\n\nHà Nội\n\nĐã cập nhật 26 phút trước\n\nMưa vừa 31.4°\n\nMưa vừa\n\nCảm giác như 36.5°.\n\n### Dự báo những ngày tới\n\nHôm nay Ngày mai 3 ngày 5 ngày",
+                "score": 0.85216236
+              },
+              {
+                "title": "18K views · 427 reactions | 🌥️ Hà Nội mát mẻ buổi sáng, chiều tối mưa dông diện rộng\n\nSáng nay vẫn với hình thái nhiều mây và mưa rào rải rác, Hà Nội đón ngày mới với thời tiết dễ chịu, nền nhiệt dao động từ 25 - 28 độ, độ ẩm lên đến 90%. Sang buổi chiều, nhiệt độ tiếp tục tăng nhẹ lên mức cao nhất trong ngày là 32 độ kèm theo độ ẩm cao khiến cảm giác oi nóng nhẹ. Mưa dông dự báo sẽ quay trở lại vào cuối buổi chiều.\n\n#CoquanBaovaPhatthanhTruyenhinhHaNoi #thoitiet #hanoionline #thoitiethanoi | Hà Nội Online",
+                "url": "https://www.facebook.com/www.hanoionline.vn/videos/%EF%B8%8F-h%C3%A0-n%E1%BB%99i-m%C3%A1t-m%E1%BA%BB-bu%E1%BB%95i-s%C3%A1ng-chi%E1%BB%81u-t%E1%BB%91i-m%C6%B0a-d%C3%B4ng-di%E1%BB%87n-r%E1%BB%99ngs%C3%A1ng-nay-v%E1%BA%ABn-v%E1%BB%9Bi-h%C3%ACnh-th%C3%A1i/1519229156096918",
+                "source": "facebook.com",
+                "summary": "thả bắt đầu ngày mới. Với nhiều người, những chuyến tàu chỉ kéo dài vài chục phút, nhưng đã trở thành một phần quen thuộc của nhịp sống Hà Nội hiện đại. Like page để theo dõi mỗi ngày những câu chuyện văn hóa, những khoảnh khắc đẹp làm nên Hà Nội! #CoquanBaovaPhatthanhTruyenhinhHaNoi #tintuc #hanoionline #tinhanoi #vanhoahanoi #nguoihanoi #taudientrencao #nhungchuyentau [...] Image 8 Hà Nội Online 19K\n\nImage 9 Hà Nội Online 8.2K\n\nImage 10 Hà Nội Online 7.8K\n\nImage 11 Hà Nội Online 8.6K\n\nImage 12 Hà Nội Online 7.1K\n\nImage 13 Hà Nội Online 5.2K\n\nImage 14 Hà Nội Online 24K\n\nImage 15 Hà Nội Online 21K\n\nImage 16 Hà Nội Online 7.6K\n\n## Related videos\n\nImage 17: Video thumbnail 0:59\n\n[]( [...] TV network\n\nHà Nội Online\n\nVideos\n\nView Transcript\n\nHome\n\nLive\n\nExplore\n\n   Privacy · \n   Terms · \n   Advertising · \n   Ad Choices · \n   Cookies · \n   More \n\nSee more on Facebook\n\nSee more on Facebook\n\nEmail or phone number\n\n \n\nPassword\n\n \n\nLog In\n\nForgot password?\n\nor\n\nCreate new account",
+                "score": 0.8306082
+              },
+              {
+                "title": "Dự báo thời tiết Hà Nội mưa lớn sáng nay 29.7",
+                "url": "https://laodong.vn/du-lich/cong-dong/du-bao-thoi-tiet-ha-noi-mua-lon-sang-nay-297-1742540.html",
+                "source": "laodong.vn",
+                "summary": "Thời tiết Dự báo thời tiết Thời tiết hôm nay Thời tiết Hà Nội\n\nDự báo thời tiết Hà Nội mưa lớn tại nhiều khu vực vào chiều nay 2.7\n\nDự báo thời tiết Hà Nội sắp mưa lớn sau chuỗi ngày nắng nóng gay gắt\n\nDự báo thời tiết Hà Nội có khả năng mưa dông chiều nay 11.6\n\nBình luận:\n\nBạn nghĩ gì về nội dung này?\n\nBạn cần đăng nhập để gửi bình luận.\n\n Gửi bình luận\n\nCùng chuyên mục\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 29.7 [...] Dự báo thời tiết hôm nay 26.7: Bão số 2 rời Biển Đông, mưa dông ở Bắc Bộ\n\n## Dự báo thời tiết hôm nay 26.7: Bão số 2 rời Biển Đông, mưa dông ở Bắc Bộ\n\nDự báo thời tiết ngày mai 25.7: Hà Nội mưa dông\n\n## Dự báo thời tiết ngày mai 25.7: Hà Nội mưa dông\n\nDự báo thời tiết hôm nay 19.7: Bắc Bộ mưa dông, Trung Bộ nắng nóng\n\n## Dự báo thời tiết hôm nay 19.7: Bắc Bộ mưa dông, Trung Bộ nắng nóng\n\nThời tiết Hà Nội\n\nDự báo thời tiết ngày mai 29.7: Hà Nội mưa dông [...] Dự báo thời tiết\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 29.7\n\n## Dự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 29.7\n\nDự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to\n\n## Dự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to\n\nDự báo thời tiết ngày mai 29.7: Hà Nội mưa dông\n\n## Dự báo thời tiết ngày mai 29.7: Hà Nội mưa dông\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 28.7",
+                "score": 0.8156003
+              },
+              {
+                "title": "Dự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to",
+                "url": "https://laodong.vn/du-lich/cong-dong/du-bao-thoi-tiet-hom-nay-297-mua-dong-bao-trum-ca-nuoc-ha-noi-mua-rat-to-1742477.html",
+                "source": "laodong.vn",
+                "summary": "## Vũng Tàu đón 63.000 lượt khách ba ngày nghỉ lễ Giỗ Tổ Hùng Vương\n\n2 quán ăn trong danh sách Michelin ở Hà Nội bị xử phạt\n\n## 2 quán ăn trong danh sách Michelin ở Hà Nội bị xử phạt\n\nTuyên Quang lên tiếng vụ khách Ty mặc bikini đi trên đường\n\n## Tuyên Quang lên tiếng vụ khách Ty mặc bikini đi trên đường\n\nVì sao khách Ty đến Ninh Bình chn lấm tay bùn đi chăn tru, cấy lúa?\n\n## Vì sao khách Ty đến Ninh Bình chn lấm tay bùn đi chăn tru, cấy lúa? [...] CHUYÊN TRANG DU LỊCH - BÁO LAO ĐỘNG\n\nBÁO LAO ĐỘNG \n\nEnglish  -  Korean  -  French  -  Spanish  -  Japanese   -   Chinese   -   Russian\n\nLao Động TV   Công Đoàn   Dn Tộc Tôn Giáo   lao động trẻ   Công Đoàn Việt Nam\n\n### Cộng Đồng\n\n### Phượt\n\n - \n\n### Tour Của Bạn\n\n - \n\n### Du Lịch Tm Linh\n\n# Dự báo thời tiết hôm nay 29.7: Mưa dông bao trùm cả nước, Hà Nội mưa rất to\n\nChí Long   -    Thứ tư, 29/07/2026 04:00 (GMT+7)\n\n.\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 28.7 [...] 27/07/2026 20:31\n\nDự báo thời tiết ngày mai 28.7, Hà Nội có mưa vừa, mưa to và dông, cục bộ có nơi mưa rất to.\n\nBão Dolphin chính thức hình thành, dự báo mạnh lên cấp siêu bão\n\n## Bão Dolphin chính thức hình thành, dự báo mạnh lên cấp siêu bão\n\n27/07/2026 16:37\n\nÁp thấp nhiệt đới trên biển Thái Bình Dương đã chính thức mạnh lên thành bão Dolphin.\n\nDự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 27.7\n\n## Dự báo thời tiết dành cho du khách khám phá Ty Bắc hôm nay 27.7",
+                "score": 0.77650476
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T22:13:45"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T22:14:02",
+      "user": "bài báo khoa học ",
+      "status": "answered",
+      "assistant_text": "Bạn cần tìm bài báo khoa học về chủ đề gì? Vui lòng cung cấp từ khóa hoặc lĩnh vực nghiên cứu cụ thể.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Bạn cần tìm bài báo khoa học về chủ đề gì? Vui lòng cung cấp từ khóa hoặc lĩnh vực nghiên cứu cụ thể.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T22:14:04"
+    },
+    {
+      "turn_index": 4,
+      "started_at": "2026-07-29T22:14:23",
+      "user": "1+1 bằng mấy ",
+      "status": "answered",
+      "assistant_text": "1 + 1 bằng 2.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "1 + 1 bằng 2.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T22:14:25"
+    }
+  ]
+}

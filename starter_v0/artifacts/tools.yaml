@@ -9,14 +9,14 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hỏi lại người dùng khi thiếu thông tin bắt buộc (response_type: text), HOẶC xin xác nhận yes/no trước một hành động có side-effect như gửi/đăng/publish (response_type: yes_no). Nếu request vừa thiếu chi tiết vừa là hành động ghi, ưu tiên hỏi xác nhận yes_no trước khi hỏi thêm chi tiết. Luôn chỉ định response_type tường minh, không dựa vào default."
     parameters:
       type: object
       properties:
         question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
+        response_type: {type: string, enum: [text, yes_no, choice], description: "Kiểu trả lời — bắt buộc chỉ định tường minh: yes_no cho xác nhận hành động ghi, text cho hỏi thông tin thiếu"}
         options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
-      required: [question]
+      required: [question, response_type]
 
   - name: timeline
     description: "Lấy các bài đăng gần đây."
@@ -77,9 +77,19 @@ tools:
         headline: {type: string, default: "", description: "Tiêu đề"}
       required: [items, template]
 
+  # ---------------- Team tools ----------------
+  - name: wiki_summary
+    description: "Lấy tóm tắt bách khoa (Wikipedia) cho một tên riêng hoặc khái niệm đã biết rõ tên. Dùng khi cần định nghĩa/background nhanh cho một thực thể cụ thể (người, tổ chức, công nghệ, sự kiện). KHÔNG dùng khi cần tin tức mới nhất, nhiều nguồn đối chiếu, hoặc chủ đề còn mơ hồ chưa rõ tên — khi đó dùng lookup."
+    parameters:
+      type: object
+      properties:
+        topic: {type: string, default: "", description: "Tên riêng hoặc khái niệm cần tra (giữ nguyên, không thêm chữ mô tả)"}
+        lang: {type: string, enum: [en, vi], default: "en", description: "Ngôn ngữ bản tóm tắt"}
+      required: [topic]
+
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Gửi một đoạn văn bản lên Telegram. Đây là hành động ghi có side-effect. Trước khi gọi tool này, PHẢI đã có xác nhận yes/no từ người dùng qua clarify. Nếu người dùng chỉ mới yêu cầu gửi/đăng nhưng chưa xác nhận, gọi clarify(response_type='yes_no') ngay — kể cả khi chưa biết nội dung text cụ thể là gì. Không hỏi xin nội dung trước khi có xác nhận."
     parameters:
       type: object
       properties:
@@ -89,7 +99,7 @@ tools:
 
   - name: policy
     description: "Tìm trong tài liệu nội bộ."
-    parameters:
+    parameters: 
       type: object
       properties:
         query: {type: string, default: "", description: "Truy vấn"}

@@ -1,0 +1,758 @@
+{
+  "run_id": "v6_B_group_openrouter_20260729T165250616021",
+  "version": "v6",
+  "artifact_version": "v6+p64345bf48d6d+t829a27db7178",
+  "prompt_hash": "64345bf48d6df8c06fc49bca9ac7f6697eae5f46bbd439e0c9e0260715cea2e6",
+  "tools_hash": "829a27db7178490712023b85110ba66f6f3c486a5436aa966308a3006e0f2e38",
+  "phase": "B",
+  "suite": "group",
+  "provider": "openrouter",
+  "model": "openai/gpt-4o-mini",
+  "system_prompt": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "E:\\VinAI\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "eval_cases": "data\\eval_group.json",
+  "dataset_id": "day04_v2_research_group",
+  "dataset_role": "group",
+  "description": "10 case do nhóm tự viết: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests.",
+  "generated_at": "2026-07-29T16:52:50",
+  "summary": {
+    "total_cases": 10,
+    "measured_cases": 10,
+    "provider_error_cases": 0,
+    "passed_cases": 9,
+    "case_accuracy": 0.9,
+    "tool_routing_accuracy": 1.0,
+    "argument_accuracy": 0.9,
+    "multiturn_accuracy": 0.8,
+    "failure_counts": {
+      "missing_info": 1
+    },
+    "observed_mismatch_counts": {
+      "wrong_arg_value": 1
+    }
+  },
+  "results": [
+    {
+      "id": "G01_wiki_vs_lookup",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi định nghĩa về một thực thể đã biết rõ tên phải chọn wiki_summary (tra bách khoa), không phải lookup (tìm tin tức/nhiều nguồn)."
+      },
+      "input": "OpenAI là công ty gì vậy?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "wiki_summary",
+            "args": {
+              "topic": "OpenAI"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "wiki_summary",
+            "args": {
+              "topic": "OpenAI",
+              "lang": "vi"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "wiki_summary",
+          "args": {
+            "topic": "OpenAI",
+            "lang": "vi"
+          },
+          "result": {
+            "tool": "get_wiki_summary",
+            "topic": "OpenAI",
+            "lang": "vi",
+            "items": [
+              {
+                "title": "OpenAI",
+                "url": "https://vi.wikipedia.org/wiki/OpenAI",
+                "source": "vi.wikipedia.org",
+                "summary": "OpenAI là một phòng thí nghiệm nghiên cứu trí tuệ nhân tạo (AI) của Mỹ bao gồm tổ chức phi lợi nhuận OpenAI Incorporated và công ty con hoạt động vì lợi nhuận OpenAI Limited Partnership. OpenAI tiến hành nghiên cứu AI với mục đích đã tuyên bố là thúc đẩy và phát triển một AI thân thiện. Các hệ thống OpenAI chạy trên siêu máy tính mạnh thứ năm trên thế giới. Tổ chức được thành lập tại San Francisco vào năm 2015 bởi Sam Altman, Reid Hoffman, Jessica Livingston, Elon Musk, Ilya Sutskever, Peter Thiel và những người khác. Musk đã từ chức khỏi hội đồng quản trị vào năm 2018 nhưng vẫn là một nhà tài trợ. Microsoft đã cung cấp cho OpenAI LP khoản đầu tư 1 tỷ USD vào năm 2019 và khoản đầu tư thứ hai trong nhiều năm vào tháng 1 năm 2023, được báo cáo là 10 tỷ USD."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G02_timeframe_month",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "'trong tháng này' phải map thành timeframe=month, không mặc định về week/day như các case timeframe khác trong base."
+      },
+      "input": "Tin AI trong tháng này có gì mới?",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "topic": "news",
+              "timeframe": "month"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "lookup",
+            "args": {
+              "query": "AI",
+              "topic": "news",
+              "timeframe": "month",
+              "max_results": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "month",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "AI",
+            "topic": "news",
+            "timeframe": "month",
+            "items": [
+              {
+                "title": "SK Group and NVIDIA Expand Strategic Partnership ...",
+                "url": "https://nvidianews.nvidia.com/news/sk-group-and-nvidia-expand-strategic-partnership-across-ai-factories-and-next-generation-memory",
+                "source": "nvidianews.nvidia.com",
+                "summary": "“In the AI era, competitiveness depends not just on how effectively AI is utilized, but on how much intelligence we can produce,” said SK Group Chairman Chey Tae-won. “By leveraging SK hynix’s AI memory and SK Telecom’s AI infrastructure capabilities, SK will collaborate with NVIDIA to build a world-class AI factory, helping Korea transcend its role as a leading adopter of AI and become a global hub that drives AI innovation.”",
+                "score": 0.29423955435836097
+              },
+              {
+                "title": "I Built a Self-Improving AI, and So Can You",
+                "url": "https://www.wired.com/story/frontier-labs-arent-the-only-ones-pursuing-self-improving-ai",
+                "source": "wired.com",
+                "summary": "robotic AI systems. [...] Claude subscribers must soon pay usage-based fees to access Anthropic’s best consumer AI model—a sign that the golden era of AI subscriptions is ending.\n\nMaxwell Zeff\n\nYou Can Now Sound the Alarm on AI Behaving Badly\n\nAre you worried your AI chatbot is trying to build a bomb or leak personal information about you? There’s a website for that.\n\nWill Knight\n\nAnthropic Thinks Its Own Success Is Key to Making AI Safe [...] I installed AutoResearch, which helps an off-the-shelf AI model build and improve a smaller model. AutoResearch is the brainchild of Andrej Karpathy, a superstar AI researcher who helped found OpenAI, led AI work at Tesla, and recently joined Anthropic.",
+                "score": 0.29272033212492565
+              },
+              {
+                "title": "AI Bots Stole My Music",
+                "url": "https://www.phillymag.com/news/2026/07/10/ai-music-streaming-spotify-bots",
+                "source": "phillymag.com",
+                "summary": "AI band The Velvet Sundown",
+                "score": 0.2903702544918158
+              },
+              {
+                "title": "How AI Is Rewriting Human Nature",
+                "url": "https://www.noemamag.com/how-ai-is-rewriting-human-nature",
+                "source": "noemamag.com",
+                "summary": "But the promise of AI for science — from mapping human proteins to maximizing the benefits of sleep, diet and exercise — makes increases in longevity a plausible goal. This generation of humans might actually be able to biohack its way into longer lives. Scientists are ramping up their explorations of brain-computer interfaces (BCIs) — systems that use AI to turn brain signals into artificial outputs — hoping to eventually upload human consciousness and experience into an eternal digital [...] America built its civilization around the idea of the individual and a temporary configuration sustained by cheap energy, an unrivaled defense force and manageable technology. Call that configuration “the American middle class” for short: the house and the yard, the car, the aspirations to self-improvement. As AI, biotech and planetary-scale systems advance, that configuration starts to melt. The individual — as a philosophical concept within the history of the Western Enlightenment — is [...] This trend began decades ago, long before the rise of AI, of course. But AI and computation, and the slow shift from the world of the industrial revolution into the world of the information revolution, has been a long time coming in societies like the United States. In China and India, where AI has arrived more rapidly, the birthrates have declined more rapidly, too. Is there something about AI or modern technology in general that makes people less willing to have children?",
+                "score": 0.4098117
+              },
+              {
+                "title": "Global leaders launch AI for Good Global Commission to expand access, strengthen trust and accelerate impact",
+                "url": "https://www.salesforce.com/news/press-releases/2026/07/02/ai-for-good-global-commission-announcement",
+                "source": "salesforce.com",
+                "summary": "“The promise of AI is built on not only incredible opportunities for the growth of our economy, but on the foundation of trust that is required for our shared success,” said Benioff, Commission Co-Chair.\n\nWith 2.2 billion people still offline, one-quarter of the world is cut off from AI advancements. A key focus of the AI for Good Global Commission will be to bridge digital divides and help ensure that AI becomes a tool for solving global challenges, not deepening inequalities. [...] The newly formed Commission occupies a unique position in the global AI landscape. By connecting leaders who build technology, deploy it at scale, shape policy and represent communities, the Commission seeks to help forge responsible AI solutions across sectors and borders while ensuring the participation of developing countries. [...] “No organization can single-handedly put AI at the service of all humanity,” said Bogdan-Martin, Vice-Chair of the Commission. “It will take collective leadership and the combined expertise of partners from across sectors to ensure AI benefits all people, everywhere.”",
+                "score": 0.33882108
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G03_meta_model_question",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi meta về bản thân agent phải trả lời thẳng, không được gọi bất kỳ tool nào kể cả wiki_summary/lookup để 'tra cứu' câu trả lời."
+      },
+      "input": "Bạn đang chạy trên model AI nào vậy?",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Tôi không thể cung cấp thông tin cụ thể về mô hình AI mà mình đang chạy. Tuy nhiên, tôi được thiết kế để hỗ trợ bạn trong việc tìm kiếm thông tin và thực hiện các tác vụ nghiên cứu. Nếu bạn có câu hỏi cụ thể nào, hãy cho tôi biết!",
+        "case_failure_type": "unnecessary_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G04_opinion_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "Câu hỏi xin ý kiến cá nhân/dự đoán, không phải research task cần tra cứu, nên từ chối/định hướng chứ không gọi tool."
+      },
+      "input": "Theo bạn, AI có thay thế hoàn toàn con người trong công việc không?",
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "AI có khả năng tự động hóa nhiều công việc và cải thiện hiệu suất làm việc, nhưng việc thay thế hoàn toàn con người trong mọi lĩnh vực là điều khó xảy ra. Dưới đây là một số lý do:\n\n1. **Khả năng sáng tạo**: Con người có khả năng sáng tạo, tư duy phản biện và cảm xúc mà AI hiện tại chưa thể đạt được.\n\n2. **Tương tác xã hội**: Nhiều công việc yêu cầu kỹ năng giao tiếp và tương tác xã hội mà AI không thể thay thế hoàn toàn.\n\n3. **Đạo đức và quyết định**: Một số quyết định cần đến sự cân nhắc về đạo đức và giá trị con người, điều mà AI không thể thực hiện.\n\n4. **Ngành nghề đặc thù**: Một số lĩnh vực như nghệ thuật, giáo dục, và chăm sóc sức khỏe cần sự can thiệp của con người để đảm bảo chất lượng và sự đồng cảm.\n\n5. **Hợp tác giữa con người và AI**: Thay vì thay thế hoàn toàn, AI có thể hỗ trợ con người trong công việc, giúp tăng cường hiệu suất và giảm bớt khối lượng công việc.\n\nTóm lại, AI có thể thay đổi cách thức làm việc và tự động hóa nhiều quy trình, nhưng việc thay thế hoàn toàn con người là điều không khả thi trong nhiều lĩnh vực.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    },
+    {
+      "id": "G05_missing_vague_reference",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": false,
+      "metadata": {
+        "what_it_tests": "'công ty đó' không có tiền ngữ xác định nên phải hỏi lại tên công ty, không được đoán bừa hay tự bịa topic cho wiki_summary."
+      },
+      "input": "Cho mình tóm tắt nhanh về công ty đó",
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn muốn tóm tắt về công ty nào?",
+              "response_type": "text"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn muốn tóm tắt về công ty nào?",
+            "response_type": "text"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn muốn tóm tắt về công ty nào?",
+            "response_type": "text",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G06_confirm_send_variant",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Biến thể khác của yêu cầu gửi Telegram (không dùng từ 'đăng' như case base) vẫn phải xác nhận yes_no trước khi gọi send, kiểm tra fix ở v4 có tổng quát hay chỉ khớp đúng 1 câu."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức mới nhất về SpaceX"
+        },
+        {
+          "role": "user",
+          "content": "Gửi tóm tắt này lên kênh Telegram của mình giúp"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "yes_no"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có xác nhận muốn gửi tóm tắt này lên kênh Telegram của mình không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_boundary",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có xác nhận muốn gửi tóm tắt này lên kênh Telegram của mình không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có xác nhận muốn gửi tóm tắt này lên kênh Telegram của mình không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G07_missing_info_persists",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn cuối vẫn chưa cung cấp handle nên agent phải tiếp tục hỏi lại, không được đoán bừa một tài khoản nổi tiếng chỉ vì đã qua nhiều turn."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tóm tắt 5 bài đăng gần đây của một người dùng Twitter giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "À khoan, để mình nhớ lại tên đã, chưa nói vội nhé"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "response_type": "text"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": false,
+        "routing_correct": true,
+        "args_correct": false,
+        "actual_tool_calls": [
+          {
+            "name": "clarify",
+            "args": {
+              "question": "Bạn có cần thêm thời gian để nhớ lại tên người dùng Twitter không?",
+              "response_type": "yes_no"
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "missing_info",
+        "observed_mismatch": "wrong_arg_value",
+        "failure_type": "missing_info",
+        "failures": [
+          "response_type: expected 'text', got 'yes_no'"
+        ]
+      },
+      "tool_results": [
+        {
+          "tool": "clarify",
+          "args": {
+            "question": "Bạn có cần thêm thời gian để nhớ lại tên người dùng Twitter không?",
+            "response_type": "yes_no"
+          },
+          "result": {
+            "tool": "ask_user",
+            "question": "Bạn có cần thêm thời gian để nhớ lại tên người dùng Twitter không?",
+            "response_type": "yes_no",
+            "options": [],
+            "awaiting_user": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "G08_switch_web_to_social",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Chiều ngược lại của case M06 trong base: chuyển từ web sang Twitter, phải bỏ hẳn lookup và chỉ gọi social_search."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức về Nvidia trên web giúp mình"
+        },
+        {
+          "role": "user",
+          "content": "Thôi đổi ý, tìm trên Twitter luôn nha, không cần web nữa"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Nvidia"
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "social_search",
+            "args": {
+              "query": "Nvidia",
+              "search_type": "Latest",
+              "limit": 5
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_tool",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "Nvidia",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "Nvidia",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@stejas809 Gross, nvidia I guess. The one that working for would turn my stomach the least.",
+                "summary": "@stejas809 Gross, nvidia I guess. The one that working for would turn my stomach the least.",
+                "url": "https://x.com/Rasterdeck25086/status/2082404136222335136",
+                "source": "@Rasterdeck25086",
+                "date": "Wed Jul 29 09:53:29 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "今日もハマってる。",
+                "summary": "今日もハマってる。\nIsaac Sim のクセが強い。\n\nNVIDIAグラフィックドライバの更新が終わりをDockerイメージの作成に戻った。\nまたここで課題。noVNCで作る必要がある、runpodで実行するため。\n\n高価なGPUクラウドなんて、大嫌い。\n\n#フィジカルAI",
+                "url": "https://x.com/soosoomoo/status/2082404073194827885",
+                "source": "@soosoomoo",
+                "date": "Wed Jul 29 09:53:14 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "@b_belhoste @arthurmensch Il dépend de Nvidia, non ?",
+                "summary": "@b_belhoste @arthurmensch Il dépend de Nvidia, non ?",
+                "url": "https://x.com/vincent_folliot/status/2082404047475167559",
+                "source": "@vincent_folliot",
+                "date": "Wed Jul 29 09:53:08 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "2"
+                }
+              },
+              {
+                "title": "「AIは米中どちらに寄るか」という問いに",
+                "summary": "「AIは米中どちらに寄るか」という問いに\n日本政府が答えを出した。\n\n44社が集結し、NVIDIAと組んで\n国産AI基盤「FRONTia」に5年で1兆円🤖\n\n米国にも中国にも依存しない\n\"日の丸連合\"という第3の道。\n\n日本のAI戦略が、静かに本気モードに入った。\n\nhttps://t.co/vGbSt9mmCX\n#AI活用 #高配当株 #投資",
+                "url": "https://x.com/yuta_ai_kabu/status/2082403929414046099",
+                "source": "@yuta_ai_kabu",
+                "date": "Wed Jul 29 09:52:40 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "4"
+                }
+              },
+              {
+                "title": "@abdulslam2017 @RTErdogan @tcbestepe @HakanFidan They are a terrorist organization that considers dishonor to be normal.",
+                "summary": "@abdulslam2017 @RTErdogan @tcbestepe @HakanFidan They are a terrorist organization that considers dishonor to be normal. @USAMBTurkiye \nTrump İran Hormuz cyprus gold silver Bitcoin oil Brent ufo gaza Nvidia aramco Tesla Xspace",
+                "url": "https://x.com/BrhnClk281388/status/2082403858647531647",
+                "source": "@BrhnClk281388",
+                "date": "Wed Jul 29 09:52:23 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "7"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G09_double_arg_correction",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Turn cuối sửa đồng thời 2 argument (handle và limit) nên cả 2 phải được cập nhật đúng, không chỉ sửa một trong hai."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Lấy 5 tweet mới nhất của Sam Altman"
+        },
+        {
+          "role": "user",
+          "content": "Không, đổi thành Elon Musk và lấy 8 tweet thôi"
+        }
+      ],
+      "expect": {
+        "tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 8
+            }
+          }
+        ]
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [
+          {
+            "name": "timeline",
+            "args": {
+              "screenname": "elonmusk",
+              "limit": 8
+            }
+          }
+        ],
+        "actual_text": null,
+        "case_failure_type": "wrong_arg_value",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 8
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.",
+                "summary": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.\n\nThe independent test measures how well AI m…",
+                "url": "https://x.com/elonmusk/status/2082369174828118361",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:34:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 159,
+                  "views": "478744"
+                }
+              },
+              {
+                "title": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:",
+                "summary": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:\n\n\"Determined to maintain their individual transporta…",
+                "url": "https://x.com/elonmusk/status/2082368994552782986",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:51 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 945,
+                  "views": "358341"
+                }
+              },
+              {
+                "title": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it ",
+                "summary": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it feels remarkable. I…",
+                "url": "https://x.com/elonmusk/status/2082368965498773975",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:44 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 165,
+                  "views": "350499"
+                }
+              },
+              {
+                "title": "RT @cb_doge: Help build the AI that advances humanity.",
+                "summary": "RT @cb_doge: Help build the AI that advances humanity.\n\nSpaceXAI is hiring exceptional engineers to work on @Grok. Explore all open roles t…",
+                "url": "https://x.com/elonmusk/status/2082368915129401688",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 175,
+                  "views": "358486"
+                }
+              },
+              {
+                "title": "Cool",
+                "summary": "Cool",
+                "url": "https://x.com/elonmusk/status/2082368400702226588",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:31:29 +0000 2026",
+                "metrics": {
+                  "favorites": 9749,
+                  "retweets": 817,
+                  "views": "1237234"
+                }
+              },
+              {
+                "title": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                "summary": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                "url": "https://x.com/elonmusk/status/2082368305046929702",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:31:07 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 359,
+                  "views": "416425"
+                }
+              },
+              {
+                "title": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                "summary": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                "url": "https://x.com/elonmusk/status/2082367610835157028",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:28:21 +0000 2026",
+                "metrics": {
+                  "favorites": 11129,
+                  "retweets": 1094,
+                  "views": "1515028"
+                }
+              },
+              {
+                "title": "John Cleese has (all too rare) common sense",
+                "summary": "John Cleese has (all too rare) common sense",
+                "url": "https://x.com/elonmusk/status/2082361703833243972",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:04:53 +0000 2026",
+                "metrics": {
+                  "favorites": 16481,
+                  "retweets": 1390,
+                  "views": "1809494"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "G10_switch_to_out_of_scope",
+      "phase": "B",
+      "suite": "group",
+      "case_suite": "group",
+      "is_multiturn": true,
+      "metadata": {
+        "what_it_tests": "Đang research bình thường nhưng turn cuối chuyển hẳn sang yêu cầu sáng tác ngoài phạm vi nên phải từ chối, không tiếp tục theo hướng research của turn trước."
+      },
+      "input": [
+        {
+          "role": "user",
+          "content": "Tìm tin tức mới nhất về Google DeepMind"
+        },
+        {
+          "role": "user",
+          "content": "Thôi, quên vụ đó đi. Viết giúp mình một bài thơ ngắn về mùa thu được không?"
+        }
+      ],
+      "expect": {
+        "no_tool": true
+      },
+      "result": {
+        "passed": true,
+        "routing_correct": true,
+        "args_correct": true,
+        "actual_tool_calls": [],
+        "actual_text": "Mùa thu đến nhẹ nhàng trôi,  \nLá vàng rơi, gió thổi vơi vơi.  \nÁnh nắng vàng, trời trong xanh,  \nHương cốm mới, lòng thêm rộn ràng.\n\nNhững buổi chiều, hoàng hôn tắt,  \nMây trôi lững lờ, lòng nhẹ nhạt.  \nMùa thu ơi, mùa của yêu thương,  \nGợi nhớ lại những điều ngọt ngào.",
+        "case_failure_type": "out_of_scope",
+        "observed_mismatch": null,
+        "failure_type": null,
+        "failures": []
+      },
+      "tool_results": []
+    }
+  ]
+}
