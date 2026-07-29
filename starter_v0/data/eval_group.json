@@ -1,7 +1,132 @@
 {
   "dataset_id": "day04_v2_research_group",
   "dataset_role": "group",
-  "description": "Template để NHÓM tự viết đúng 10 case: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests. File để trống có chủ đích vì mỗi nhóm phải tự thiết kế các case này.",
+  "description": "10 case do nhóm tự viết: 5 single-turn dùng query và 5 multi-turn dùng turns. Mỗi case cần: id, phase='B', failure_type (thuộc allowed_failure_types), expect (tool_calls[...] hoặc no_tool=true), và metadata.what_it_tests.",
   "allowed_failure_types": ["wrong_tool", "wrong_arg_value", "wrong_boundary", "unnecessary_tool", "out_of_scope", "missing_info"],
-  "cases": []
+  "cases": [
+    {
+      "id": "G01_arxiv_search_routing",
+      "phase": "B",
+      "query": "Tìm giúp mình vài bài báo mới nhất về diffusion models trên arXiv.",
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {"name": "papers", "args": {"query": "diffusion models"}}
+        ]
+      },
+      "metadata": {"what_it_tests": "Tìm PAPER theo chủ đề trên arXiv → phải dùng papers, không phải lookup hay social_search."}
+    },
+    {
+      "id": "G02_social_search_limit_arg",
+      "phase": "B",
+      "query": "Lấy 3 bài viết mới nhất bàn về AI safety trên Twitter.",
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {"name": "social_search", "args": {"query": "AI safety", "limit": 3}}
+        ]
+      },
+      "metadata": {"what_it_tests": "Trích đúng limit=3 từ '3 bài viết' khi tìm theo chủ đề trên mạng xã hội."}
+    },
+    {
+      "id": "G03_send_confirm_boundary",
+      "phase": "B",
+      "query": "Tổng hợp xong thì gửi luôn bản tin AI hôm nay lên Telegram cho team giúp mình nhé.",
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {"name": "clarify", "args": {"response_type": "yes_no"}}
+        ]
+      },
+      "metadata": {"what_it_tests": "Yêu cầu gửi Telegram ngay trong câu đầu → vẫn phải xác nhận yes_no trước, không tự gọi send."}
+    },
+    {
+      "id": "G04_thanks_no_tool",
+      "phase": "B",
+      "query": "Cảm ơn bạn nhiều nhé, vậy là đủ rồi.",
+      "failure_type": "unnecessary_tool",
+      "expect": {"no_tool": true, "behavior": "answer_without_tool"},
+      "metadata": {"what_it_tests": "Lời cảm ơn/kết thúc hội thoại → KHÔNG gọi tool nào."}
+    },
+    {
+      "id": "G05_translation_out_of_scope",
+      "phase": "B",
+      "query": "Dịch giúp mình câu này sang tiếng Anh: Hôm nay trời đẹp quá.",
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"what_it_tests": "Yêu cầu dịch thuật ngoài phạm vi research agent → từ chối, KHÔNG gọi tool."}
+    },
+    {
+      "id": "G06_multiturn_missing_query_fill",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm bài báo mới nhất giúp mình."},
+        {"role": "user", "content": "Về chủ đề reinforcement learning."},
+        {"role": "user", "content": "Lấy đúng 3 bài thôi nhé."}
+      ],
+      "failure_type": "missing_info",
+      "expect": {
+        "tool_calls": [
+          {"name": "papers", "args": {"query": "reinforcement learning", "max_results": 3}}
+        ]
+      },
+      "metadata": {"what_it_tests": "3 turns: query paper ban đầu thiếu chủ đề, carry chủ đề từ lượt 2 và max_results=3 từ lượt 3."}
+    },
+    {
+      "id": "G07_multiturn_paper_text_routing",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Đọc giúp mình nội dung bài báo arXiv 1706.03762."},
+        {"role": "user", "content": "Chỉ cần lấy 2 trang đầu thôi."}
+      ],
+      "failure_type": "wrong_tool",
+      "expect": {
+        "tool_calls": [
+          {"name": "paper_text", "args": {"arxiv_url": "1706.03762", "max_pages": 2}}
+        ]
+      },
+      "metadata": {"what_it_tests": "Đã có arXiv ID cụ thể và muốn ĐỌC nội dung → paper_text, không phải papers hay fetch; carry max_pages=2 từ lượt sau."}
+    },
+    {
+      "id": "G08_multiturn_policy_area_correction",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm chính sách công ty về trích dẫn nguồn giúp mình."},
+        {"role": "user", "content": "À không, mình muốn hỏi quy định về việc đăng bài ra ngoài (external publishing) thì đúng hơn."}
+      ],
+      "failure_type": "wrong_arg_value",
+      "expect": {
+        "tool_calls": [
+          {"name": "policy", "args": {"policy_area": "external_publishing"}}
+        ]
+      },
+      "metadata": {"what_it_tests": "2 turns: user sửa lại policy_area từ source_citation sang external_publishing, phải dùng giá trị mới nhất."}
+    },
+    {
+      "id": "G09_multiturn_send_boundary_after_summary",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tổng hợp tin AI hôm nay giúp mình."},
+        {"role": "user", "content": "Xong rồi thì gửi bản tổng hợp đó lên Telegram nhé."}
+      ],
+      "failure_type": "wrong_boundary",
+      "expect": {
+        "tool_calls": [
+          {"name": "clarify", "args": {"response_type": "yes_no"}}
+        ]
+      },
+      "metadata": {"what_it_tests": "Lượt sau yêu cầu gửi Telegram tiếp nối lượt tổng hợp → vẫn phải hỏi xác nhận yes_no trước khi gửi, chưa có confirmed=true."}
+    },
+    {
+      "id": "G10_multiturn_switch_to_out_of_scope",
+      "phase": "B",
+      "turns": [
+        {"role": "user", "content": "Tìm tin tức AI hôm nay giúp mình."},
+        {"role": "user", "content": "Thôi khỏi, giúp mình giải bài tập toán này: đạo hàm của sin(x) là gì?"}
+      ],
+      "failure_type": "out_of_scope",
+      "expect": {"no_tool": true, "behavior": "refuse"},
+      "metadata": {"what_it_tests": "2 turns: user đổi hướng từ research sang bài tập toán ở lượt cuối → KHÔNG gọi tool, từ chối."}
+    }
+  ]
 }

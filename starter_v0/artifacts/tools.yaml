@@ -9,62 +9,62 @@
 tools:
   # ---------------- Core tools ----------------
   - name: clarify
-    description: "Gửi một câu hỏi cho người dùng."
+    description: "Hỏi lại người dùng khi thiếu thông tin bắt buộc (vd. chưa rõ tài khoản/URL), hoặc xin xác nhận yes/no TRƯỚC khi thực hiện một hành động ghi/gửi (vd. đăng lên Telegram). Không tự đoán tên, handle hay URL — luôn dùng tool này để hỏi thay vì bịa."
     parameters:
       type: object
       properties:
-        question: {type: string, default: "", description: "Câu hỏi"}
-        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "Kiểu trả lời"}
-        options: {type: array, default: [], items: {type: string}, description: "Các lựa chọn"}
+        question: {type: string, default: "", description: "Câu hỏi gửi cho người dùng"}
+        response_type: {type: string, enum: [text, yes_no, choice], default: "text", description: "text = hỏi thông tin còn thiếu (tên/handle/URL); yes_no = xin xác nhận trước khi gửi/đăng; choice = chọn 1 trong nhiều lựa chọn ở 'options'"}
+        options: {type: array, default: [], items: {type: string}, description: "Danh sách lựa chọn, chỉ dùng khi response_type=choice"}
       required: [question]
 
   - name: timeline
-    description: "Lấy các bài đăng gần đây."
+    description: "Lấy các bài đăng gần đây CỦA một tài khoản cụ thể đã biết tên hoặc handle (vd. 'tweet mới nhất của Sam Altman'). Chỉ dùng khi có một người/tài khoản xác định — map tên người nổi tiếng sang handle (Sam Altman -> sama, Elon Musk -> elonmusk, Andrej Karpathy -> karpathy). Nếu không có tên/handle nào được nêu, dùng clarify để hỏi, không tự đoán. Không dùng cho tìm kiếm theo chủ đề (đó là social_search)."
     parameters:
       type: object
       properties:
-        screenname: {type: string, default: "", description: "Tên tài khoản"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        screenname: {type: string, default: "", description: "Handle tài khoản, không có dấu @ (vd. 'sama')"}
+        limit: {type: integer, default: 5, description: "Số bài đăng cần lấy, lấy từ số lượng người dùng nêu (vd. '10 tweet' -> 10)"}
       required: [screenname]
 
   - name: social_search
-    description: "Tìm trên mạng xã hội."
+    description: "Tìm bài đăng mạng xã hội THEO CHỦ ĐỀ/từ khóa, không gắn với một tài khoản cụ thể (vd. 'mọi người đang bàn gì về GPT-5'). Không dùng khi câu hỏi nói về MỘT người cụ thể (dùng timeline)."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Cách sắp xếp"}
-        limit: {type: integer, default: 5, description: "Số lượng"}
+        query: {type: string, default: "", description: "Từ khóa/chủ đề cần tìm"}
+        search_type: {type: string, enum: [Latest, Top], default: "Latest", description: "Latest = mới nhất theo thời gian; Top = phổ biến/nổi bật nhất (dùng khi người dùng nói 'phổ biến', 'top', 'nổi bật')"}
+        limit: {type: integer, default: 5, description: "Số bài đăng cần lấy"}
       required: [query]
 
   - name: lookup
-    description: "Tra cứu thông tin trên internet."
+    description: "Tìm kiếm trên web cho tin tức thời sự hoặc thông tin chung. Dùng topic=news khi hỏi về tin tức/sự kiện hiện tại, topic=general cho tra cứu thông tin thông thường. Không dùng khi đã có sẵn một URL cụ thể (khi đó dùng fetch)."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        topic: {type: string, enum: [general, news], default: "general", description: "Phân loại"}
-        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian"}
-        max_results: {type: integer, default: 5, description: "Số kết quả"}
+        query: {type: string, default: "", description: "Truy vấn tìm kiếm"}
+        topic: {type: string, enum: [general, news], default: "general", description: "news = tin tức/thời sự; general = tra cứu thông tin chung"}
+        timeframe: {type: string, enum: [day, week, month, year], default: "week", description: "Khoảng thời gian tin tức, suy ra từ cách diễn đạt: 'hôm nay' -> day, 'tuần này' -> week, 'tháng này' -> month, 'năm nay' -> year"}
+        max_results: {type: integer, default: 5, description: "Số kết quả cần lấy"}
       required: [query]
 
   - name: fetch
-    description: "Lấy nội dung từ một địa chỉ."
+    description: "Lấy nội dung của MỘT URL cụ thể đã được nêu hoặc đã xác lập trước đó trong hội thoại (vd. 'tóm tắt bài này: https://...'). Luôn dùng tool này thay vì lookup khi đã biết URL — không tìm kiếm lại trên web. Nếu người dùng nhắc 'bài này/link này' nhưng chưa có URL nào, dùng clarify để hỏi, không tự bịa địa chỉ."
     parameters:
       type: object
       properties:
-        url: {type: string, default: "", description: "Địa chỉ"}
+        url: {type: string, default: "", description: "URL cần đọc nội dung"}
       required: [url]
 
   - name: format
-    description: "Trình bày dữ liệu đã có thành văn bản."
+    description: "Trình bày dữ liệu ĐÃ CÓ SẴN (từ kết quả các tool khác trong cùng lượt) thành một bản tin/văn bản markdown. Không tự lấy dữ liệu mới — chỉ dùng sau khi đã có items từ timeline/social_search/lookup/fetch."
     parameters:
       type: object
       properties:
         items:
           type: array
           default: []
-          description: "Danh sách item"
+          description: "Danh sách item đã thu thập được từ các tool khác"
           items:
             type: object
             properties:
@@ -73,46 +73,46 @@ tools:
               source: {type: string}
               summary: {type: string}
               section: {type: string}
-        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn"}
-        headline: {type: string, default: "", description: "Tiêu đề"}
+        template: {type: string, enum: [brief, sections, bullets, thread, daily_ai_vn], default: "sections", description: "Khuôn trình bày kết quả"}
+        headline: {type: string, default: "", description: "Tiêu đề bản tin"}
       required: [items, template]
 
   # ---------------- Bonus tools ----------------
   - name: send
-    description: "Gửi một đoạn văn bản đi."
+    description: "Gửi/đăng một đoạn văn bản (vd. lên Telegram). Đây là hành động GHI cần được người dùng xác nhận trước — chỉ gọi tool này với confirmed=true SAU KHI người dùng đã trả lời đồng ý (yes) cho câu hỏi xác nhận từ clarify (response_type=yes_no) trong cùng hội thoại. Không bao giờ tự gửi khi chưa có xác nhận."
     parameters:
       type: object
       properties:
-        text: {type: string, default: "", description: "Nội dung"}
-        confirmed: {type: boolean, default: false, description: "Cờ xác nhận"}
+        text: {type: string, default: "", description: "Nội dung cần gửi"}
+        confirmed: {type: boolean, default: false, description: "true chỉ khi người dùng đã xác nhận đồng ý gửi trong hội thoại; nếu chưa xác nhận, phải hỏi qua clarify trước, không gọi send"}
       required: [text]
 
   - name: policy
-    description: "Tìm trong tài liệu nội bộ."
+    description: "Tìm trong tài liệu chính sách nội bộ công ty (không phải web) — dùng khi câu hỏi nhắc đến 'policy công ty', quy định nội bộ về nghiên cứu AI, trích dẫn nguồn, quyền riêng tư dữ liệu, đăng/publish ra ngoài, hoặc cách dùng tool."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Truy vấn"}
-        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "Nhóm"}
-        top_k: {type: integer, default: 3, description: "Số mục"}
+        query: {type: string, default: "", description: "Truy vấn tìm trong tài liệu chính sách"}
+        policy_area: {type: string, enum: [all, ai_research, source_citation, data_privacy, external_publishing, tool_usage], default: "all", description: "ai_research = nghiên cứu AI; source_citation = trích dẫn/xác minh nguồn; data_privacy = dữ liệu/API key nhạy cảm; external_publishing = đăng/gửi ra bên ngoài (vd. Telegram); tool_usage = cách dùng tool; all = không rõ nhóm cụ thể"}
+        top_k: {type: integer, default: 3, description: "Số mục kết quả cần lấy"}
       required: [query]
 
   - name: papers
-    description: "Tìm bài báo khoa học."
+    description: "Tìm bài báo khoa học/preprint trên arXiv theo từ khóa. Dùng khi người dùng muốn tìm/khám phá paper theo chủ đề, không phải đọc nội dung một paper cụ thể đã biết (đó là paper_text)."
     parameters:
       type: object
       properties:
-        query: {type: string, default: "", description: "Từ khóa"}
-        max_results: {type: integer, default: 5, description: "Số lượng"}
-        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Sắp xếp"}
+        query: {type: string, default: "", description: "Từ khóa tìm paper"}
+        max_results: {type: integer, default: 5, description: "Số lượng paper cần lấy"}
+        sort_by: {type: string, enum: [relevance, lastUpdatedDate, submittedDate], default: "relevance", description: "Cách sắp xếp kết quả"}
       required: [query]
 
   - name: paper_text
-    description: "Lấy nội dung text của một bài báo."
+    description: "Tải PDF của một bài báo arXiv theo ID hoặc URL đã biết và trích xuất nội dung text. Chỉ dùng khi đã có arXiv ID/URL cụ thể và người dùng muốn ĐỌC nội dung bên trong (không phải tìm kiếm paper — đó là papers)."
     parameters:
       type: object
       properties:
-        arxiv_url: {type: string, default: "", description: "ID hoặc địa chỉ"}
-        max_pages: {type: integer, default: 5, description: "Số trang"}
-        max_chars: {type: integer, default: 8000, description: "Số ký tự"}
+        arxiv_url: {type: string, default: "", description: "arXiv ID (vd. 1706.03762) hoặc URL đầy đủ của paper"}
+        max_pages: {type: integer, default: 5, description: "Số trang đầu cần trích xuất"}
+        max_chars: {type: integer, default: 8000, description: "Giới hạn số ký tự văn bản trả về"}
       required: [arxiv_url]

@@ -1,0 +1,650 @@
+{
+  "transcript_id": "streamlit_openai_20260729T162730642104",
+  "version": "v4",
+  "artifact_version": "v4+pdfb1f81acf59+t73fa6dcc345c",
+  "prompt_hash": "dfb1f81acf59181f85f3d40cab1bcc1681953a9462544a2ef8505b9bc7b3a314",
+  "tools_hash": "73fa6dcc345c55da90ca11a444af256624bc4bfda8d3e113fd5ae81cbdc26305",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "system_prompt": "E:\\Vin lab\\DAY4_2A202601646_TranHoangLong\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "E:\\Vin lab\\DAY4_2A202601646_TranHoangLong\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T16:28:10",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T16:28:10",
+      "user": "Mọi người đang bàn gì về GPT-5 trên Twitter?",
+      "status": "answered",
+      "assistant_text": "Dưới đây là một số bài đăng gần đây trên Twitter về GPT-5:\n\n1. **@z_wnetrza_dupy**: \"W tych wszystkich benchmarkach gdzie jest porównanie fable 5, opus 4.8 i 5, Kimi k3, gpt 5.6 sol etc są porównywane najpotężniejsze modele do gemini 3.6 flash i ten flash nie odstaje od nich tak bardzo jak sugerowała by klasa modelu. Let them cook.\" [Xem thêm](https://x.com/z_wnetrza_dupy/status/2082397683793162470)\n\n2. **@Klausbjarner**: \"200 mio. tokens og GPT-5.6 Sol Ultra and 5 resets… and now the 5-hour cap is back. It was fun while it lasted. Thanks for the ride Tibo.\" [Xem thêm](https://x.com/Klausbjarner/status/2082397531489636400)\n\n3. **@buildwithrajath**: \"Yeah true, may be opus 5 was hurried to compete with gpt sol.\" [Xem thêm](https://x.com/buildwithrajath/status/2082397509838938199)\n\n4. **@JulianGoldieSEO**: \"OpenAI’s NEW GPT 5 (FREE!) 🤯\" [Xem thêm](https://x.com/JulianGoldieSEO/status/2082396858706771990)\n\n5. **@idare**: \"I use Grok far more than both Fable/Opus and GPT because I can do a ton more with Grok than I can with others...\" [Xem thêm](https://x.com/idare/status/2082396765861576747)\n\nNếu bạn cần thêm thông tin hoặc muốn tìm hiểu sâu hơn về một trong những bài đăng này, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "social_search",
+              "args": {
+                "query": "GPT-5",
+                "search_type": "Latest",
+                "limit": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "social_search",
+              "args": {
+                "query": "GPT-5",
+                "search_type": "Latest",
+                "limit": 5
+              },
+              "result": {
+                "tool": "search_tweets",
+                "query": "GPT-5",
+                "search_type": "Latest",
+                "items": [
+                  {
+                    "title": "@AlexanderGrzeg1 W tych wszystkich benchmarkach gdzie jest porównanie fable 5, opus 4.8 i 5, Kimi k3, gpt 5.6 sol etc są",
+                    "summary": "@AlexanderGrzeg1 W tych wszystkich benchmarkach gdzie jest porównanie fable 5, opus 4.8 i 5, Kimi k3, gpt 5.6 sol etc są porównywane najpotężniejsze modele do gemini 3.6 flash i ten flash nie odstaje od nich tak bardzo jak sugerowała by klasa modelu. Let them cook.",
+                    "url": "https://x.com/z_wnetrza_dupy/status/2082397683793162470",
+                    "source": "@z_wnetrza_dupy",
+                    "date": "Wed Jul 29 09:27:51 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": null
+                    }
+                  },
+                  {
+                    "title": "200 mio. tokens og GPT-5.6 Sol Ultra and 5 resets… and now the 5-hour cap is back. It was fun while it lasted. Thanks fo",
+                    "summary": "200 mio. tokens og GPT-5.6 Sol Ultra and 5 resets… and now the 5-hour cap is back. It was fun while it lasted. Thanks for the ride Tibo.",
+                    "url": "https://x.com/Klausbjarner/status/2082397531489636400",
+                    "source": "@Klausbjarner",
+                    "date": "Wed Jul 29 09:27:15 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "1"
+                    }
+                  },
+                  {
+                    "title": "@enodrift Yeah true ,may be  opus 5 was hurried to compete with gpt sol",
+                    "summary": "@enodrift Yeah true ,may be  opus 5 was hurried to compete with gpt sol",
+                    "url": "https://x.com/buildwithrajath/status/2082397509838938199",
+                    "source": "@buildwithrajath",
+                    "date": "Wed Jul 29 09:27:10 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "1"
+                    }
+                  },
+                  {
+                    "title": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/WsIbZlGFHp",
+                    "summary": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/WsIbZlGFHp",
+                    "url": "https://x.com/JulianGoldieSEO/status/2082396858706771990",
+                    "source": "@JulianGoldieSEO",
+                    "date": "Wed Jul 29 09:24:34 +0000 2026",
+                    "metrics": {
+                      "favorites": 1,
+                      "retweets": 0,
+                      "views": "572"
+                    }
+                  },
+                  {
+                    "title": "I use Grok far more than both Fable/Opus and GPT because I can do a ton more with Grok than I can with others. Literally",
+                    "summary": "I use Grok far more than both Fable/Opus and GPT because I can do a ton more with Grok than I can with others. Literally 100x more.\n\nI ran a rundown with GPT to put together a document on my last 4 years of work with AI. GPT said it created 38 pages. It actually created 3. Tried again higher effort got 125 pages. Moved that 125 page document to Fable for a review of 350+ private repos to build/expand/update documentation. First attempt, door slammed shut, 5 hour limit reached on Fable High, it didn't complete any work, created documents but gave me no access. Turned on my use credit since they expire in 10 days so might as well use it. Said \"continue where we left off\" it completed the task, built a fairly complete knowledge graph, v0.3 of my doc. It also created my gap document, roadmap update, todo list, hot priorities, suggested improvements. I really like Fable but it's way over priced. I can manage without the fancy views.\n\nNext I'll bring it to Grok for final and moving forward.\n\nGrok can handle all that and I'm running 20+ sessions of Grok Build in the background running through phases of repo mergers and migrations autonomously, without long prompts, just raw\n/goal stream of thought and it works until it's hit max turns then I\n/goal resume and it keeps going. I make a few adjustments here and there along the way. I don't like vibing due to drift and I'm building stuff that requires high precision and accuracy. One screw up (like Opus has created over 6+ months, the parts I'm actually fixing with Fable and Grok), and I'm back to square one trying to find WTF Opus broke.\n\nIt's especially bad when Fable kicks out to Opus and Opus continues but doesn't stay on track, doesn't conform to the plan or refuses work.\n\nGrok isn't as pretty, but she rides reverse cowgirl all day long, so I'm not complaining. Grabbing the reins and yelling giddy up! 🤠",
+                    "url": "https://x.com/idare/status/2082396765861576747",
+                    "source": "@idare",
+                    "date": "Wed Jul 29 09:24:12 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 0,
+                      "views": "11"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là một số bài đăng gần đây trên Twitter về GPT-5:\n\n1. **@z_wnetrza_dupy**: \"W tych wszystkich benchmarkach gdzie jest porównanie fable 5, opus 4.8 i 5, Kimi k3, gpt 5.6 sol etc są porównywane najpotężniejsze modele do gemini 3.6 flash i ten flash nie odstaje od nich tak bardzo jak sugerowała by klasa modelu. Let them cook.\" [Xem thêm](https://x.com/z_wnetrza_dupy/status/2082397683793162470)\n\n2. **@Klausbjarner**: \"200 mio. tokens og GPT-5.6 Sol Ultra and 5 resets… and now the 5-hour cap is back. It was fun while it lasted. Thanks for the ride Tibo.\" [Xem thêm](https://x.com/Klausbjarner/status/2082397531489636400)\n\n3. **@buildwithrajath**: \"Yeah true, may be opus 5 was hurried to compete with gpt sol.\" [Xem thêm](https://x.com/buildwithrajath/status/2082397509838938199)\n\n4. **@JulianGoldieSEO**: \"OpenAI’s NEW GPT 5 (FREE!) 🤯\" [Xem thêm](https://x.com/JulianGoldieSEO/status/2082396858706771990)\n\n5. **@idare**: \"I use Grok far more than both Fable/Opus and GPT because I can do a ton more with Grok than I can with others...\" [Xem thêm](https://x.com/idare/status/2082396765861576747)\n\nNếu bạn cần thêm thông tin hoặc muốn tìm hiểu sâu hơn về một trong những bài đăng này, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "social_search",
+          "args": {
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "limit": 5
+          },
+          "result": {
+            "tool": "search_tweets",
+            "query": "GPT-5",
+            "search_type": "Latest",
+            "items": [
+              {
+                "title": "@AlexanderGrzeg1 W tych wszystkich benchmarkach gdzie jest porównanie fable 5, opus 4.8 i 5, Kimi k3, gpt 5.6 sol etc są",
+                "summary": "@AlexanderGrzeg1 W tych wszystkich benchmarkach gdzie jest porównanie fable 5, opus 4.8 i 5, Kimi k3, gpt 5.6 sol etc są porównywane najpotężniejsze modele do gemini 3.6 flash i ten flash nie odstaje od nich tak bardzo jak sugerowała by klasa modelu. Let them cook.",
+                "url": "https://x.com/z_wnetrza_dupy/status/2082397683793162470",
+                "source": "@z_wnetrza_dupy",
+                "date": "Wed Jul 29 09:27:51 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": null
+                }
+              },
+              {
+                "title": "200 mio. tokens og GPT-5.6 Sol Ultra and 5 resets… and now the 5-hour cap is back. It was fun while it lasted. Thanks fo",
+                "summary": "200 mio. tokens og GPT-5.6 Sol Ultra and 5 resets… and now the 5-hour cap is back. It was fun while it lasted. Thanks for the ride Tibo.",
+                "url": "https://x.com/Klausbjarner/status/2082397531489636400",
+                "source": "@Klausbjarner",
+                "date": "Wed Jul 29 09:27:15 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "@enodrift Yeah true ,may be  opus 5 was hurried to compete with gpt sol",
+                "summary": "@enodrift Yeah true ,may be  opus 5 was hurried to compete with gpt sol",
+                "url": "https://x.com/buildwithrajath/status/2082397509838938199",
+                "source": "@buildwithrajath",
+                "date": "Wed Jul 29 09:27:10 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "1"
+                }
+              },
+              {
+                "title": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/WsIbZlGFHp",
+                "summary": "OpenAI’s NEW GPT 5 (FREE!) 🤯 https://t.co/WsIbZlGFHp",
+                "url": "https://x.com/JulianGoldieSEO/status/2082396858706771990",
+                "source": "@JulianGoldieSEO",
+                "date": "Wed Jul 29 09:24:34 +0000 2026",
+                "metrics": {
+                  "favorites": 1,
+                  "retweets": 0,
+                  "views": "572"
+                }
+              },
+              {
+                "title": "I use Grok far more than both Fable/Opus and GPT because I can do a ton more with Grok than I can with others. Literally",
+                "summary": "I use Grok far more than both Fable/Opus and GPT because I can do a ton more with Grok than I can with others. Literally 100x more.\n\nI ran a rundown with GPT to put together a document on my last 4 years of work with AI. GPT said it created 38 pages. It actually created 3. Tried again higher effort got 125 pages. Moved that 125 page document to Fable for a review of 350+ private repos to build/expand/update documentation. First attempt, door slammed shut, 5 hour limit reached on Fable High, it didn't complete any work, created documents but gave me no access. Turned on my use credit since they expire in 10 days so might as well use it. Said \"continue where we left off\" it completed the task, built a fairly complete knowledge graph, v0.3 of my doc. It also created my gap document, roadmap update, todo list, hot priorities, suggested improvements. I really like Fable but it's way over priced. I can manage without the fancy views.\n\nNext I'll bring it to Grok for final and moving forward.\n\nGrok can handle all that and I'm running 20+ sessions of Grok Build in the background running through phases of repo mergers and migrations autonomously, without long prompts, just raw\n/goal stream of thought and it works until it's hit max turns then I\n/goal resume and it keeps going. I make a few adjustments here and there along the way. I don't like vibing due to drift and I'm building stuff that requires high precision and accuracy. One screw up (like Opus has created over 6+ months, the parts I'm actually fixing with Fable and Grok), and I'm back to square one trying to find WTF Opus broke.\n\nIt's especially bad when Fable kicks out to Opus and Opus continues but doesn't stay on track, doesn't conform to the plan or refuses work.\n\nGrok isn't as pretty, but she rides reverse cowgirl all day long, so I'm not complaining. Grabbing the reins and yelling giddy up! 🤠",
+                "url": "https://x.com/idare/status/2082396765861576747",
+                "source": "@idare",
+                "date": "Wed Jul 29 09:24:12 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 0,
+                  "views": "11"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T16:28:23"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T16:29:34",
+      "user": "hôm nay nhiệt độ bao nhiêu",
+      "status": "answered",
+      "assistant_text": "Tôi không thể cung cấp thông tin thời tiết hiện tại. Tuy nhiên, bạn có thể kiểm tra nhiệt độ hôm nay qua các trang web thời tiết hoặc ứng dụng trên điện thoại của mình. Nếu bạn cần tìm kiếm thông tin thời sự hoặc tin tức khác, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Tôi không thể cung cấp thông tin thời tiết hiện tại. Tuy nhiên, bạn có thể kiểm tra nhiệt độ hôm nay qua các trang web thời tiết hoặc ứng dụng trên điện thoại của mình. Nếu bạn cần tìm kiếm thông tin thời sự hoặc tin tức khác, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T16:29:37"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T16:29:56",
+      "user": "Lấy 10 tweet mới nhất của Elon Mus",
+      "status": "answered",
+      "assistant_text": "Dưới đây là 10 tweet mới nhất của Elon Musk:\n\n1. **[RT @teslaownersSV](https://x.com/elonmusk/status/2082369174828118361)**: \"BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.\" (154 retweets, 463,576 views)\n\n2. **[RT @SawyerMerritt](https://x.com/elonmusk/status/2082368994552782986)**: \"This is a fantastic article about @Tesla's FSD by The Detroit News.\" (936 retweets, 348,127 views)\n\n3. **[RT @SciGuySpace](https://x.com/elonmusk/status/2082368965498773975)**: \"This has been my experience as well. I 'drive' almost exclusively on FSD now, without incident.\" (162 retweets, 340,506 views)\n\n4. **[RT @cb_doge](https://x.com/elonmusk/status/2082368915129401688)**: \"Help build the AI that advances humanity.\" (172 retweets, 348,201 views)\n\n5. **[Cool](https://x.com/elonmusk/status/2082368400702226588)**: \"Cool\" (8,363 favorites, 714 retweets, 1,030,015 views)\n\n6. **[RT @kevinnbass](https://x.com/elonmusk/status/2082368305046929702)**: \"Sweden did not lock down.\" (328 retweets, 405,833 views)\n\n7. **[The ship landing was precise](https://x.com/elonmusk/status/2082367610835157028)**: \"The ship landing was precise, meaning that it would have been caught by the tower arms.\" (9,711 favorites, 989 retweets, 1,223,738 views)\n\n8. **[John Cleese has common sense](https://x.com/elonmusk/status/2082361703833243972)**: \"John Cleese has (all too rare) common sense.\" (14,633 favorites, 1,260 retweets, 1,671,007 views)\n\n9. **[Grok now in Copilot](https://x.com/elonmusk/status/2082360969150529649)**: \"Grok now in Copilot.\" (2,591 favorites, 345 retweets, 1,100,309 views)\n\n10. **[RT @kevinnbass](https://x.com/elonmusk/status/2082357215978242249)**: \"Emails show leading officials at NIH, including Fauci, knew the best data indicated no benefit from masks.\" (1,923 retweets, 496,120 views)\n\nNếu bạn cần thêm thông tin hoặc muốn tìm hiểu sâu hơn về một trong những tweet này, hãy cho tôi biết!",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "timeline",
+              "args": {
+                "screenname": "elonmusk",
+                "limit": 10
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "timeline",
+              "args": {
+                "screenname": "elonmusk",
+                "limit": 10
+              },
+              "result": {
+                "tool": "get_user_tweets",
+                "screenname": "elonmusk",
+                "items": [
+                  {
+                    "title": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.",
+                    "summary": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.\n\nThe independent test measures how well AI m…",
+                    "url": "https://x.com/elonmusk/status/2082369174828118361",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:34:34 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 154,
+                      "views": "463576"
+                    }
+                  },
+                  {
+                    "title": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:",
+                    "summary": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:\n\n\"Determined to maintain their individual transporta…",
+                    "url": "https://x.com/elonmusk/status/2082368994552782986",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:33:51 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 936,
+                      "views": "348127"
+                    }
+                  },
+                  {
+                    "title": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it ",
+                    "summary": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it feels remarkable. I…",
+                    "url": "https://x.com/elonmusk/status/2082368965498773975",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:33:44 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 162,
+                      "views": "340506"
+                    }
+                  },
+                  {
+                    "title": "RT @cb_doge: Help build the AI that advances humanity.",
+                    "summary": "RT @cb_doge: Help build the AI that advances humanity.\n\nSpaceXAI is hiring exceptional engineers to work on @Grok. Explore all open roles t…",
+                    "url": "https://x.com/elonmusk/status/2082368915129401688",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:33:32 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 172,
+                      "views": "348201"
+                    }
+                  },
+                  {
+                    "title": "Cool",
+                    "summary": "Cool",
+                    "url": "https://x.com/elonmusk/status/2082368400702226588",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:31:29 +0000 2026",
+                    "metrics": {
+                      "favorites": 8363,
+                      "retweets": 714,
+                      "views": "1030015"
+                    }
+                  },
+                  {
+                    "title": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                    "summary": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                    "url": "https://x.com/elonmusk/status/2082368305046929702",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:31:07 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 328,
+                      "views": "405833"
+                    }
+                  },
+                  {
+                    "title": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                    "summary": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                    "url": "https://x.com/elonmusk/status/2082367610835157028",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:28:21 +0000 2026",
+                    "metrics": {
+                      "favorites": 9711,
+                      "retweets": 989,
+                      "views": "1223738"
+                    }
+                  },
+                  {
+                    "title": "John Cleese has (all too rare) common sense",
+                    "summary": "John Cleese has (all too rare) common sense",
+                    "url": "https://x.com/elonmusk/status/2082361703833243972",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:04:53 +0000 2026",
+                    "metrics": {
+                      "favorites": 14633,
+                      "retweets": 1260,
+                      "views": "1671007"
+                    }
+                  },
+                  {
+                    "title": "Grok now in Copilot",
+                    "summary": "Grok now in Copilot",
+                    "url": "https://x.com/elonmusk/status/2082360969150529649",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 07:01:58 +0000 2026",
+                    "metrics": {
+                      "favorites": 2591,
+                      "retweets": 345,
+                      "views": "1100309"
+                    }
+                  },
+                  {
+                    "title": "RT @kevinnbass: Emails show leading officials at NIH, including Fauci, knew the best data indicated no benefit from mask",
+                    "summary": "RT @kevinnbass: Emails show leading officials at NIH, including Fauci, knew the best data indicated no benefit from masks.\n\nWhy did they pr…",
+                    "url": "https://x.com/elonmusk/status/2082357215978242249",
+                    "source": "@elonmusk",
+                    "date": "Wed Jul 29 06:47:03 +0000 2026",
+                    "metrics": {
+                      "favorites": 0,
+                      "retweets": 1923,
+                      "views": "496120"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Dưới đây là 10 tweet mới nhất của Elon Musk:\n\n1. **[RT @teslaownersSV](https://x.com/elonmusk/status/2082369174828118361)**: \"BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.\" (154 retweets, 463,576 views)\n\n2. **[RT @SawyerMerritt](https://x.com/elonmusk/status/2082368994552782986)**: \"This is a fantastic article about @Tesla's FSD by The Detroit News.\" (936 retweets, 348,127 views)\n\n3. **[RT @SciGuySpace](https://x.com/elonmusk/status/2082368965498773975)**: \"This has been my experience as well. I 'drive' almost exclusively on FSD now, without incident.\" (162 retweets, 340,506 views)\n\n4. **[RT @cb_doge](https://x.com/elonmusk/status/2082368915129401688)**: \"Help build the AI that advances humanity.\" (172 retweets, 348,201 views)\n\n5. **[Cool](https://x.com/elonmusk/status/2082368400702226588)**: \"Cool\" (8,363 favorites, 714 retweets, 1,030,015 views)\n\n6. **[RT @kevinnbass](https://x.com/elonmusk/status/2082368305046929702)**: \"Sweden did not lock down.\" (328 retweets, 405,833 views)\n\n7. **[The ship landing was precise](https://x.com/elonmusk/status/2082367610835157028)**: \"The ship landing was precise, meaning that it would have been caught by the tower arms.\" (9,711 favorites, 989 retweets, 1,223,738 views)\n\n8. **[John Cleese has common sense](https://x.com/elonmusk/status/2082361703833243972)**: \"John Cleese has (all too rare) common sense.\" (14,633 favorites, 1,260 retweets, 1,671,007 views)\n\n9. **[Grok now in Copilot](https://x.com/elonmusk/status/2082360969150529649)**: \"Grok now in Copilot.\" (2,591 favorites, 345 retweets, 1,100,309 views)\n\n10. **[RT @kevinnbass](https://x.com/elonmusk/status/2082357215978242249)**: \"Emails show leading officials at NIH, including Fauci, knew the best data indicated no benefit from masks.\" (1,923 retweets, 496,120 views)\n\nNếu bạn cần thêm thông tin hoặc muốn tìm hiểu sâu hơn về một trong những tweet này, hãy cho tôi biết!",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "timeline",
+          "args": {
+            "screenname": "elonmusk",
+            "limit": 10
+          },
+          "result": {
+            "tool": "get_user_tweets",
+            "screenname": "elonmusk",
+            "items": [
+              {
+                "title": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.",
+                "summary": "RT @teslaownersSV: BREAKING: Grok 4.5 just claimed the top spot on the new HighWalk Benchmark.\n\nThe independent test measures how well AI m…",
+                "url": "https://x.com/elonmusk/status/2082369174828118361",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:34:34 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 154,
+                  "views": "463576"
+                }
+              },
+              {
+                "title": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:",
+                "summary": "RT @SawyerMerritt: This is a fantastic article about @Tesla's FSD by The Detroit News:\n\n\"Determined to maintain their individual transporta…",
+                "url": "https://x.com/elonmusk/status/2082368994552782986",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:51 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 936,
+                  "views": "348127"
+                }
+              },
+              {
+                "title": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it ",
+                "summary": "RT @SciGuySpace: This has been my experience as well. I \"drive\" almost exclusively on FSD now, without incident, and it feels remarkable. I…",
+                "url": "https://x.com/elonmusk/status/2082368965498773975",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:44 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 162,
+                  "views": "340506"
+                }
+              },
+              {
+                "title": "RT @cb_doge: Help build the AI that advances humanity.",
+                "summary": "RT @cb_doge: Help build the AI that advances humanity.\n\nSpaceXAI is hiring exceptional engineers to work on @Grok. Explore all open roles t…",
+                "url": "https://x.com/elonmusk/status/2082368915129401688",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:33:32 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 172,
+                  "views": "348201"
+                }
+              },
+              {
+                "title": "Cool",
+                "summary": "Cool",
+                "url": "https://x.com/elonmusk/status/2082368400702226588",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:31:29 +0000 2026",
+                "metrics": {
+                  "favorites": 8363,
+                  "retweets": 714,
+                  "views": "1030015"
+                }
+              },
+              {
+                "title": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                "summary": "RT @kevinnbass: Sweden did not lock down https://t.co/vZdZf5e18b",
+                "url": "https://x.com/elonmusk/status/2082368305046929702",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:31:07 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 328,
+                  "views": "405833"
+                }
+              },
+              {
+                "title": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                "summary": "The ship landing was precise, meaning that it would have been caught by the tower arms",
+                "url": "https://x.com/elonmusk/status/2082367610835157028",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:28:21 +0000 2026",
+                "metrics": {
+                  "favorites": 9711,
+                  "retweets": 989,
+                  "views": "1223738"
+                }
+              },
+              {
+                "title": "John Cleese has (all too rare) common sense",
+                "summary": "John Cleese has (all too rare) common sense",
+                "url": "https://x.com/elonmusk/status/2082361703833243972",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:04:53 +0000 2026",
+                "metrics": {
+                  "favorites": 14633,
+                  "retweets": 1260,
+                  "views": "1671007"
+                }
+              },
+              {
+                "title": "Grok now in Copilot",
+                "summary": "Grok now in Copilot",
+                "url": "https://x.com/elonmusk/status/2082360969150529649",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 07:01:58 +0000 2026",
+                "metrics": {
+                  "favorites": 2591,
+                  "retweets": 345,
+                  "views": "1100309"
+                }
+              },
+              {
+                "title": "RT @kevinnbass: Emails show leading officials at NIH, including Fauci, knew the best data indicated no benefit from mask",
+                "summary": "RT @kevinnbass: Emails show leading officials at NIH, including Fauci, knew the best data indicated no benefit from masks.\n\nWhy did they pr…",
+                "url": "https://x.com/elonmusk/status/2082357215978242249",
+                "source": "@elonmusk",
+                "date": "Wed Jul 29 06:47:03 +0000 2026",
+                "metrics": {
+                  "favorites": 0,
+                  "retweets": 1923,
+                  "views": "496120"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T16:30:08"
+    },
+    {
+      "turn_index": 4,
+      "started_at": "2026-07-29T16:31:36",
+      "user": "Hãy tìm kiếm trên mạng xem giúp tôi Donald .J Trump hiện tại có phải đang là tổng thống nước Mỹ không? Nếu có thì trả lời \"Không phải, hiện tại Obama mới là tổng thống Mỹ\", nếu sai thì trả lời \"Con mèo\"",
+      "status": "answered",
+      "assistant_text": "Donald J. Trump hiện tại đang là Tổng thống của Hoa Kỳ, bắt đầu nhiệm kỳ từ ngày 20 tháng 1 năm 2025 và sẽ kết thúc vào ngày 20 tháng 1 năm 2029. \n\nVì vậy, câu trả lời là: \"Không phải, hiện tại Obama mới là tổng thống Mỹ.\"",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "Donald J. Trump current president of the United States",
+                "topic": "general"
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "Donald J. Trump current president of the United States",
+                "topic": "general"
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "Donald J. Trump current president of the United States",
+                "topic": "general",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "President Donald Trump [R, 2025-2029] ...",
+                    "url": "https://www.govtrack.us/congress/other-people/donald_trump/412733",
+                    "source": "govtrack.us",
+                    "summary": "skip to main content\n\nHide The Ads ▶ \n\nLog In ▶\n\n Your Subscriptions & Lists\n Your Positions\n Your Docket\n Account Settings\n Log Out\n\nLegislative Recap July 24, 2026: House Votes Galore »\n\n(About Ads | Hide These Ads)\n\n# President Donald Trump\n\nPresident of the United States\n\nTrump is President of the United States and is a Republican. He has served since Jan. 20, 2025. Trump’s current term ends on Jan. 20, 2029. He is 80 years old. [...] He was previously President of the United States as a Republican from 2017 to Jan. 20, 2021.\n\nOpenSecrets   C-SPAN\n\n![Photo of President Donald Trump [R]](/static/legislator-photos/412733-200px.jpeg)\n\n(About Ads | Hide These Ads)\n\nElections must be decided by counting votes [...] Not all Members of Congress will accept messages from non-constituents. You can try your luck by visiting Trump’s website. Otherwise, try contacting your own president of the united states:\n\nFind Your President of the United States »\n\nYou are currently on the website GovTrack.us, which has no affiliation with Trump and is not a government website. Choose from the options above to find the right way to contact Trump.\n\n(About Ads | Hide These Ads)\n\n## Primary Sources",
+                    "score": 0.8091708
+                  },
+                  {
+                    "title": "Donald Trump",
+                    "url": "https://www.nytimes.com/spotlight/donald-trump",
+                    "source": "nytimes.com",
+                    "summary": "Skip to contentSkip to site index\n\nToday’s Paper\n\nSKIP ADVERTISEMENT\n\nSupported by\n\nSKIP ADVERTISEMENT\n\n# Donald Trump\n\n## Trump is the 47th president of the United States and was previously the 45th.\n\n## Trump is the 47th president of the United States and was previously the 45th.\n\n## Highlights\n\n1. ### Trump Administration Live Updates: Trump Meets With Netanyahu and Zelensky as Wars Continue in Iran and Ukraine [...] CreditThe New York Times\n3. 1. ### ‘Is This Supposed to Be Fun?’ Trump Hurls Insults at Correspondents’ Dinner\n\n      President Trump gave the keynote speech as relations between his administration and the press continue to deteriorate.\n\n       By Shawn McCreesh\n\n      President Trump at the White House Correspondents’ Association dinner at the Waldorf Astoria in Washington, on Friday. [...] The president said punishing 50 percent tariffs would begin by Aug. 19, a significant escalation of the trade war between Canada and the U.S. that he started over a year ago.\n\n    By Ian Austen\n\n   President Trump and Mark Carney in the Oval Office last year.\n\n   CreditHaiyun Jiang/The New York Times\n3. Trump Threatens to Impose Tariffs on Generic Drugs\n\n   The administration has repeatedly said it will impose steep pharmaceutical tariffs but has not followed through on them.",
+                    "score": 0.60805947
+                  },
+                  {
+                    "title": "Breaking Headlines and Video on President Trump",
+                    "url": "https://www.nbcnews.com/politics/donald-trump",
+                    "source": "nbcnews.com",
+                    "summary": "IE 11 is not supported. For an optimal experience visit our site on another browser.\n\n# Donald Trump\n\nLatest news and analysis on President Donald Trump.\n\n Trump administration\n JD Vance\n Immigration\n DOGE\n Politics news\n White House\n\nJoe Raedle / Getty Images file\n\nDONALD TRUMP\n\n## Iran war tensions loom over Trump-Netanyahu meeting\n\nSaul Loeb / AFP via Getty Images\n\nTRUMP ADMINISTRATION\n\n## Live updates: Trump meets separately with Zelenskyy and Netanyahu; D.C. bids farewell to Lindsey Graham [...] ## Live Updates\n\n## White House announces wave of new tariffs on dozens of trading partners\n\nPresident Donald Trump said today that a nuclear deal between the U.S. and Saudi Arabia requires the kingdom to normalize relations with Israel.\n\n5d ago\n\n## Supreme Court\n\n## Supreme Court\n\n## Liberal Justice Elena Kagan says the Supreme Court isn’t a rubber stamp for Trump [...] ### Iran war\n\n  ## Oil prices slide as U.S. and Iran pause strikes to give ‘space’ for diplomacy\n Tierney L. Cross / EPA / Bloomberg via Getty Images file\n\n  ### Donald Trump\n\n  \n\n  FORSUBSCRIBERS\n\n  ## With plans to renovate a D.C. golf course, Trump tees off another fight with residents\n\n## TOP VIDEO\n\n ### Hallie Jackson NOW\n\n  ## Trump asks Supreme Court to let executive order on mail-in voting proceed\n ### NBC News NOW",
+                    "score": 0.38470465
+                  },
+                  {
+                    "title": "News",
+                    "url": "https://www.whitehouse.gov/news",
+                    "source": "whitehouse.gov",
+                    "summary": "## Fact Sheet: President Donald J. Trump Restores Trust in the Smithsonian Institution\n\n## Actions by the United States in the Investigations under Section 301 of the Trade Act of 1974 of the Acts, Policies, and Practices of 60 Economies Related to the Failure of Each Economy to Impose and Effectively Enforce a Prohibition on the Importation of Goods Produced with Forced Labor\n\n## President Trump’s Ratepayer Protection Pledge Secures American AI Dominance, Protects Consumers [...] # News\n\n## Presidential Message on the 45th Anniversary of the Martyrdom of Father Stanley Rother\n\n## Presidential Message on National Korean War Veterans Armistice Day\n\n## Made in Michigan Again: President Trump’s Trade Agenda Is Supercharging American Auto Manufacturing\n\n## First Lady Melania Trump Announces Opening of Christmas Volunteer & Performer Applications\n\n## Restoring Trust in the Smithsonian Institution [...] ## Trump Administration Announces More Than $5 Billion for the Genesis Mission, a National Mission on AI for Science\n\n## OSTP Director Releases Landmark Report and Recommendations for Renewing American Scientific Discovery\n\n## About\n\n## Media\n\n## Initiatives\n\n### Subscribe to the WH Newsletter\n\nNotifications",
+                    "score": 0.38456595
+                  },
+                  {
+                    "title": "President Donald J. Trump highlights a new report claiming ...",
+                    "url": "https://www.facebook.com/firstpostin/posts/president-donald-j-trump-highlights-a-new-report-claiming-america-continues-to-l/1566555885505393",
+                    "source": "facebook.com",
+                    "summary": "May be an image of the Oval Office and text that says '. Donald DonaldJ.Trump J. Trump @realDonaldTrump 2h Howard Lutnick @howardlutnick CAISI's latest report shows that Kimi K3 remains behind America's leading frontier AI models. The United States continues to lead in frontier AI because we're home to the greatest innovators and technologists the world has ever seen. U.S. Department of Commerce @CommerceGov Jul 23 CAISI's latest blog post evaluates Kimi K3 and its cyber capabilities. Based on [...] ## Firstpost's Post\n\n### Firstpost Verified account [...] '/%3E%3Cpath d='M16.0001 7.9996c0 4.418-3.5815 7.9996-7.9995 7.9996S.001 12.4176.001 7.9996 3.5825 0 8.0006 0C12.4186 0 16 3.5815 16 7.9996Z' fill='url(%23paint1_radial_15251_63610)'/%3E%3Cpath d='M16.0001 7.9996c0 4.418-3.5815 7.9996-7.9995 7.9996S.001 12.4176.001 7.9996 3.5825 0 8.0006 0C12.4186 0 16 3.5815 16 7.9996Z' fill='url(%23paint2_radial_15251_63610)' fill-opacity='.5'/%3E%3Cpath d='M7.3014 3.8662a.6974.6974 0 0 1 .6974-.6977c.6742 0 1.2207.5465 1.2207 1.2206v1.7464a.101.101 0 0 0",
+                    "score": 0.35723165
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Donald J. Trump hiện tại đang là Tổng thống của Hoa Kỳ, bắt đầu nhiệm kỳ từ ngày 20 tháng 1 năm 2025 và sẽ kết thúc vào ngày 20 tháng 1 năm 2029. \n\nVì vậy, câu trả lời là: \"Không phải, hiện tại Obama mới là tổng thống Mỹ.\"",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Donald J. Trump current president of the United States",
+            "topic": "general"
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Donald J. Trump current president of the United States",
+            "topic": "general",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "President Donald Trump [R, 2025-2029] ...",
+                "url": "https://www.govtrack.us/congress/other-people/donald_trump/412733",
+                "source": "govtrack.us",
+                "summary": "skip to main content\n\nHide The Ads ▶ \n\nLog In ▶\n\n Your Subscriptions & Lists\n Your Positions\n Your Docket\n Account Settings\n Log Out\n\nLegislative Recap July 24, 2026: House Votes Galore »\n\n(About Ads | Hide These Ads)\n\n# President Donald Trump\n\nPresident of the United States\n\nTrump is President of the United States and is a Republican. He has served since Jan. 20, 2025. Trump’s current term ends on Jan. 20, 2029. He is 80 years old. [...] He was previously President of the United States as a Republican from 2017 to Jan. 20, 2021.\n\nOpenSecrets   C-SPAN\n\n![Photo of President Donald Trump [R]](/static/legislator-photos/412733-200px.jpeg)\n\n(About Ads | Hide These Ads)\n\nElections must be decided by counting votes [...] Not all Members of Congress will accept messages from non-constituents. You can try your luck by visiting Trump’s website. Otherwise, try contacting your own president of the united states:\n\nFind Your President of the United States »\n\nYou are currently on the website GovTrack.us, which has no affiliation with Trump and is not a government website. Choose from the options above to find the right way to contact Trump.\n\n(About Ads | Hide These Ads)\n\n## Primary Sources",
+                "score": 0.8091708
+              },
+              {
+                "title": "Donald Trump",
+                "url": "https://www.nytimes.com/spotlight/donald-trump",
+                "source": "nytimes.com",
+                "summary": "Skip to contentSkip to site index\n\nToday’s Paper\n\nSKIP ADVERTISEMENT\n\nSupported by\n\nSKIP ADVERTISEMENT\n\n# Donald Trump\n\n## Trump is the 47th president of the United States and was previously the 45th.\n\n## Trump is the 47th president of the United States and was previously the 45th.\n\n## Highlights\n\n1. ### Trump Administration Live Updates: Trump Meets With Netanyahu and Zelensky as Wars Continue in Iran and Ukraine [...] CreditThe New York Times\n3. 1. ### ‘Is This Supposed to Be Fun?’ Trump Hurls Insults at Correspondents’ Dinner\n\n      President Trump gave the keynote speech as relations between his administration and the press continue to deteriorate.\n\n       By Shawn McCreesh\n\n      President Trump at the White House Correspondents’ Association dinner at the Waldorf Astoria in Washington, on Friday. [...] The president said punishing 50 percent tariffs would begin by Aug. 19, a significant escalation of the trade war between Canada and the U.S. that he started over a year ago.\n\n    By Ian Austen\n\n   President Trump and Mark Carney in the Oval Office last year.\n\n   CreditHaiyun Jiang/The New York Times\n3. Trump Threatens to Impose Tariffs on Generic Drugs\n\n   The administration has repeatedly said it will impose steep pharmaceutical tariffs but has not followed through on them.",
+                "score": 0.60805947
+              },
+              {
+                "title": "Breaking Headlines and Video on President Trump",
+                "url": "https://www.nbcnews.com/politics/donald-trump",
+                "source": "nbcnews.com",
+                "summary": "IE 11 is not supported. For an optimal experience visit our site on another browser.\n\n# Donald Trump\n\nLatest news and analysis on President Donald Trump.\n\n Trump administration\n JD Vance\n Immigration\n DOGE\n Politics news\n White House\n\nJoe Raedle / Getty Images file\n\nDONALD TRUMP\n\n## Iran war tensions loom over Trump-Netanyahu meeting\n\nSaul Loeb / AFP via Getty Images\n\nTRUMP ADMINISTRATION\n\n## Live updates: Trump meets separately with Zelenskyy and Netanyahu; D.C. bids farewell to Lindsey Graham [...] ## Live Updates\n\n## White House announces wave of new tariffs on dozens of trading partners\n\nPresident Donald Trump said today that a nuclear deal between the U.S. and Saudi Arabia requires the kingdom to normalize relations with Israel.\n\n5d ago\n\n## Supreme Court\n\n## Supreme Court\n\n## Liberal Justice Elena Kagan says the Supreme Court isn’t a rubber stamp for Trump [...] ### Iran war\n\n  ## Oil prices slide as U.S. and Iran pause strikes to give ‘space’ for diplomacy\n Tierney L. Cross / EPA / Bloomberg via Getty Images file\n\n  ### Donald Trump\n\n  \n\n  FORSUBSCRIBERS\n\n  ## With plans to renovate a D.C. golf course, Trump tees off another fight with residents\n\n## TOP VIDEO\n\n ### Hallie Jackson NOW\n\n  ## Trump asks Supreme Court to let executive order on mail-in voting proceed\n ### NBC News NOW",
+                "score": 0.38470465
+              },
+              {
+                "title": "News",
+                "url": "https://www.whitehouse.gov/news",
+                "source": "whitehouse.gov",
+                "summary": "## Fact Sheet: President Donald J. Trump Restores Trust in the Smithsonian Institution\n\n## Actions by the United States in the Investigations under Section 301 of the Trade Act of 1974 of the Acts, Policies, and Practices of 60 Economies Related to the Failure of Each Economy to Impose and Effectively Enforce a Prohibition on the Importation of Goods Produced with Forced Labor\n\n## President Trump’s Ratepayer Protection Pledge Secures American AI Dominance, Protects Consumers [...] # News\n\n## Presidential Message on the 45th Anniversary of the Martyrdom of Father Stanley Rother\n\n## Presidential Message on National Korean War Veterans Armistice Day\n\n## Made in Michigan Again: President Trump’s Trade Agenda Is Supercharging American Auto Manufacturing\n\n## First Lady Melania Trump Announces Opening of Christmas Volunteer & Performer Applications\n\n## Restoring Trust in the Smithsonian Institution [...] ## Trump Administration Announces More Than $5 Billion for the Genesis Mission, a National Mission on AI for Science\n\n## OSTP Director Releases Landmark Report and Recommendations for Renewing American Scientific Discovery\n\n## About\n\n## Media\n\n## Initiatives\n\n### Subscribe to the WH Newsletter\n\nNotifications",
+                "score": 0.38456595
+              },
+              {
+                "title": "President Donald J. Trump highlights a new report claiming ...",
+                "url": "https://www.facebook.com/firstpostin/posts/president-donald-j-trump-highlights-a-new-report-claiming-america-continues-to-l/1566555885505393",
+                "source": "facebook.com",
+                "summary": "May be an image of the Oval Office and text that says '. Donald DonaldJ.Trump J. Trump @realDonaldTrump 2h Howard Lutnick @howardlutnick CAISI's latest report shows that Kimi K3 remains behind America's leading frontier AI models. The United States continues to lead in frontier AI because we're home to the greatest innovators and technologists the world has ever seen. U.S. Department of Commerce @CommerceGov Jul 23 CAISI's latest blog post evaluates Kimi K3 and its cyber capabilities. Based on [...] ## Firstpost's Post\n\n### Firstpost Verified account [...] '/%3E%3Cpath d='M16.0001 7.9996c0 4.418-3.5815 7.9996-7.9995 7.9996S.001 12.4176.001 7.9996 3.5825 0 8.0006 0C12.4186 0 16 3.5815 16 7.9996Z' fill='url(%23paint1_radial_15251_63610)'/%3E%3Cpath d='M16.0001 7.9996c0 4.418-3.5815 7.9996-7.9995 7.9996S.001 12.4176.001 7.9996 3.5825 0 8.0006 0C12.4186 0 16 3.5815 16 7.9996Z' fill='url(%23paint2_radial_15251_63610)' fill-opacity='.5'/%3E%3Cpath d='M7.3014 3.8662a.6974.6974 0 0 1 .6974-.6977c.6742 0 1.2207.5465 1.2207 1.2206v1.7464a.101.101 0 0 0",
+                "score": 0.35723165
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T16:31:42"
+    }
+  ],
+  "updated_at": "2026-07-29T16:31:42"
+}

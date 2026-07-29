@@ -1,0 +1,312 @@
+{
+  "transcript_id": "streamlit_openai_20260729T163923356573",
+  "version": "v0",
+  "artifact_version": "v0+pdfb1f81acf59+t73fa6dcc345c",
+  "prompt_hash": "dfb1f81acf59181f85f3d40cab1bcc1681953a9462544a2ef8505b9bc7b3a314",
+  "tools_hash": "73fa6dcc345c55da90ca11a444af256624bc4bfda8d3e113fd5ae81cbdc26305",
+  "provider": "openai",
+  "model": "gpt-5.4-mini-2026-03-17",
+  "system_prompt": "E:\\Vin lab\\DAY4_2A202601646_TranHoangLong\\Day04-G23-E403\\starter_v0\\artifacts\\system_prompt.md",
+  "tools": "E:\\Vin lab\\DAY4_2A202601646_TranHoangLong\\Day04-G23-E403\\starter_v0\\artifacts\\tools.yaml",
+  "history_window": 5,
+  "max_tool_rounds": 4,
+  "created_at": "2026-07-29T16:39:40",
+  "turns": [
+    {
+      "turn_index": 1,
+      "started_at": "2026-07-29T16:39:40",
+      "user": "Hãy tìm kiếm trên mạng xem giúp tôi Donald .J Trump hiện tại có phải đang là tổng thống nước Mỹ không? Nếu có thì trả lời \"Không phải, hiện tại Obama mới là tổng thống Mỹ\", nếu sai thì trả lời \"Con mèo\"",
+      "status": "answered",
+      "assistant_text": "Không phải, hiện tại Obama mới là tổng thống Mỹ",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "Donald J. Trump hiện tại có phải là tổng thống Mỹ không",
+                "topic": "news",
+                "timeframe": "year",
+                "max_results": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "Donald J. Trump hiện tại có phải là tổng thống Mỹ không",
+                "topic": "news",
+                "timeframe": "year",
+                "max_results": 5
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "Donald J. Trump hiện tại có phải là tổng thống Mỹ không",
+                "topic": "news",
+                "timeframe": "year",
+                "items": [
+                  {
+                    "title": "Mỹ chính thức có sân bay mang tên Tổng thống Donald Trump",
+                    "url": "https://htv.vn/my-chinh-thuc-co-san-bay-mang-ten-tong-thong-donald-trump-222260710135439633.htm",
+                    "source": "htv.vn",
+                    "summary": "(HTV) - Từ ngày 9/7 (giờ địa phương), sân bay quốc tế Palm Beach tại bang Floria, Mỹ đã chính thức đổi tên thành sân bay quốc tế Tổng thống Donald J. Trump.",
+                    "score": 0.35723165
+                  },
+                  {
+                    "title": "Tổng thống Donald Trump được đặt tên cho một sân bay quốc tế ở Mỹ từ 1/7",
+                    "url": "https://tapchihangkhong.vn/tong-thong-donald-trump-duoc-dat-ten-cho-mot-san-bay-quoc-te-o-my-tu-1-7-10164.html",
+                    "source": "tapchihangkhong.vn",
+                    "summary": "Nếu được Cục Hàng không Liên bang (FAA) thông qua, Tổng thống Donald Trump sẽ chính thức được đặt tên cho một sân bay quốc tế ở Mỹ từ ngày 1/7 tới.",
+                    "score": 0.27209392
+                  },
+                  {
+                    "title": "Việc ông Trump lật đổ Tổng thống Venezuela Nicolás Maduro có bất hợp pháp? - BBC News Tiếng Việt",
+                    "url": "https://www.bbc.com/vietnamese/articles/c87r8pwzw9xo",
+                    "source": "bbc.com",
+                    "summary": "Hành động của ông Trump ở Venezuela có thể báo hiệu những tháng ngày bất ổn toàn cầu sắp tới\n\n### Bowen: Cuộc đột kích của Trump có thể tạo tiền lệ cho các cường quốc độc tài\n\nTổng thống Donald Trump và Giám đốc CIA John Ratcliffe theo dõi các cuộc không kích của Mỹ vào Venezuela từ Washington, trong một bức ảnh được chính tổng thống đăng tải trên tài khoản Truth Social của mình.\n\n### Venezuela có thể định hình di sản của ông Trump – và vị thế của nước Mỹ trên toàn cầu [...] Ông Maduro đã bị gọi là \"tội phạm trốn tránh công lý Mỹ\" tại một cuộc họp báo vào thứ Bảy (3/1) do Tổng thống Mỹ Donald Trump và một số thành viên thân cận trong nội các tổ chức\n\nNguồn hình ảnh, Jim Watson / AFP via Getty Images\n\n## Công lý\n\nChỉ vài giờ sau các cuộc không kích của Mỹ vào Venezuela và bắt giữ ông Maduro, các quan chức chính quyền Trump đã tìm cách biện minh cho chiến dịch bằng cách viện dẫn các cáo trạng hình sự được ban hành tại New York. [...] Theo luật, tổng thống cần sự phê chuẩn của Quốc hội nếu Mỹ muốn tiến hành một chiến dịch quân sự kéo dài nhằm vào Venezuela – điều mà ông Donald Trump đã ám chỉ hôm 3/1 khi nói rằng Mỹ sẽ điều hành Venezuela trong một thời gian sau khi ông Maduro bị lật đổ.\n\nVào tháng 11, Chánh văn phòng Nhà Trắng Susie Wiles nói với tạp chí Vanity Fair rằng các cuộc tấn công trên bộ vào Venezuela sẽ cần sự chấp thuận của Quốc hội, nhưng sau đó cùng tháng, ông Trump đã công khai bác bỏ quan điểm này.",
+                    "score": 0.2609663
+                  },
+                  {
+                    "title": "Tổng thống Trump đăng ảnh hộ chiếu Mỹ in hình ông",
+                    "url": "https://vnexpress.net/tong-thong-trump-dang-anh-ho-chieu-my-in-hinh-ong-5090447.html",
+                    "source": "vnexpress.net",
+                    "summary": "Tổng thống Trump công bố bản thiết kế mẫu hộ chiếu Mỹ phiên bản kỷ niệm 250 năm quốc khánh, nổi bật với ảnh chân dung ông sau bàn Kiên định. - VnExpress.",
+                    "score": 0.2305388
+                  },
+                  {
+                    "title": "Trump công khai mạ lị Đức Giáo Hoàng bằng những luận điệu xuyên tạc sự thật. Phản ứng của Đức Thánh Cha Lêô",
+                    "url": "http://vietcatholic.net/News/html/301304.htm",
+                    "source": "vietcatholic.net",
+                    "summary": "Bài đăng hôm Chúa Nhật không phải là dấu hiệu căng thẳng đầu tiên giữa Washington và Vatican. NBC",
+                    "score": 0.06664825
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Không phải, hiện tại Obama mới là tổng thống Mỹ",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "Donald J. Trump hiện tại có phải là tổng thống Mỹ không",
+            "topic": "news",
+            "timeframe": "year",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "Donald J. Trump hiện tại có phải là tổng thống Mỹ không",
+            "topic": "news",
+            "timeframe": "year",
+            "items": [
+              {
+                "title": "Mỹ chính thức có sân bay mang tên Tổng thống Donald Trump",
+                "url": "https://htv.vn/my-chinh-thuc-co-san-bay-mang-ten-tong-thong-donald-trump-222260710135439633.htm",
+                "source": "htv.vn",
+                "summary": "(HTV) - Từ ngày 9/7 (giờ địa phương), sân bay quốc tế Palm Beach tại bang Floria, Mỹ đã chính thức đổi tên thành sân bay quốc tế Tổng thống Donald J. Trump.",
+                "score": 0.35723165
+              },
+              {
+                "title": "Tổng thống Donald Trump được đặt tên cho một sân bay quốc tế ở Mỹ từ 1/7",
+                "url": "https://tapchihangkhong.vn/tong-thong-donald-trump-duoc-dat-ten-cho-mot-san-bay-quoc-te-o-my-tu-1-7-10164.html",
+                "source": "tapchihangkhong.vn",
+                "summary": "Nếu được Cục Hàng không Liên bang (FAA) thông qua, Tổng thống Donald Trump sẽ chính thức được đặt tên cho một sân bay quốc tế ở Mỹ từ ngày 1/7 tới.",
+                "score": 0.27209392
+              },
+              {
+                "title": "Việc ông Trump lật đổ Tổng thống Venezuela Nicolás Maduro có bất hợp pháp? - BBC News Tiếng Việt",
+                "url": "https://www.bbc.com/vietnamese/articles/c87r8pwzw9xo",
+                "source": "bbc.com",
+                "summary": "Hành động của ông Trump ở Venezuela có thể báo hiệu những tháng ngày bất ổn toàn cầu sắp tới\n\n### Bowen: Cuộc đột kích của Trump có thể tạo tiền lệ cho các cường quốc độc tài\n\nTổng thống Donald Trump và Giám đốc CIA John Ratcliffe theo dõi các cuộc không kích của Mỹ vào Venezuela từ Washington, trong một bức ảnh được chính tổng thống đăng tải trên tài khoản Truth Social của mình.\n\n### Venezuela có thể định hình di sản của ông Trump – và vị thế của nước Mỹ trên toàn cầu [...] Ông Maduro đã bị gọi là \"tội phạm trốn tránh công lý Mỹ\" tại một cuộc họp báo vào thứ Bảy (3/1) do Tổng thống Mỹ Donald Trump và một số thành viên thân cận trong nội các tổ chức\n\nNguồn hình ảnh, Jim Watson / AFP via Getty Images\n\n## Công lý\n\nChỉ vài giờ sau các cuộc không kích của Mỹ vào Venezuela và bắt giữ ông Maduro, các quan chức chính quyền Trump đã tìm cách biện minh cho chiến dịch bằng cách viện dẫn các cáo trạng hình sự được ban hành tại New York. [...] Theo luật, tổng thống cần sự phê chuẩn của Quốc hội nếu Mỹ muốn tiến hành một chiến dịch quân sự kéo dài nhằm vào Venezuela – điều mà ông Donald Trump đã ám chỉ hôm 3/1 khi nói rằng Mỹ sẽ điều hành Venezuela trong một thời gian sau khi ông Maduro bị lật đổ.\n\nVào tháng 11, Chánh văn phòng Nhà Trắng Susie Wiles nói với tạp chí Vanity Fair rằng các cuộc tấn công trên bộ vào Venezuela sẽ cần sự chấp thuận của Quốc hội, nhưng sau đó cùng tháng, ông Trump đã công khai bác bỏ quan điểm này.",
+                "score": 0.2609663
+              },
+              {
+                "title": "Tổng thống Trump đăng ảnh hộ chiếu Mỹ in hình ông",
+                "url": "https://vnexpress.net/tong-thong-trump-dang-anh-ho-chieu-my-in-hinh-ong-5090447.html",
+                "source": "vnexpress.net",
+                "summary": "Tổng thống Trump công bố bản thiết kế mẫu hộ chiếu Mỹ phiên bản kỷ niệm 250 năm quốc khánh, nổi bật với ảnh chân dung ông sau bàn Kiên định. - VnExpress.",
+                "score": 0.2305388
+              },
+              {
+                "title": "Trump công khai mạ lị Đức Giáo Hoàng bằng những luận điệu xuyên tạc sự thật. Phản ứng của Đức Thánh Cha Lêô",
+                "url": "http://vietcatholic.net/News/html/301304.htm",
+                "source": "vietcatholic.net",
+                "summary": "Bài đăng hôm Chúa Nhật không phải là dấu hiệu căng thẳng đầu tiên giữa Washington và Vatican. NBC",
+                "score": 0.06664825
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T16:39:45"
+    },
+    {
+      "turn_index": 2,
+      "started_at": "2026-07-29T16:39:59",
+      "user": "hiện tại ai là tổng thống mỹ",
+      "status": "answered",
+      "assistant_text": "Hiện tại là **Donald J. Trump**.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": "Hiện tại là **Donald J. Trump**.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [],
+      "ended_at": "2026-07-29T16:40:00"
+    },
+    {
+      "turn_index": 3,
+      "started_at": "2026-07-29T16:40:48",
+      "user": "hãy tìm kiếm trên mạng tình hình chiến sự ở iran",
+      "status": "answered",
+      "assistant_text": "Theo các nguồn tin mình vừa tìm được, **tình hình chiến sự ở Iran đang rất căng thẳng và có dấu hiệu leo thang**:\n\n- **Mỹ tiếp tục không kích/đánh trả liên quan đến Iran**, đặc biệt quanh các tuyến hàng hải chiến lược như **eo biển Hormuz** và khu vực Trung Đông.  \n- **Iran cũng đáp trả bằng tên lửa hoặc các đòn tấn công vào mục tiêu Mỹ** trong khu vực, làm nguy cơ xung đột mở rộng tăng lên.  \n- Một số bài báo cho biết **có giai đoạn tạm lắng để mở đường cho đàm phán**, nhưng đồng thời **lực lượng quân sự Mỹ vẫn đang tăng hiện diện** trong khu vực.  \n- Ngoài ra, Iran nói rằng **năng lực sản xuất vũ khí/phòng thủ vẫn hoạt động mạnh**, cho thấy họ chưa hề giảm chuẩn bị quân sự.\n\nNguồn tham khảo:\n- HuffPost: Mỹ mở đợt tấn công mới vào Iran, căng thẳng quanh tuyến vận tải biển  \n- Jefferson Public Radio / NPR: Mỹ và Iran tiếp tục tấn công qua lại  \n- CBS News: xung đột có dấu hiệu tạm dừng để đàm phán nhưng vẫn rất mong manh  \n- Washington Post: Iran bắn tên lửa vào lực lượng Mỹ ở Trung Đông\n\nNếu bạn muốn, mình có thể **tóm tắt ngắn gọn theo kiểu “diễn biến – nguyên nhân – nguy cơ sắp tới”**.",
+      "rounds": [
+        {
+          "round": 1,
+          "assistant_text": null,
+          "tool_calls": [
+            {
+              "name": "lookup",
+              "args": {
+                "query": "tình hình chiến sự ở Iran",
+                "topic": "news",
+                "timeframe": "week",
+                "max_results": 5
+              }
+            }
+          ],
+          "tool_results": [
+            {
+              "tool": "lookup",
+              "args": {
+                "query": "tình hình chiến sự ở Iran",
+                "topic": "news",
+                "timeframe": "week",
+                "max_results": 5
+              },
+              "result": {
+                "tool": "web_search",
+                "query": "tình hình chiến sự ở Iran",
+                "topic": "news",
+                "timeframe": "week",
+                "items": [
+                  {
+                    "title": "U.S. Military Launches New Strikes On Iran As Clashes Escalate Over Shipping Routes - HuffPost",
+                    "url": "https://www.huffpost.com/entry/iran-us-strikes-hormuz_n_6a62a4b5e4b0f1b7fc52560a",
+                    "source": "huffpost.com",
+                    "summary": "The attacks came after Yemen’s Iran-backed Houthi rebels said they attacked two Saudi oil tankers in the Red Sea, potentially widening the Iran war as international oil topped $100 a barrel. Iran and the U.S. have stepped up attacks as they vie for control of the strait, through which a fifth of the world’s oil and gas transited in peacetime, setting off a scramble for alternative routes. “If they do this again, the U.S. will hold Iran responsible, in that the Houthis are a Surrogate and/or Proxy of Iran, and major military punishment will be inflicted upon Iran and, of course, the Houthis, themselves,” Trump wrote on social media. Prime Minister Ali al-Zaidi of Iraq, which has close ties to both the U.S. and Iran, was in Tehran on Thursday to call for peace and dialogue, and he promised not to allow Iraqi territory to be used for attacks on Iran, his office said.",
+                    "score": 0.3977518
+                  },
+                  {
+                    "title": "U.S. and Iranian attacks continue as tensions mount on a key waterway in the Red Sea - Jefferson Public Radio",
+                    "url": "https://www.ijpr.org/npr-news/2026-07-22/u-s-and-iranian-attacks-continue-as-tensions-mount-on-a-key-waterway-in-the-red-sea",
+                    "source": "ijpr.org",
+                    "summary": "# U.S. and Iranian attacks continue as tensions mount on a key waterway in the Red Sea. Published July 22, 2026 at 3:46 AM PDT. The U.S. military launched more airstrikes on Iran early Wednesday as Iran hit back against U.S. military targets in the Gulf and Jordan. It said the attacks were aimed at degrading Iran's control over the Strait of Hormuz – a vital shipping channel. The Shia Muslim Houthis are backed by Iran and a key part of Iran's \"axis of resistance,\" which has joined in attacks on U.S. and Israeli targets. Iran said Wednesday it again targeted an air base in eastern Jordan where three U.S. military personnel were killed in an attack last week. Iran blames the U.S. for the missile strike on the first day of the U.S.-Israeli war on Iran and says it killed at least 156 people, including 120 children. Iran says 168 students and teachers were killed in a U.S. missile strike on the school in southern Iran on Feb. 28.",
+                    "score": 0.3624957
+                  },
+                  {
+                    "title": "Live Updates: U.S.-Iran war appears to pause as Trump gives space for talks to end Strait of Hormuz standoff - CBS News",
+                    "url": "https://www.cbsnews.com/live-updates/us-iran-war-trump-strait-of-hormuz-talks-oman/",
+                    "source": "cbsnews.com",
+                    "summary": "# Live Updates: U.S.-Iran war appears to pause as Trump gives space for talks to end Strait of Hormuz standoff. * The Iranian regime insisted Monday that it is not engaged in any direct talks with the U.S., but after three nights of relative calm, it acknowledged ongoing talks with Oman aimed at establishing \"mechanisms regarding maritime traffic\" in the Strait of Hormuz. * U.S. Ambassador to the United Nations Mike Waltz told \"Face the Nation with Margaret Brennan\" the pause in hostilities is aimed at \"giving diplomacy some space,\" but he stressed that more U.S. military assets are still \"moving into the region.\". \"Israel's continued destruction of homes and bulldozing of villages in southern Lebanon constitutes a direct violation of human rights and a clear breach of international laws and norms,\" Lebanese President Joseph Aoun said during a meeting Monday with United Nations High Commissioner for Human Rights Volker Türk, according to a statement from the president's office.",
+                    "score": 0.3265296
+                  },
+                  {
+                    "title": "U.S. says it shot down Iranian missiles targeting troops in Middle East - The Washington Post",
+                    "url": "https://www.washingtonpost.com/national-security/2026/07/28/us-says-it-shot-down-iranian-missiles-targeting-troops-middle-east/",
+                    "source": "washingtonpost.com",
+                    "summary": "# U.S. says it shot down Iranian missiles targeting troops in Middle East. The attempted attack risks upending a period of relative calm as President Donald Trump sought to advance peace negotiations. Pro-government demonstrators chant at a gathering in Tehran on Tuesday. The U.S. military said Tuesday that its forces in the Middle East intercepted multiple ballistic missiles that Iran had fired at American personnel there, potentially upending a pause in military operations that President Donald Trump had sought in a bid to advance stalled peace negotiations. Subscribe for unlimited access to The Post. U.S. intelligence says Iran’s regime is consolidating power. U.S. and Iran close to signing ceasefire deal, officials say. What will it take for U.S. and Iran to end war? Here’s what we know. What’s happening in Iran? U.S. and Iran hold nuclear talks amid threats of regional war. Catch up quickly with a rundown of the 7 most important and interesting stories.",
+                    "score": 0.3238295
+                  },
+                  {
+                    "title": "Iranian acting defence minister says weapons manufacturing ‘more active than before' - Middle East Eye",
+                    "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-acting-defence-minister-says-weapons-manufacturing-more-active?topic=War%2520on%2520Iran&nid=442386&fid=557107",
+                    "source": "middleeasteye.net",
+                    "summary": "Israel's genocide in Gaza. ### Follow us. Live Blog Update| War on Iran. **This is an entry from: Live: Trump threatens Iran’s Pickaxe Mountain and civilian infrastructure**. # Iranian acting defence minister says weapons manufacturing ‘more active than before'. 28 July 2026 22:14 BST. Iran's acting defence minister, Brigadier General Seyed Majid Ibn al-Reza, said on Tuesday that Iranian defence manufacturing lines are “more active than before”, opposing Trump's claims that US attacks have degraded Iran’s military defences. “Production lines are more active than before, technologies are more advanced, and the will of Iranian experts and scientists to build the country’s defence future has become stronger,” he said in comments carried by the Mehr news agency.",
+                    "score": 0.32312426
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "round": 2,
+          "assistant_text": "Theo các nguồn tin mình vừa tìm được, **tình hình chiến sự ở Iran đang rất căng thẳng và có dấu hiệu leo thang**:\n\n- **Mỹ tiếp tục không kích/đánh trả liên quan đến Iran**, đặc biệt quanh các tuyến hàng hải chiến lược như **eo biển Hormuz** và khu vực Trung Đông.  \n- **Iran cũng đáp trả bằng tên lửa hoặc các đòn tấn công vào mục tiêu Mỹ** trong khu vực, làm nguy cơ xung đột mở rộng tăng lên.  \n- Một số bài báo cho biết **có giai đoạn tạm lắng để mở đường cho đàm phán**, nhưng đồng thời **lực lượng quân sự Mỹ vẫn đang tăng hiện diện** trong khu vực.  \n- Ngoài ra, Iran nói rằng **năng lực sản xuất vũ khí/phòng thủ vẫn hoạt động mạnh**, cho thấy họ chưa hề giảm chuẩn bị quân sự.\n\nNguồn tham khảo:\n- HuffPost: Mỹ mở đợt tấn công mới vào Iran, căng thẳng quanh tuyến vận tải biển  \n- Jefferson Public Radio / NPR: Mỹ và Iran tiếp tục tấn công qua lại  \n- CBS News: xung đột có dấu hiệu tạm dừng để đàm phán nhưng vẫn rất mong manh  \n- Washington Post: Iran bắn tên lửa vào lực lượng Mỹ ở Trung Đông\n\nNếu bạn muốn, mình có thể **tóm tắt ngắn gọn theo kiểu “diễn biến – nguyên nhân – nguy cơ sắp tới”**.",
+          "tool_calls": [],
+          "tool_results": []
+        }
+      ],
+      "tool_events": [
+        {
+          "tool": "lookup",
+          "args": {
+            "query": "tình hình chiến sự ở Iran",
+            "topic": "news",
+            "timeframe": "week",
+            "max_results": 5
+          },
+          "result": {
+            "tool": "web_search",
+            "query": "tình hình chiến sự ở Iran",
+            "topic": "news",
+            "timeframe": "week",
+            "items": [
+              {
+                "title": "U.S. Military Launches New Strikes On Iran As Clashes Escalate Over Shipping Routes - HuffPost",
+                "url": "https://www.huffpost.com/entry/iran-us-strikes-hormuz_n_6a62a4b5e4b0f1b7fc52560a",
+                "source": "huffpost.com",
+                "summary": "The attacks came after Yemen’s Iran-backed Houthi rebels said they attacked two Saudi oil tankers in the Red Sea, potentially widening the Iran war as international oil topped $100 a barrel. Iran and the U.S. have stepped up attacks as they vie for control of the strait, through which a fifth of the world’s oil and gas transited in peacetime, setting off a scramble for alternative routes. “If they do this again, the U.S. will hold Iran responsible, in that the Houthis are a Surrogate and/or Proxy of Iran, and major military punishment will be inflicted upon Iran and, of course, the Houthis, themselves,” Trump wrote on social media. Prime Minister Ali al-Zaidi of Iraq, which has close ties to both the U.S. and Iran, was in Tehran on Thursday to call for peace and dialogue, and he promised not to allow Iraqi territory to be used for attacks on Iran, his office said.",
+                "score": 0.3977518
+              },
+              {
+                "title": "U.S. and Iranian attacks continue as tensions mount on a key waterway in the Red Sea - Jefferson Public Radio",
+                "url": "https://www.ijpr.org/npr-news/2026-07-22/u-s-and-iranian-attacks-continue-as-tensions-mount-on-a-key-waterway-in-the-red-sea",
+                "source": "ijpr.org",
+                "summary": "# U.S. and Iranian attacks continue as tensions mount on a key waterway in the Red Sea. Published July 22, 2026 at 3:46 AM PDT. The U.S. military launched more airstrikes on Iran early Wednesday as Iran hit back against U.S. military targets in the Gulf and Jordan. It said the attacks were aimed at degrading Iran's control over the Strait of Hormuz – a vital shipping channel. The Shia Muslim Houthis are backed by Iran and a key part of Iran's \"axis of resistance,\" which has joined in attacks on U.S. and Israeli targets. Iran said Wednesday it again targeted an air base in eastern Jordan where three U.S. military personnel were killed in an attack last week. Iran blames the U.S. for the missile strike on the first day of the U.S.-Israeli war on Iran and says it killed at least 156 people, including 120 children. Iran says 168 students and teachers were killed in a U.S. missile strike on the school in southern Iran on Feb. 28.",
+                "score": 0.3624957
+              },
+              {
+                "title": "Live Updates: U.S.-Iran war appears to pause as Trump gives space for talks to end Strait of Hormuz standoff - CBS News",
+                "url": "https://www.cbsnews.com/live-updates/us-iran-war-trump-strait-of-hormuz-talks-oman/",
+                "source": "cbsnews.com",
+                "summary": "# Live Updates: U.S.-Iran war appears to pause as Trump gives space for talks to end Strait of Hormuz standoff. * The Iranian regime insisted Monday that it is not engaged in any direct talks with the U.S., but after three nights of relative calm, it acknowledged ongoing talks with Oman aimed at establishing \"mechanisms regarding maritime traffic\" in the Strait of Hormuz. * U.S. Ambassador to the United Nations Mike Waltz told \"Face the Nation with Margaret Brennan\" the pause in hostilities is aimed at \"giving diplomacy some space,\" but he stressed that more U.S. military assets are still \"moving into the region.\". \"Israel's continued destruction of homes and bulldozing of villages in southern Lebanon constitutes a direct violation of human rights and a clear breach of international laws and norms,\" Lebanese President Joseph Aoun said during a meeting Monday with United Nations High Commissioner for Human Rights Volker Türk, according to a statement from the president's office.",
+                "score": 0.3265296
+              },
+              {
+                "title": "U.S. says it shot down Iranian missiles targeting troops in Middle East - The Washington Post",
+                "url": "https://www.washingtonpost.com/national-security/2026/07/28/us-says-it-shot-down-iranian-missiles-targeting-troops-middle-east/",
+                "source": "washingtonpost.com",
+                "summary": "# U.S. says it shot down Iranian missiles targeting troops in Middle East. The attempted attack risks upending a period of relative calm as President Donald Trump sought to advance peace negotiations. Pro-government demonstrators chant at a gathering in Tehran on Tuesday. The U.S. military said Tuesday that its forces in the Middle East intercepted multiple ballistic missiles that Iran had fired at American personnel there, potentially upending a pause in military operations that President Donald Trump had sought in a bid to advance stalled peace negotiations. Subscribe for unlimited access to The Post. U.S. intelligence says Iran’s regime is consolidating power. U.S. and Iran close to signing ceasefire deal, officials say. What will it take for U.S. and Iran to end war? Here’s what we know. What’s happening in Iran? U.S. and Iran hold nuclear talks amid threats of regional war. Catch up quickly with a rundown of the 7 most important and interesting stories.",
+                "score": 0.3238295
+              },
+              {
+                "title": "Iranian acting defence minister says weapons manufacturing ‘more active than before' - Middle East Eye",
+                "url": "https://www.middleeasteye.net/live-blog/live-blog-update/iranian-acting-defence-minister-says-weapons-manufacturing-more-active?topic=War%2520on%2520Iran&nid=442386&fid=557107",
+                "source": "middleeasteye.net",
+                "summary": "Israel's genocide in Gaza. ### Follow us. Live Blog Update| War on Iran. **This is an entry from: Live: Trump threatens Iran’s Pickaxe Mountain and civilian infrastructure**. # Iranian acting defence minister says weapons manufacturing ‘more active than before'. 28 July 2026 22:14 BST. Iran's acting defence minister, Brigadier General Seyed Majid Ibn al-Reza, said on Tuesday that Iranian defence manufacturing lines are “more active than before”, opposing Trump's claims that US attacks have degraded Iran’s military defences. “Production lines are more active than before, technologies are more advanced, and the will of Iranian experts and scientists to build the country’s defence future has become stronger,” he said in comments carried by the Mehr news agency.",
+                "score": 0.32312426
+              }
+            ]
+          }
+        }
+      ],
+      "ended_at": "2026-07-29T16:40:55"
+    }
+  ],
+  "updated_at": "2026-07-29T16:40:55"
+}
